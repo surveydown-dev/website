@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -42,18 +42,19 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0ae969d3293726db143f6e9eb89af930.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-94eb21e35d12ba44131942ba81eb050d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6036a0bb7cdb0332b7da1d5cc687560d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-94eb21e35d12ba44131942ba81eb050d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-55c8235687166aefce0aa0609680f03a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-435c13122777d318b29daaeed28e9025.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-55c8235687166aefce0aa0609680f03a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -105,12 +106,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-69VF2EDH9X"></script>
 
@@ -155,7 +150,7 @@ window.Quarto = {
 
 <link rel="alternate" type="application/rss+xml" title="surveydown.org" href="blog.xml" data-external="1"><meta property="og:title" content="Blog – surveydown.org">
 <meta property="og:image" content="https://www.surveydown.org/images/banner.png">
-<meta property="og:site_name" content="surveydown.org">
+<meta property="og:site_name" content="https://surveydown.org">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
@@ -164,11 +159,9 @@ window.Quarto = {
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image-height" content="768">
-<meta name="twitter:image-width" content="1376">
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -191,6 +184,7 @@ window.Quarto = {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -220,13 +214,19 @@ window.Quarto = {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -320,6 +320,7 @@ window.Quarto = {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -334,15 +335,14 @@ window.Quarto = {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">surveydown.org</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -392,8 +392,9 @@ window.Quarto = {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -405,7 +406,7 @@ window.Quarto = {
         
     <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(8)</span></div><div class="category" data-category="Y29uam9pbnQ=">conjoint <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q1JBTg==">CRAN <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZmVhdHVyZQ==">feature <span class="quarto-category-count">(2)</span></div><div class="category" data-category="R1VJ">GUI <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bWFya2Rvd24=">markdown <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cGFja2FnZQ==">package <span class="quarto-category-count">(4)</span></div><div class="category" data-category="cXVhcnRv">quarto <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(6)</span></div><div class="category" data-category="UlN0dWRpbw==">RStudio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="c2hpbnk=">shiny <span class="quarto-category-count">(2)</span></div><div class="category" data-category="c3ludGF4">syntax <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dHV0b3JpYWw=">tutorial <span class="quarto-category-count">(3)</span></div></div></div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -439,25 +440,24 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cGFja2FnZSUyQ2ZlYXR1cmU=" data-listing-date-sort="1763683200000" data-listing-file-modified-sort="1793533466955" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1183">
-<div class="thumbnail"><a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="cGFja2FnZSUyQ2ZlYXR1cmU=" data-listing-date-sort="1763683200000" data-listing-file-modified-sort="1794138425084" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1183">
+<div class="thumbnail"><a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-11-21-announcing-surveydown-version-1/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external">Announcing surveydown v1.0.0!</a>
+<a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external-icon">Announcing surveydown v1.0.0!</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external-icon">
 <p>We are thrilled to announce the <code>v1.0.0</code> release of <code>surveydown</code>, a stable release with improvements to YAML settings, page navigation, question creation, and a smoother overall developer experience.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external">
+<a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external-icon">
 <div class="listing-date">
 2025-11-21
 </div>
@@ -467,25 +467,24 @@ John Paul Helveston, Pingfan Hu
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="UiUyQ3BhY2thZ2UlMkNzeW50YXglMkNmZWF0dXJl" data-listing-date-sort="1763164800000" data-listing-file-modified-sort="1793533466944" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
-<div class="thumbnail"><a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="1" data-categories="UiUyQ3BhY2thZ2UlMkNzeW50YXglMkNmZWF0dXJl" data-listing-date-sort="1763164800000" data-listing-file-modified-sort="1794138425074" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
+<div class="thumbnail"><a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-11-15-shorthand-page-syntax/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external">Introducing Shorthand Page Syntax in v0.14.0</a>
+<a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external-icon">Introducing Shorthand Page Syntax in v0.14.0</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external-icon">
 <p>Introducing a new shorthand syntax for page definition to make your survey code cleaner and easier to read.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external">
+<a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external-icon">
 <div class="listing-date">
 2025-11-15
 </div>
@@ -495,25 +494,24 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="UiUyQ3BhY2thZ2UlMkNzaGlueSUyQ3R1dG9yaWFsJTJDR1VJ" data-listing-date-sort="1751155200000" data-listing-file-modified-sort="1793533466943" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1792">
-<div class="thumbnail"><a href="./blog/2025-06-29-sdstudio/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="UiUyQ3BhY2thZ2UlMkNzaGlueSUyQ3R1dG9yaWFsJTJDR1VJ" data-listing-date-sort="1751155200000" data-listing-file-modified-sort="1794138425072" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1792">
+<div class="thumbnail"><a href="./blog/2025-06-29-sdstudio/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-06-29-sdstudio/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2025-06-29-sdstudio/index.html" class="no-external">Introducing sdstudio: A companion GUI for surveydown</a>
+<a href="./blog/2025-06-29-sdstudio/index.html" class="no-external-icon">Introducing sdstudio: A companion GUI for surveydown</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2025-06-29-sdstudio/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2025-06-29-sdstudio/index.html" class="no-external">
-</a><p><a href="./blog/2025-06-29-sdstudio/index.html" class="no-external">A brief walkthrough of the <strong>sdstudio</strong> R Package, a companion GUI for <strong>surveydown</strong>. </a><a href="https://sdstudio.surveydown.org"></a></p>
+<div class="listing-description">
+<a href="./blog/2025-06-29-sdstudio/index.html" class="no-external-icon">
+</a><p><a href="./blog/2025-06-29-sdstudio/index.html" class="no-external-icon">A brief walkthrough of the <strong>sdstudio</strong> R Package, a companion GUI for <strong>surveydown</strong>. </a><a href="https://sdstudio.surveydown.org"></a></p>
+
 </div>
 </div>
 <div class="metadata">
-<a href="./blog/2025-06-29-sdstudio/index.html" class="no-external">
+<a href="./blog/2025-06-29-sdstudio/index.html" class="no-external-icon">
 <div class="listing-date">
 2025-06-29
 </div>
@@ -523,53 +521,51 @@ John Paul Helveston, Pingfan Hu
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="UlN0dWRpbyUyQ3R1dG9yaWFs" data-listing-date-sort="1744070400000" data-listing-file-modified-sort="1793533466840" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="630">
-<div class="thumbnail"><a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="UlN0dWRpbyUyQ3R1dG9yaWFs" data-listing-date-sort="1744070400000" data-listing-file-modified-sort="1794138424968" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="630">
+<div class="thumbnail"><a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-04-08-surveydown-gadgets/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external">surveydown Gadgets for Page and Question Creation</a>
+<a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external-icon">surveydown Gadgets for Page and Question Creation</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external-icon">
 <p>A brief walkthrough of surveydown gadgets for creating pages and questions using RStudio.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external">
+<a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external-icon">
 <div class="listing-date">
 2025-04-08
 </div>
-</a><div class="listing-author"><a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external">
+</a><div class="listing-author"><a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external-icon">
 John Paul Helveston, </a><a href="https://pingfanhu.com">Pingfan Hu</a>
 </div>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ0NSQU4=" data-listing-date-sort="1734652800000" data-listing-file-modified-sort="1793533466727" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="755">
-<div class="thumbnail"><a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ0NSQU4=" data-listing-date-sort="1734652800000" data-listing-file-modified-sort="1794138424856" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="755">
+<div class="thumbnail"><a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-12-20-surveydown-on-cran/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external">surveydown is on CRAN 🎉!</a>
+<a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external-icon">surveydown is on CRAN 🎉!</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external-icon">
 <p>It’s actually been on CRAN since v0.4.0, but we’ve been making so many updates that we’re now already on v0.7.2!</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external">
+<a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external-icon">
 <div class="listing-date">
 2024-12-20
 </div>
@@ -579,25 +575,24 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="Ug==" data-listing-date-sort="1726617600000" data-listing-file-modified-sort="1793533466724" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1422">
-<div class="thumbnail"><a href="./blog/2024-09-18-new-app-design/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="Ug==" data-listing-date-sort="1726617600000" data-listing-file-modified-sort="1794138424852" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1422">
+<div class="thumbnail"><a href="./blog/2024-09-18-new-app-design/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-09-18-new-app-design/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2024-09-18-new-app-design/index.html" class="no-external">New architecture in v0.3.0 (and loads of breaking changes)!</a>
+<a href="./blog/2024-09-18-new-app-design/index.html" class="no-external-icon">New architecture in v0.3.0 (and loads of breaking changes)!</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2024-09-18-new-app-design/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2024-09-18-new-app-design/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2024-09-18-new-app-design/index.html" class="no-external-icon">
 <p>We’re releasing v0.3.0, and with it multiple breaking changes.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2024-09-18-new-app-design/index.html" class="no-external">
+<a href="./blog/2024-09-18-new-app-design/index.html" class="no-external-icon">
 <div class="listing-date">
 2024-09-18
 </div>
@@ -607,25 +602,24 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ3R1dG9yaWFsJTJDY29uam9pbnQ=" data-listing-date-sort="1724803200000" data-listing-file-modified-sort="1793533466720" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2570">
-<div class="thumbnail"><a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ3R1dG9yaWFsJTJDY29uam9pbnQ=" data-listing-date-sort="1724803200000" data-listing-file-modified-sort="1794138424848" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2570">
+<div class="thumbnail"><a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external">Choice-based conjoint surveys in R with surveydown</a>
+<a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external-icon">Choice-based conjoint surveys in R with surveydown</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external-icon">
 <p>A how-to guide for using R to design and implement choice-based conjoint surveys using the surveydown R package</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external">
+<a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external-icon">
 <div class="listing-date">
 2024-08-28
 </div>
@@ -635,25 +629,24 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="UiUyQ3BhY2thZ2UlMkNtYXJrZG93biUyQ3NoaW55JTJDcXVhcnRv" data-listing-date-sort="1724198400000" data-listing-file-modified-sort="1793533466716" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3593">
-<div class="thumbnail"><a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="UiUyQ3BhY2thZ2UlMkNtYXJrZG93biUyQ3NoaW55JTJDcXVhcnRv" data-listing-date-sort="1724198400000" data-listing-file-modified-sort="1794138424844" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3593">
+<div class="thumbnail"><a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-08-21-introducing-surveydown/banner.png" class="thumbnail-image">
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external">Introducing surveydown: A markdown-based framework for generating surveys with Quarto and shiny</a>
+<a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external-icon">Introducing surveydown: A markdown-based framework for generating surveys with Quarto and shiny</a>
 </h3>
-<div class="listing-subtitle">
-<a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external"></a>
-</div>
-<div class="delink listing-description"><a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external">
+<div class="listing-description">
+<a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external-icon">
 <p>A quick overview of the {surveydown} R package for making markdown-based surveys with open-source technologies: Quarto, shiny, and supabase.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external">
+<a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external-icon">
 <div class="listing-date">
 2024-08-21
 </div>
@@ -670,15 +663,50 @@ John Paul Helveston
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -753,11 +781,30 @@ John Paul Helveston
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("^(?:http:|https:)\/\/(?:www\.)?surveydown\.org");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -771,8 +818,70 @@ John Paul Helveston
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -786,6 +895,7 @@ John Paul Helveston
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -948,44 +1058,54 @@ John Paul Helveston
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1083,6 +1203,9 @@ John Paul Helveston
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

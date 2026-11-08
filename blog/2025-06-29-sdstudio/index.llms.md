@@ -14,9 +14,9 @@ A brief walkthrough of the **sdstudio** R Package, a companion GUI for **surveyd
 
 Authors
 
-Pingfan Hu
-
 John Paul Helveston
+
+Pingfan Hu
 
 Published
 

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Features &amp; Roadmap – surveydown.org</title>
 <style>
@@ -35,18 +34,19 @@ ul.task-list li input[type="checkbox"] {
 <link href="../images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0ae969d3293726db143f6e9eb89af930.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a03734833f64b190721593cfedfcd6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-d06afcac8c5d46ed89585cd22c9be5c8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-a03734833f64b190721593cfedfcd6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3a4c2e885e95e9c8013542065efcb508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c5685a0e4acd0ab5df14872e7cccbae3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3a4c2e885e95e9c8013542065efcb508.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -82,16 +82,18 @@ gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
 <meta property="og:title" content="Features &amp; Roadmap – surveydown.org">
-<meta property="og:image" content="https://www.surveydown.org/docs/images/banner.png">
-<meta property="og:site_name" content="surveydown.org">
+<meta property="og:image" content="https://www.surveydown.org/images/banner.png">
+<meta property="og:site_name" content="https://surveydown.org">
 <meta property="og:locale" content="es_ES">
+<meta property="og:image:height" content="768">
+<meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Features &amp; Roadmap – surveydown.org">
-<meta name="twitter:image" content="https://www.surveydown.org/docs/images/banner.png">
+<meta name="twitter:image" content="https://www.surveydown.org/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -114,6 +116,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -143,13 +146,19 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -243,6 +252,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -256,14 +266,13 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">surveydown.org</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -313,20 +322,21 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </ul>
 </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
-    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+    </nav><nav class="quarto-secondary-nav" aria-label="Toolbar"><div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../docs/features-roadmap.html">Features &amp; Roadmap</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../docs/features-roadmap.html">Features &amp; Roadmap</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section"><div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
@@ -342,13 +352,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Survey Basics</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Survey Basics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/getting-started.html" class="sidebar-item-text sidebar-link">
@@ -377,13 +384,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Question Development</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Question Development</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/defining-questions.html" class="sidebar-item-text sidebar-link">
@@ -412,13 +416,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Interactivity</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Interactivity</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/accessing-values.html" class="sidebar-item-text sidebar-link">
@@ -453,13 +454,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Data Management</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Data Management</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/storing-data.html" class="sidebar-item-text sidebar-link">
@@ -476,13 +474,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Deployment &amp; Operations</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Deployment &amp; Operations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/deployment.html" class="sidebar-item-text sidebar-link">
@@ -505,13 +500,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Other</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Other</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs/agentic-skill.html" class="sidebar-item-text sidebar-link">
@@ -549,7 +541,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">On this page</h2>
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99"><h2 id="toc-title">On this page</h2>
    
   <ul>
 <li>
@@ -569,7 +561,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   </ul></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
 <h1 class="title">Features &amp; Roadmap</h1>
 </div>
 
@@ -591,37 +583,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_iousdfhqcmtpoyn778zu = TinyTable.createTableFunctions("tinytable_iousdfhqcmtpoyn778zu");
+      const tableFns_awods8tvc2y5hm3pz7ft = TinyTable.createTableFunctions("tinytable_awods8tvc2y5hm3pz7ft");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '16', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 }, { i: '20', j: 3 }, { i: '21', j: 3 }, { i: '22', j: 3 }, { i: '23', j: 3 }, { i: '24', j: 3 }, { i: '25', j: 3 }, { i: '26', j: 3 }, { i: '27', j: 3 }, { i: '28', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '13', j: 4 }, { i: '14', j: 4 }, { i: '15', j: 4 }, { i: '16', j: 4 }, { i: '17', j: 4 }, { i: '18', j: 4 }, { i: '19', j: 4 }, { i: '20', j: 4 }, { i: '21', j: 4 }, { i: '22', j: 4 }, { i: '23', j: 4 }, { i: '24', j: 4 }, { i: '25', j: 4 }, { i: '26', j: 4 }, { i: '27', j: 4 }, { i: '28', j: 4 } ], css_id: 'tinytable_css_44nj2xxcysydvfuj6i7n',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '20', j: 2 }, { i: '21', j: 2 }, { i: '22', j: 2 }, { i: '23', j: 2 }, { i: '24', j: 2 }, { i: '25', j: 2 }, { i: '26', j: 2 }, { i: '27', j: 2 }, { i: '28', j: 2 } ], css_id: 'tinytable_css_okhmp7wvudybyvi6thr3',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_4blo4bj3ylc0sp19a5a8',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 }, { i: '20', j: 1 }, { i: '21', j: 1 }, { i: '22', j: 1 }, { i: '23', j: 1 }, { i: '24', j: 1 }, { i: '25', j: 1 }, { i: '26', j: 1 }, { i: '27', j: 1 }, { i: '28', j: 1 } ], css_id: 'tinytable_css_n0duugff110r0c08pvxt',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_u2b6xr16an6esmubkny8',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '16', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 }, { i: '20', j: 3 }, { i: '21', j: 3 }, { i: '22', j: 3 }, { i: '23', j: 3 }, { i: '24', j: 3 }, { i: '25', j: 3 }, { i: '26', j: 3 }, { i: '27', j: 3 }, { i: '28', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '13', j: 4 }, { i: '14', j: 4 }, { i: '15', j: 4 }, { i: '16', j: 4 }, { i: '17', j: 4 }, { i: '18', j: 4 }, { i: '19', j: 4 }, { i: '20', j: 4 }, { i: '21', j: 4 }, { i: '22', j: 4 }, { i: '23', j: 4 }, { i: '24', j: 4 }, { i: '25', j: 4 }, { i: '26', j: 4 }, { i: '27', j: 4 }, { i: '28', j: 4 } ], css_id: 'tinytable_css_59nvbhy0dcq25isrushq',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '20', j: 2 }, { i: '21', j: 2 }, { i: '22', j: 2 }, { i: '23', j: 2 }, { i: '24', j: 2 }, { i: '25', j: 2 }, { i: '26', j: 2 }, { i: '27', j: 2 }, { i: '28', j: 2 } ], css_id: 'tinytable_css_hc7dto1koy57usrmmc04',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_yezhq5rcnjh0agwpq40y',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 }, { i: '20', j: 1 }, { i: '21', j: 1 }, { i: '22', j: 1 }, { i: '23', j: 1 }, { i: '24', j: 1 }, { i: '25', j: 1 }, { i: '26', j: 1 }, { i: '27', j: 1 }, { i: '28', j: 1 } ], css_id: 'tinytable_css_1tkpe22vs2xv34wd3zn1',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_xi16f1mlnrkberxbt6jm',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_iousdfhqcmtpoyn778zu.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_awods8tvc2y5hm3pz7ft.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_iousdfhqcmtpoyn778zu td.tinytable_css_44nj2xxcysydvfuj6i7n, #tinytable_iousdfhqcmtpoyn778zu th.tinytable_css_44nj2xxcysydvfuj6i7n { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_iousdfhqcmtpoyn778zu td.tinytable_css_okhmp7wvudybyvi6thr3, #tinytable_iousdfhqcmtpoyn778zu th.tinytable_css_okhmp7wvudybyvi6thr3 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_iousdfhqcmtpoyn778zu td.tinytable_css_4blo4bj3ylc0sp19a5a8, #tinytable_iousdfhqcmtpoyn778zu th.tinytable_css_4blo4bj3ylc0sp19a5a8 { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_iousdfhqcmtpoyn778zu td.tinytable_css_n0duugff110r0c08pvxt, #tinytable_iousdfhqcmtpoyn778zu th.tinytable_css_n0duugff110r0c08pvxt { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_iousdfhqcmtpoyn778zu td.tinytable_css_u2b6xr16an6esmubkny8, #tinytable_iousdfhqcmtpoyn778zu th.tinytable_css_u2b6xr16an6esmubkny8 { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_awods8tvc2y5hm3pz7ft td.tinytable_css_59nvbhy0dcq25isrushq, #tinytable_awods8tvc2y5hm3pz7ft th.tinytable_css_59nvbhy0dcq25isrushq { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_awods8tvc2y5hm3pz7ft td.tinytable_css_hc7dto1koy57usrmmc04, #tinytable_awods8tvc2y5hm3pz7ft th.tinytable_css_hc7dto1koy57usrmmc04 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_awods8tvc2y5hm3pz7ft td.tinytable_css_yezhq5rcnjh0agwpq40y, #tinytable_awods8tvc2y5hm3pz7ft th.tinytable_css_yezhq5rcnjh0agwpq40y { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_awods8tvc2y5hm3pz7ft td.tinytable_css_1tkpe22vs2xv34wd3zn1, #tinytable_awods8tvc2y5hm3pz7ft th.tinytable_css_1tkpe22vs2xv34wd3zn1 { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_awods8tvc2y5hm3pz7ft td.tinytable_css_xi16f1mlnrkberxbt6jm, #tinytable_awods8tvc2y5hm3pz7ft th.tinytable_css_xi16f1mlnrkberxbt6jm { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_iousdfhqcmtpoyn778zu" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_awods8tvc2y5hm3pz7ft" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -812,37 +804,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_km9rs81k3959t92gguxk = TinyTable.createTableFunctions("tinytable_km9rs81k3959t92gguxk");
+      const tableFns_10dxtdfrpcbc8niixo6n = TinyTable.createTableFunctions("tinytable_10dxtdfrpcbc8niixo6n");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_z8q4tpp0ii1ozsgktgio',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_yfsw2h5lcyj1a2lq9nqn',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_hdeqpv5mqphds1fpae09',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_8oqeapobl3zwty7pfol6',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_sdruoximday741eo7ajh',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_q1x9m8eqtrc9sjrltbwj',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_znyyfsabg3bdg5h24ql0',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_kku3jrczvf4iyhxqp3b7',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_wi19v8zrql9bmw5iwhwf',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_icewojf8qb7p92ntqftd',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_km9rs81k3959t92gguxk.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_10dxtdfrpcbc8niixo6n.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_km9rs81k3959t92gguxk td.tinytable_css_z8q4tpp0ii1ozsgktgio, #tinytable_km9rs81k3959t92gguxk th.tinytable_css_z8q4tpp0ii1ozsgktgio { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_km9rs81k3959t92gguxk td.tinytable_css_yfsw2h5lcyj1a2lq9nqn, #tinytable_km9rs81k3959t92gguxk th.tinytable_css_yfsw2h5lcyj1a2lq9nqn { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_km9rs81k3959t92gguxk td.tinytable_css_hdeqpv5mqphds1fpae09, #tinytable_km9rs81k3959t92gguxk th.tinytable_css_hdeqpv5mqphds1fpae09 { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_km9rs81k3959t92gguxk td.tinytable_css_8oqeapobl3zwty7pfol6, #tinytable_km9rs81k3959t92gguxk th.tinytable_css_8oqeapobl3zwty7pfol6 { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_km9rs81k3959t92gguxk td.tinytable_css_sdruoximday741eo7ajh, #tinytable_km9rs81k3959t92gguxk th.tinytable_css_sdruoximday741eo7ajh { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_10dxtdfrpcbc8niixo6n td.tinytable_css_q1x9m8eqtrc9sjrltbwj, #tinytable_10dxtdfrpcbc8niixo6n th.tinytable_css_q1x9m8eqtrc9sjrltbwj { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_10dxtdfrpcbc8niixo6n td.tinytable_css_znyyfsabg3bdg5h24ql0, #tinytable_10dxtdfrpcbc8niixo6n th.tinytable_css_znyyfsabg3bdg5h24ql0 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_10dxtdfrpcbc8niixo6n td.tinytable_css_kku3jrczvf4iyhxqp3b7, #tinytable_10dxtdfrpcbc8niixo6n th.tinytable_css_kku3jrczvf4iyhxqp3b7 { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_10dxtdfrpcbc8niixo6n td.tinytable_css_wi19v8zrql9bmw5iwhwf, #tinytable_10dxtdfrpcbc8niixo6n th.tinytable_css_wi19v8zrql9bmw5iwhwf { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_10dxtdfrpcbc8niixo6n td.tinytable_css_icewojf8qb7p92ntqftd, #tinytable_10dxtdfrpcbc8niixo6n th.tinytable_css_icewojf8qb7p92ntqftd { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_km9rs81k3959t92gguxk" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_10dxtdfrpcbc8niixo6n" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -902,37 +894,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_dd43dqzoccezkeok107y = TinyTable.createTableFunctions("tinytable_dd43dqzoccezkeok107y");
+      const tableFns_2xrumqqvgd7ctz1l8s61 = TinyTable.createTableFunctions("tinytable_2xrumqqvgd7ctz1l8s61");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_9kbs6xdn3srjzxfcxnmr',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_tlvc4tbk44s8bbuwljka',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_b1h5l3c41ywgphcxfgpg',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 } ], css_id: 'tinytable_css_bsehnvv8e8sdsucb9wpa',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_gph0s7famj5a40uv0gnn',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_rcs8wqkz52hg8xwhxugz',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_e3r23heumxve8psylavd',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_2e70ap6nqm7fqzpiewdi',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 } ], css_id: 'tinytable_css_rj3bkurpieoden8nn9sx',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_pwde0703xvpystgtw87g',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_dd43dqzoccezkeok107y.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_2xrumqqvgd7ctz1l8s61.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_dd43dqzoccezkeok107y td.tinytable_css_9kbs6xdn3srjzxfcxnmr, #tinytable_dd43dqzoccezkeok107y th.tinytable_css_9kbs6xdn3srjzxfcxnmr { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_dd43dqzoccezkeok107y td.tinytable_css_tlvc4tbk44s8bbuwljka, #tinytable_dd43dqzoccezkeok107y th.tinytable_css_tlvc4tbk44s8bbuwljka { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_dd43dqzoccezkeok107y td.tinytable_css_b1h5l3c41ywgphcxfgpg, #tinytable_dd43dqzoccezkeok107y th.tinytable_css_b1h5l3c41ywgphcxfgpg { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_dd43dqzoccezkeok107y td.tinytable_css_bsehnvv8e8sdsucb9wpa, #tinytable_dd43dqzoccezkeok107y th.tinytable_css_bsehnvv8e8sdsucb9wpa { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_dd43dqzoccezkeok107y td.tinytable_css_gph0s7famj5a40uv0gnn, #tinytable_dd43dqzoccezkeok107y th.tinytable_css_gph0s7famj5a40uv0gnn { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_2xrumqqvgd7ctz1l8s61 td.tinytable_css_rcs8wqkz52hg8xwhxugz, #tinytable_2xrumqqvgd7ctz1l8s61 th.tinytable_css_rcs8wqkz52hg8xwhxugz { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_2xrumqqvgd7ctz1l8s61 td.tinytable_css_e3r23heumxve8psylavd, #tinytable_2xrumqqvgd7ctz1l8s61 th.tinytable_css_e3r23heumxve8psylavd { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_2xrumqqvgd7ctz1l8s61 td.tinytable_css_2e70ap6nqm7fqzpiewdi, #tinytable_2xrumqqvgd7ctz1l8s61 th.tinytable_css_2e70ap6nqm7fqzpiewdi { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_2xrumqqvgd7ctz1l8s61 td.tinytable_css_rj3bkurpieoden8nn9sx, #tinytable_2xrumqqvgd7ctz1l8s61 th.tinytable_css_rj3bkurpieoden8nn9sx { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_2xrumqqvgd7ctz1l8s61 td.tinytable_css_pwde0703xvpystgtw87g, #tinytable_2xrumqqvgd7ctz1l8s61 th.tinytable_css_pwde0703xvpystgtw87g { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_dd43dqzoccezkeok107y" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_2xrumqqvgd7ctz1l8s61" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -999,37 +991,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_bng1cig5sho32ugyt6vg = TinyTable.createTableFunctions("tinytable_bng1cig5sho32ugyt6vg");
+      const tableFns_vqep4mepi8f04nphvnxs = TinyTable.createTableFunctions("tinytable_vqep4mepi8f04nphvnxs");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_jhccpql8kw4fltmmqhqe',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_6gxxoc4y2rhxgovlbixe',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_joihn3bqwq88ugpp5n5s',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_8n0qrqi2pixbf20dt6c9',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_8w1zlnn39vry5pas30iy',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_rjutchvw3pwf7dx14lst',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_1swpui79dttw5mhonck4',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_vdjswxq4grvfaxsc0ig5',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_iijb8eq3isnq26y4tbes',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_9z2ode829oaydl73s4v6',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_bng1cig5sho32ugyt6vg.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_vqep4mepi8f04nphvnxs.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_bng1cig5sho32ugyt6vg td.tinytable_css_jhccpql8kw4fltmmqhqe, #tinytable_bng1cig5sho32ugyt6vg th.tinytable_css_jhccpql8kw4fltmmqhqe { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_bng1cig5sho32ugyt6vg td.tinytable_css_6gxxoc4y2rhxgovlbixe, #tinytable_bng1cig5sho32ugyt6vg th.tinytable_css_6gxxoc4y2rhxgovlbixe { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_bng1cig5sho32ugyt6vg td.tinytable_css_joihn3bqwq88ugpp5n5s, #tinytable_bng1cig5sho32ugyt6vg th.tinytable_css_joihn3bqwq88ugpp5n5s { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_bng1cig5sho32ugyt6vg td.tinytable_css_8n0qrqi2pixbf20dt6c9, #tinytable_bng1cig5sho32ugyt6vg th.tinytable_css_8n0qrqi2pixbf20dt6c9 { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_bng1cig5sho32ugyt6vg td.tinytable_css_8w1zlnn39vry5pas30iy, #tinytable_bng1cig5sho32ugyt6vg th.tinytable_css_8w1zlnn39vry5pas30iy { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_vqep4mepi8f04nphvnxs td.tinytable_css_rjutchvw3pwf7dx14lst, #tinytable_vqep4mepi8f04nphvnxs th.tinytable_css_rjutchvw3pwf7dx14lst { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_vqep4mepi8f04nphvnxs td.tinytable_css_1swpui79dttw5mhonck4, #tinytable_vqep4mepi8f04nphvnxs th.tinytable_css_1swpui79dttw5mhonck4 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_vqep4mepi8f04nphvnxs td.tinytable_css_vdjswxq4grvfaxsc0ig5, #tinytable_vqep4mepi8f04nphvnxs th.tinytable_css_vdjswxq4grvfaxsc0ig5 { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_vqep4mepi8f04nphvnxs td.tinytable_css_iijb8eq3isnq26y4tbes, #tinytable_vqep4mepi8f04nphvnxs th.tinytable_css_iijb8eq3isnq26y4tbes { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_vqep4mepi8f04nphvnxs td.tinytable_css_9z2ode829oaydl73s4v6, #tinytable_vqep4mepi8f04nphvnxs th.tinytable_css_9z2ode829oaydl73s4v6 { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_bng1cig5sho32ugyt6vg" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_vqep4mepi8f04nphvnxs" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -1067,15 +1059,50 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1154,7 +1181,8 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1163,8 +1191,69 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1178,6 +1267,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1340,44 +1430,54 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1475,6 +1575,8 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       }
     }
   });
+  </script><script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">

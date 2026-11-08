@@ -6,7 +6,9 @@ tutorial
 
 A brief walkthrough of surveydown gadgets for creating pages and questions using RStudio.
 
-Author
+Authors
+
+John Paul Helveston
 
 [Pingfan Hu](https://pingfanhu.com)
 

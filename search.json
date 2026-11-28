@@ -218,7 +218,7 @@
   {
     "objectID": "templates/conjoint_tables.html#create-this-template",
     "href": "templates/conjoint_tables.html#create-this-template",
-    "title": "Choice-based-conjoint Survey with Tables",
+    "title": "Choice-based Conjoint Survey with Tables",
     "section": "Create this template",
     "text": "Create this template\nRun this command in your R console:\n\nsurveydown::sd_create_survey(\n  #path = \"path/to/survey\",\n  template = \"conjoint_tables\"\n)",
     "crumbs": [
@@ -230,7 +230,7 @@
   {
     "objectID": "templates/conjoint_tables.html#video-walkthrough",
     "href": "templates/conjoint_tables.html#video-walkthrough",
-    "title": "Choice-based-conjoint Survey with Tables",
+    "title": "Choice-based Conjoint Survey with Tables",
     "section": "Video Walkthrough",
     "text": "Video Walkthrough",
     "crumbs": [
@@ -242,7 +242,7 @@
   {
     "objectID": "templates/conjoint_tables.html#learn-more",
     "href": "templates/conjoint_tables.html#learn-more",
-    "title": "Choice-based-conjoint Survey with Tables",
+    "title": "Choice-based Conjoint Survey with Tables",
     "section": "Learn more",
     "text": "Learn more\n\nStart with a template",
     "crumbs": [
@@ -337,7 +337,7 @@
     "section": "",
     "text": "This page has some helpful suggestions for working with surveydown surveys.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Tips"
     ]
@@ -349,7 +349,7 @@
     "section": "Programmatically generate survey questions",
     "text": "Programmatically generate survey questions\nYou can use  code to programmatically generate survey questions in your survey.qmd file, which can be useful if you have a large number of questions that are similar to each other. One way to do this is to first create a data frame with the question parameters, and then use the sd_question() function to create the questions.\nHere’s an example using map() over the items data frame to generate a list of questions. Note that the list of questions is wrapped in shiny::tagList(), which is necessary for the survey to render properly since the map() function returns a list.\n\n\n\n\n\n\nNote\n\n\n\nThis approach inserts all the questions on the same page. We haven’t found a way to insert these questions on different pages, which would require more sophistication in the map() function.\n\n\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\n# Generate data frame of question parameters\nitems &lt;- tibble::tibble(\n  type = \"mc\",\n  id = as.character(1:3),\n  label = LETTERS[1:3],\n  option = list(c(\n    \"None\" = \"0\", \n    \"A Little\" = \"1\",\n    \"A lot\" = \"2\"\n  ))\n)\n\n# Generate questions\nshiny::tagList(\n  purrr::map(1:nrow(items), function(i) {\n    args &lt;- items[i, ]\n    sd_question(\n      id     = as.character(args$id),\n      type   = args$type,\n      label  = args$label,\n      option = unlist(args$option)\n    )\n  })\n)\n```\n\n\n\n\n\n\n\nA\n\n\n\n\nNone\n\n\n\n\nA Little\n\n\n\n\nA lot\n\n\n\n\n*\n\n\n\nB\n\n\n\n\nNone\n\n\n\n\nA Little\n\n\n\n\nA lot\n\n\n\n\n*\n\n\n\nC\n\n\n\n\nNone\n\n\n\n\nA Little\n\n\n\n\nA lot\n\n\n\n\n*",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Tips"
     ]
@@ -361,7 +361,7 @@
     "section": "",
     "text": "Survey response data is stored in a PostgreSQL database. We recommend using Supabase as a free and open-source option, though you can use any service you want. In this guide, we’ll walk you through the steps for setting up a Supabase project and connecting your surveydown survey to it.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -373,7 +373,7 @@
     "section": "Survey modes",
     "text": "Survey modes\nsurveydown supports three operating modes — database, preview, and local — controlled by the mode setting in your survey.qmd YAML header. These modes determine how and where your response data is stored. See the Survey Settings page for full documentation on each mode.\nIn short: set mode: preview while building your survey, which stores data locally, then remove it (or set it to database) before deploying to store in a database, or set it to local to run the survey on a single computer and store data locally.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -385,7 +385,7 @@
     "section": "Setting up a Supabase project",
     "text": "Setting up a Supabase project\nFirst, navigate to the Supabase website and create an account.\nOnce you are logged in, the page will prompt you to create a project (it’s a green button). Click on it and select your organization. A dialog box will pop up like this:\n\n\n\n\nFill in the project name and give it a strong password. Choose a region that is close to you (or close to your survey audience). All settings can be modified at any time.\n\n\n\n\n\n\nNote\n\n\n\nEach Supabase project is a database that can store multiple tables. Since each surveydown survey requires only one table, you can use the same Supabase project for multiple surveydown surveys.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -397,7 +397,7 @@
     "section": "Getting your Supabase credentials",
     "text": "Getting your Supabase credentials\nOnce your Supabase project is ready, click on the “connect” button at the top, it should look like this:\n\n\n\n\nOn the connection page, click the “Direct” connection option, then select “Transaction pooler”. There you can see the connection URL at the top as well as the individual connection parameters below it. It should look something like this:\n\n\n\n\nYou’ll read the individual connection parameters shown below the URL (host, port, database name, user, password) to configure your database in surveydown.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -409,7 +409,7 @@
     "section": "Storing your database credentials",
     "text": "Storing your database credentials\nBefore connecting to your database, you need to store your credentials. There are two ways to do this:\nOption 1: Interactive setup (recommended)\nRun sd_db_config() with no arguments:\n\nsurveydown::sd_db_config()\n\nThis will prompt you to enter each database credential one by one — host, port, database name, user, password, and table name — which you can read off the connection parameters shown on the Supabase page. The current values are shown in square brackets; press Enter to keep one (e.g. the default \"responses\" table name). When done it should look like this:\n\n\n\n\nOption 2: Passing parameters directly\nInstead of the interactive prompts, you can pass any of the connection parameters as arguments to sd_db_config():\n\nsurveydown::sd_db_config(\n  host     = \"aws-0-us-east-1.pooler.supabase.com\",\n  port     = \"6543\",\n  dbname   = \"postgres\",\n  user     = \"postgres.xxxx\",\n  password = \"YOUR-PASSWORD\",\n  table    = \"responses\"\n)\n\nAny parameter you omit keeps its current stored value (or its default), so this also works for changing just one field — see Modifying credentials below.\nThe .env file\nOnce you have entered your credentials, the function will store them in a .env file in your project folder. We strongly recommend that you do not manually edit this file or share it with others as it stores all of your database credentials, including your password.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -421,7 +421,7 @@
     "section": "Modifying credentials",
     "text": "Modifying credentials\nIf you want to modify your credentials stored in the .env file, you can just run sd_db_config() again and press ‘Enter’ on any parameter you want to leave unchanged while modifying the ones you want to change.\nYou can also pass any of the parameters as arguments to sd_db_config() to change them. For example, if you wanted to only change the table name, you could do this:\n\nsd_db_config(table = 'mytable')\n\nOnce run in the R console, a message will print out confirming that the stored table parameter will now be mytable.\nYou can pass any of the following as arguments to update them: host, dbname, port, user, table, and password.\nFinally, you can also view / modify your database credentials using the sdstudio package, a companion GUI package for surveydown surveys. To do this, launch the app by running this command in the R console:\n\nsdstudio::launch()\n\nThis will open a new browser window where you can navigate to the dashboard for your project. Click on the “Connection Settings” tab to see and edit your database credentials. Once you have made changes, click on the “Test Connection” button to save your updated credentials.\nSee the Local Dashboard page for more information.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -433,7 +433,7 @@
     "section": "Connecting to the database",
     "text": "Connecting to the database\nOnce your credentials are stored in a .env file, add the following to your app.R file in the global scope to connect your survey to the database:\ndb &lt;- sd_db_connect()\nThis reads your credentials from the .env file. If the connection is successful, a message prints to the console confirming it. The survey mode (database, preview, or local) is controlled via the mode key in your survey.qmd YAML — not by sd_db_connect().\nIf the database connection fails (e.g. no .env file or incorrect credentials), a red banner appears at the bottom of every survey page. See Trouble connecting? below if this happens unexpectedly.\n\n\n\n\n\n\nNote\n\n\n\nThe ignore = TRUE argument in sd_db_connect() is deprecated. Use mode: preview in your YAML instead.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -445,7 +445,7 @@
     "section": "Table creation and data operations",
     "text": "Table creation and data operations\nYou never need to manually create a table in the database - it gets automatically created after you first run the survey. After you first set up the config and a .env file is properly created, run your survey locally and click past the first page, then you should see the table get created in the database. You can view it directly on supabase (if you’re using supabase), or you can see the table using the dashboard by running sd_dashboard().\nThe data gets updated in the database on every page turn (each time you push a next button) and after you close the browser, which is usually at the end of the survey, but just in case you close it early it will write to the database then too. This is why you usually have to click past the first page after initial configuration to see the table in the database.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -457,7 +457,7 @@
     "section": "Trouble connecting?",
     "text": "Trouble connecting?\nIf you’re having trouble connecting to your database, try these steps:\n\nAre you certain your password is correct? You can open your .env file in a text reader app or in your IDE to check it.\nAre you certain your credentials are correct? If you run surveydown::sd_db_config() again in your R console, you can see the current values stored in the [] symbols to check if those are correct.\nConsider modifying the gssencmode parameter. Take a look here.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -469,7 +469,7 @@
     "section": "Cookies",
     "text": "Cookies\nBy default, the data on each page will be locally stored in the browser cookies, though you can turn this feature off if you wish (see here).\nThis is done so that the session state can be restored should a respondent lose an internet connection or close the browser on accident, etc. The responses on each page will not be written to the database until the respondent clicks the next button or if they close the browser.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Storing Data"
     ]
@@ -481,7 +481,7 @@
     "section": "",
     "text": "sdstudio is a companion R package with surveydown. It has a single function: sdstudio::launch(), which launches the Surveydown Studio - a locally run shiny app that supports a graphic interface for editing, previewing, and monitoring a survey.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "sdstudio package"
     ]
@@ -493,7 +493,7 @@
     "section": "Installation",
     "text": "Installation\nYou can install sdstudio from CRAN in your R console:\n\ninstall.packages(\"sdstudio\")\n\nor you can install the development version from GitHub:\n\n# install.packages(\"pak\")\npak::pak(\"surveydown-dev/sdstudio\", ask = FALSE)",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "sdstudio package"
     ]
@@ -505,7 +505,7 @@
     "section": "Running the studio",
     "text": "Running the studio\nOnce installed, run this to launch the studio:\n\nsdstudio::launch()",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "sdstudio package"
     ]
@@ -517,7 +517,7 @@
     "section": "Monitoring Survey Responses",
     "text": "Monitoring Survey Responses\nAfter launching the studio, navigate to the Responses tab to access the local dashboard.\nThe Responses tab in the surveydown studio allows you to view your survey data in a user-friendly interface. It contains survey answering statistics and response summarization charts. On the lower part you can preview the survey data sheet. There is a download button for you to obtain the survey data in CSV format.\nOn the top right corner, you can toggle between Local and DB mode. The Local mode grabs the data from your preview_data.csv file, which is an auto-generated file when you don’t connect to a database. The DB mode grabs the data from your connected database.\nLocal Mode\nThis is the Local mode dashboard:\n\nIn this mode, the preview_data.csv file is auto-selected. The attributes of this data file are displayed in different cards, followed by the actual data sheet preview in the “Survey Responses” card.\nDB Mode\nIn this mode, a “Database Connection” card is provided on the top. You can toggle it on and off by clicking the “Settings” button next to the card name. Input your database credentials here and click “Connect”. You’ll see the connection status on the top right corner.\nFor more info on database connection, refer to the Storing Data page.\nThis is how the “Database Connection” card looks like when it’s expanded:\n\n\n\n\n\n\n\nTip\n\n\n\nTherefore, you can either set up your credentials using the sd_db_config() function in your R console, or simply launch this studio app and modify them here.\n\n\nWhen your connection is setup and ready, you can toggle the “Database Connection” card off and view your survey data. The layout is the same as the Local mode described above.\nThis is how the dashboard looks like in DB mode:",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "sdstudio package"
     ]
@@ -529,7 +529,7 @@
     "section": "",
     "text": "This page explains how to show a question with randomized labels (unique labels for each respondent). While this is not the only use case for randomization, it illustrates in general how to implement something where each respondent sees something unique to their survey.\nThe key is to define anything random in the server (app.R file), not the survey (survey.qmd file). If you define a value or question in the survey.qmd file, it will be the same for every respondent.\nBefore reading this, we suggest you first read the reactivity manual to get a general understanding of how reactivity works in surveydown.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Randomization"
     ]
@@ -541,7 +541,7 @@
     "section": "Live randomization",
     "text": "Live randomization\nOne approach is to generate the random labels in the server function “live”, meaning that the labels will be generated when the survey is first loaded. For example, let’s say in my server function I generate three random numbers between 1 and 100 and use them to create the option labels for a multiple choice question:\n\n# Create a vector of options\nq1_options &lt;- c('option 1', 'option 2', 'option 3')\n\n# Randomly sample 3 labels from 1 to 100\nq1_labels &lt;- sample(seq(100), 3) \n\n# Assign the labels to the options\nnames(q1_options) &lt;- q1_labels \n\nq1_options\n\n#&gt;         49         65         25 \n#&gt; \"option 1\" \"option 2\" \"option 3\"\n\n\nRemember that the names of the vector are the labels, so the respondents will see the numbers in the names of the above vector, and the values ('option1', etc.) will be stored in the resulting survey data.\nTo then use these options in a multiple choice question, you would use the sd_question() function also in the server function (not in the survey.qmd file) like this:\n\nsd_question(\n  id = \"q1\",\n  type = \"mc\",  \n  label = \"Which of these numbers is the largest?\",\n  option = q1_options\n)\n\nBy defining this question inside the server function, the question will be created as a reactive question that can then be displayed in the survey.qmd file using the sd_output() function, like this:\n\n```{r}\nsd_output(id = \"q1\", type = \"question\")\n```\n\nOne important caveat to this approach is that the random numbers that are generated are not automatically stored in the survey data (because they are generated live). If you needed to store the random numbers, you can use the sd_store_value() function, like this:\n\nsd_store_value(q1_labels, id = \"q1_labels\")\n\nThis would store the numbers in the q1_labels column of the survey data, which would be concatenated into the single string: 49, 65, 25.\nYou could alternatively use the sd_store_value() function to store each of the random numbers in separate columns, like this:\n\nsd_store_value(q1_labels[1], id = \"q1_label_1\")\nsd_store_value(q1_labels[2], id = \"q1_label_2\")\nsd_store_value(q1_labels[3], id = \"q1_label_3\")",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Randomization"
     ]
@@ -553,7 +553,7 @@
     "section": "Predefined randomization",
     "text": "Predefined randomization\nAn alternative approach is to predefine the randomized labels and store them in a separate design file, and then randomly select a set of labels for each respondent from the design file.\nFor example, let’s generate 10 sets of 3 random numbers between 1 and 100 and store them in a data frame:\n\ndesign &lt;- data.frame(\n  id = rep(1:10, each = 3),\n  numbers = unlist(lapply(1:10, function(x) sample(seq(100), 3)))\n)\n\nhead(design)\n\n#&gt;   id numbers\n#&gt; 1  1      74\n#&gt; 2  1      18\n#&gt; 3  1      49\n#&gt; 4  2      47\n#&gt; 5  2      24\n#&gt; 6  2      71\n\n\nNow we can write this design to a csv file:\n\nreadr::write_csv(design, \"design.csv\")\n\nThen in your server function in the app.R file, you could read in the design file and use it to randomize the labels for each question. Here the only thing you would need to keep track of the randomly chosen row id:\n\n# Read in the design file\ndesign &lt;- readr::read_csv(\"design.csv\")\n\n# Randomly choose a row id\nq1_id &lt;- sample(design$id, 1)\n\n# Store the chosen row id in the survey data (here q1_id will be the column name)\nsd_store_value(q1_id) \n\n# Filter the design to get the chosen row\nnumbers &lt;- design |&gt; \n  filter(id == q1_id) |&gt; \n  pull(numbers)\n\n# Create the options\nq1_options &lt;- c('option 1', 'option 2', 'option 3')\nnames(q1_options) &lt;- numbers\n\n# Create the reactive question\nsd_question(\n  id = \"q1\",\n  type = \"mc\",  \n  label = \"Which of these numbers is the largest?\",\n  option = q1_options\n)\n\nOnce again, you would be able to then display this question in the survey.qmd file using the sd_output() function:\n\n```{r}\nsd_output(id = \"q1\", type = \"question\")\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Randomization"
     ]
@@ -565,7 +565,7 @@
     "section": "",
     "text": "The sd_question() function has many optional arguments for modifying the appearance and behavior of questions. This page demonstrates some of the formatting options.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Formatting"
     ]
@@ -577,7 +577,7 @@
     "section": "Markdown formatting",
     "text": "Markdown formatting\nMarkdown is supported for question labels and option labels.\nQuestion labels\nThe label argument for any question type can accept markdown formatting. For example, the question below uses the * symbol to make some words bold, italic, and bold italic.\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc',\n  id     = 'markdown_label',\n  label  = \"**This** is a question *label* supporting ***markdown***:\",\n  option = c(\n    \"Option A\" = \"option_a\",\n    \"Option B\" = \"option_b\",\n    \"Option C\" = \"option_c\"\n  )\n)\n```\n\n\n\n\n\n\n\nThis is a question label supporting markdown:\n\n\n\n\nOption A\n\n\n\n\nOption B\n\n\n\n\nOption C\n\n\n\n\n*\n\n\n\n\n\n\nOption labels\nMarkdown formatting is also supported for the option labels in question types that have options, such as mc, mc_multiple, mc_buttons, and mc_multiple_buttons. For example:\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc_buttons',\n  id     = 'markdown_buttons',\n  label  = \"The 3 options below support markdown:\",\n  option = c(\n    \"*Option A*\"     = \"option_a\",\n    \"**Option B**\"   = \"option_b\",\n    \"***Option C***\" = \"option_c\"\n  )\n)\n```\n\n\n\n\n\n\n\nThe 3 options below support markdown:\n\n\n\nOption A\nOption B\nOption C\n\n\n\n*",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Formatting"
     ]
@@ -589,7 +589,7 @@
     "section": "HTML formatting",
     "text": "HTML formatting\nHTML formatting is supported for the option labels in question types that have options, such as mc_buttons and mc_multiple_buttons. This allows you to insert mixed content to achieve more complex labels, including plain text, markdown, and HTML code.\nFor example, here is a question with some complex labels for a choice question that include markdown and HTML code to embed images.\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\n# Define the option vector\nhtml_button_options &lt;- c(\"option_1\", \"option_2\", \"option_3\")\n\n# Define option labels that include markdown and HTML code to embed images\nnames(html_button_options) &lt;- c(\n\n  \"**Option 1**&lt;br&gt;\n   &lt;img src='https://raw.githubusercontent.com/surveydown-dev/template_conjoint_buttons/main/images/fuji.jpg' width=100&gt;&lt;br&gt;\n   **Type**: Fuji&lt;br&gt;\n   **Price**: $ 2 / lb&lt;br&gt;\n   **Freshness**: Average\",\n\n  \"**Option 2**&lt;br&gt;\n   &lt;img src='https://raw.githubusercontent.com/surveydown-dev/template_conjoint_buttons/main/images/pinkLady.jpg' width=100&gt;&lt;br&gt;\n    **Type**: Pink Lady&lt;br&gt;\n    **Price**: $ 1.5 / lb&lt;br&gt;\n    **Freshness**: Excellent\",\n\n  \"**Option 3**&lt;br&gt;\n    &lt;img src='https://raw.githubusercontent.com/surveydown-dev/template_conjoint_buttons/main/images/honeycrisp.jpg' width=100&gt;&lt;br&gt;\n    **Type**: Honeycrisp&lt;br&gt;\n    **Price**: $ 2 / lb&lt;br&gt;\n    **Freshness**: Poor\"\n)\n\nsd_question(\n  type   = 'mc_buttons',\n  id     = 'html_buttons',\n  label  = \"A sample survey question using `mc_buttons`\",\n  option = html_button_options\n)\n```\n\n\n\n\n\n\n\nA sample survey question using mc_buttons\n\n\n\nOption 1Type: FujiPrice: $ 2 / lbFreshness: Average\nOption 2Type: Pink LadyPrice: $ 1.5 / lbFreshness: Excellent\nOption 3Type: HoneycrispPrice: $ 2 / lbFreshness: Poor\n\n\n\n*",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Formatting"
     ]
@@ -601,7 +601,7 @@
     "section": "Size formatting",
     "text": "Size formatting\nUse the width, height arguments to change the size of the question.\nFor example, the question below uses the width and height arguments to change the size of a text area question.\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\nsd_question(\n  type  = \"textarea\",\n  id    = \"change_width\",\n  label = \"This text area has width set as 40% and height set as 100px:\",\n  width = \"40%\", \n  height = \"100px\"\n)\n```\n\n\n\n\n\n\n\nThis text area has width set as 40% and height set as 100px:\n\n\n\n*\n\n\n\n\n\n\nIn addition, matrix type questions have an additional size argument:\n\nmatrix_question_width\n\nThis controls the width of the question column in matrix questions. The option column width is automatically calculated based on the remaining space.\nBy default, matrix_question_width is set to NULL, which automatically sizes the question column based on the length of the longest question text.\nYou can override this by setting matrix_question_width to a specific value. The parameter accepts several formats:\n\n\nPercentage string: \"40%\"\n\n\nNumeric string: \"40\"\n\n\nNumeric value: 40\n\n\nAll three formats above result in a 40% width for the question column.\nFor example:\nsd_question(\n  type = \"matrix\",\n  id = \"satisfaction\",\n  label = \"Rate your satisfaction:\",\n  option = c(\n    \"Very unsatisfied\" = 1,\n    \"Unsatisfied\" = 2,\n    \"Neutral\" = 3,\n    \"Satisfied\" = 4,\n    \"Very satisfied\" = 5\n  ),\n  question = c(\n    \"Overall experience\" = \"experience\",\n    \"Customer service\" = \"service\",\n    \"Product quality\" = \"quality\"\n  ),\n  matrix_question_width = \"40%\"  # Question column takes 40% of width\n)",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Formatting"
     ]
@@ -613,7 +613,7 @@
     "section": "",
     "text": "This page discusses how to create pages and navigate between them in a surveydown survey.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Page Navigation"
     ]
@@ -625,7 +625,7 @@
     "section": "Defining pages",
     "text": "Defining pages\nIn surveydown, pages can be defined using two different syntax options:\n\n\nShorthand syntax (recommended)\nFence syntax\n\nShorthand syntax\nThe shorthand syntax uses three dashes --- followed by the page ID to mark the start of a page. Each new page delimiter automatically closes the previous page, so you don’t need explicit closing tags:\n\n--- page1\n\nPage 1 content here\n\n--- page2\n\nPage 2 content here\n\nThis is the recommended approach as it’s more concise and easier to read.\nFence syntax\nAlternatively, you can define pages using fences (:::), which explicitly mark both the start and end of each page:\n\n::: {.sd_page id=page1}\n\nPage 1 content here\n\n:::\n\n::: {.sd_page id=page2}\n\nPage 2 content here\n\n:::\n\nWith fence syntax, we use three colon symbols :::, called a “fence”, to mark the start and end of pages. This notation is commonly used in Quarto for a variety of use cases, like defining subfigures in images.\nIn the starting fence, you need to define the class as .sd_page and provide a page id (e.g. page1 and page2 in the example above). Then anything you put between the page fences will appear on that page.\nBoth syntaxes work identically - choose whichever you find more readable.\nIf you are using RStudio, you can also make use of the page gadget to create pages under the “Addins” dropdown menu. You can easily link the gadget with a keyboard shortcut from the “Tools” menu. Check out this blog post for a detailed walkthrough.\nHere is what the Survey Page Gadget looks like in RStudio:",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Page Navigation"
     ]
@@ -637,7 +637,7 @@
     "section": "Navigation buttons",
     "text": "Navigation buttons\nBy default, a Next button is automatically added to each page to allow respondents to move forward through the survey. You don’t need to add these buttons yourself.\nTo add a Previous button to every page so respondents can go back, you don’t need to edit each page individually. Just set show-previous: yes under survey-settings in your survey.qmd YAML header:\nsurvey-settings:\n  show-previous: yes\nThis (and other global navigation defaults, like the button labels) is applied to every page automatically. See the Survey Settings page for the full list of options.\nIf instead you want to control the buttons on a single page only, you can manually add navigation buttons using the sd_nav() function inside a code chunk on that page, which overrides the global settings for that specific page, like this:\n\n```{r}\nsd_nav()\n```\n\nThe sd_nav() function allows you control over the labels using the label_next and label_prev arguments, e.g.:\n\nlabel_next = \"Next Page\"\nlabel_prev = \"Previous Page\"\n\nYou can also control whether to show either button at all using the following arguments:\n\n\nshow_next: Set to TRUE or FALSE to show the next button or not.\n\nshow_prev: Set to TRUE or FALSE to show the previous button or not.\n\nshow_buttons: Set to TRUE or FALSE to show both buttons or not.\n\nFinally, you can also control which page to navigate to next using the page_next argument (see Direct Forward Skipping below).",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Page Navigation"
     ]
@@ -649,7 +649,7 @@
     "section": "Skipping Forward",
     "text": "Skipping Forward\nDirect Forward Skipping\nYou can send the survey respondent to other forward pages by changing the value assigned to the page_next argument in the sd_nav() function. For example, to send the user to a page with the id page3, you can use:\n\n```{r}\nsd_nav(page_next = 'page3')\n```\n\nConditional Forward Skipping\nWhile basic page navigation is handled automatically (or with the sd_nav() function for more fine-tuned control), you can override this static navigation in your server function with the sd_skip_if() function to send the respondent to a forward page based on some condition.\nA common example is the need to screen out people based on their response(s) to a question. Let’s say you need to screen out people who do not own a vehicle. To do this, you would first define a question in your survey.qmd file about their vehicle ownership, e.g.:\n\n```{r}\nsd_question(\n  type  = 'mc',\n  id    = 'vehicle_ownership',\n  label = \"Do you own your vehicle?\",\n  option = c(\n    'Yes' = 'yes',\n    'No'  = 'no'\n  )\n)\n```\n\nYou would also need to define a screenout page to send respondents to, like this:\n\n--- screenout\n\nSorry, but you are not qualified to take our survey.\n\nThen in the server function in the app.R file, you can use the sd_skip_if() function to define the condition under which the respondent will be sent to the target screenout page, like this:\n\nserver &lt;- function(input, output, session) {\n\n  sd_skip_if(\n    sd_value(\"vehicle_ownership\") == \"no\" ~ \"screenout\"\n  )\n\n  # ...other server code...\n\n}\n\nYou can provide multiple conditions to the sd_skip_if() function, each separated by a comma. The structure for each condition is always:\n\n&lt;condition&gt; ~ \"target_page_id\"\n\nIn the example above, sd_value(\"vehicle_ownership\") == \"no\" is the condition, and \"screenout\" is the target page that the respondent will be sent to if the condition is met.\nTake a look at the Common Conditions section for examples of other types of supported conditions you can use to conditionally control the survey flow.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Page Navigation"
     ]
@@ -661,7 +661,7 @@
     "section": "",
     "text": "Once you have your database properly set up and your survey is live, you can fetch the data using the sd_get_data() function.\nTo do so, you have to first create a database connection using the sd_db_connect() function:\n\ndb &lt;- sd_db_connect()\n\nOnce you have created a successful database connection, you need to use the connection to fetch the data, like this:\n\ndata &lt;- sd_get_data(db)\n\nHere the data object will be a data.frame with the data from your database table.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Fetching Data"
     ]
@@ -673,7 +673,7 @@
     "section": "",
     "text": "Once you have your database properly set up and your survey is live, you can fetch the data using the sd_get_data() function.\nTo do so, you have to first create a database connection using the sd_db_connect() function:\n\ndb &lt;- sd_db_connect()\n\nOnce you have created a successful database connection, you need to use the connection to fetch the data, like this:\n\ndata &lt;- sd_get_data(db)\n\nHere the data object will be a data.frame with the data from your database table.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Fetching Data"
     ]
@@ -685,7 +685,7 @@
     "section": "Live-polling Data",
     "text": "Live-polling Data\n\n\n\n\n\n\nTip\n\n\n\nRun the live-polling template of a reactive plot for an example of live-polling data.\n\n\nThe above example is intended for an analysis context, where all you want to do is to fetch the latest data from your database. However, you may also want to fetch the data in a reactive context (i.e. in your survey). For example, perhaps you want to show respondents a bar chart of the most common responses to a question. The sd_get_data() function is compatible with reactive fetching as well - just call it inside the server() function in your app.R file:\n\nserver &lt;- function(input, output, session) {\n\n  data &lt;- sd_get_data(db)\n\n  sd_server()\n\n}\n\nNow the data object will be a reactive expression, not a data.frame. To use it, you have to call it with () to get the latest data as a data.frame. For example:\n\nserver &lt;- function(input, output, session) {\n\n  data &lt;- sd_get_data(db, refresh_interval = 5)\n\n  output$my_plot &lt;- renderPlot({  \n    my_data &lt;- data()\n    # insert code here to make a plot with my_data\n  })\n\n  sd_server()\n\n}\n\nHere the my_data object will be a data.frame with the latest data from your database, refreshed every 5 sections according to the refresh_interval parameter (5 seconds is the default value), which you could then use to make a plot.\nIn this example, the output$my_plot object will be a plot, which you can then display in your survey by placing plotOutput(\"my_plot\") in a code chunk somewhere in your survey.qmd file.\nSee the Reactivity page for more information on how to use reactivity in your survey.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Data Management",
       "Fetching Data"
     ]
@@ -697,7 +697,7 @@
     "section": "",
     "text": "Often times you will want to include external resources in your survey, things like images, videos, etc. While you can easily include these in your survey.qmd file by referencing their location in your survey project folder, these resources may not always be available in the shiny app defined in your app.R file.\nTo address this, you should always place external resources in a separate folder and then make sure that folder is added to Shiny’s resource path. You can do this in your app.R file by using the sd_include_folder() function at the beginning of the file after loading the surveydown package, like this:\nlibrary(surveydown)\n\nsd_include_folder(\"resources\")\nThis will make all files in a folder called resources available to Shiny.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "External Resources"
     ]
@@ -709,7 +709,7 @@
     "section": "Default folders",
     "text": "Default folders\nThe surveydown package will automatically add the following folders to Shiny’s resource path:\n\nwww\nimages\ncss\njs\n\nIf any of these folders exist in your project, they will automatically be added to Shiny’s resource path. For this reason, we recommend that you always put images inside a images folder in your project directory, css files inside a css folder, and so on. This will make it easier to manage your resources and ensure that they are always available to Shiny.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "External Resources"
     ]
@@ -721,7 +721,7 @@
     "section": "",
     "text": "Before deploying your survey, make sure everything is working locally. You should have done the following:\n\nYou have locally previewed your app.R file by clicking the “Run App” button in RStudio or in your R console running the code shiny::runApp('app.R').\nYou have set up a database connection to store survey responses (e.g. using Supabase) and have already stored the database credentials using the sd_db_config() function (see the Storing Data page for details).\n\nWith these steps completed, you are ready to deploy your survey online.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Deployment"
     ]
@@ -733,7 +733,7 @@
     "section": "",
     "text": "Before deploying your survey, make sure everything is working locally. You should have done the following:\n\nYou have locally previewed your app.R file by clicking the “Run App” button in RStudio or in your R console running the code shiny::runApp('app.R').\nYou have set up a database connection to store survey responses (e.g. using Supabase) and have already stored the database credentials using the sd_db_config() function (see the Storing Data page for details).\n\nWith these steps completed, you are ready to deploy your survey online.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Deployment"
     ]
@@ -745,7 +745,7 @@
     "section": "Using a skill",
     "text": "Using a skill\nIf you are familiar with AI or agentive engineering, you can use this skill to expedite your server deployment. Simply install and invoke /surveydown-skill in your AI agent, and use it to deploy your survel. Visit the surveydown agentic skill page for more information.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Deployment"
     ]
@@ -757,7 +757,7 @@
     "section": "Deploy by hand",
     "text": "Deploy by hand\nA surveydown survey is a live Shiny application, not a static website, so it must be hosted on a service that can run R.\n\n\n\n\n\n\nNote\n\n\n\nYou may have deployed other Quarto documents on Quarto Pub before, but this service is only for static websites, so you SHOULD NOT use Quarto Pub (or other static hosts like GitHub Pages or Netlify) for your survey deployment.\n\n\nWe recommend three hosting platforms, all of which the agentic skill can deploy to automatically:\n\nPosit Connect Cloud — Posit’s managed home for R/Shiny apps and the recommended successor to the retiring shinyapps.io. The free plan allows 5 applications, and you publish straight from the rsconnect package.\nHugging Face Spaces — runs your survey as a Docker Space on a clean URL. The free tier can run roughly 3 surveys at once.\nGoogle Cloud Run — runs each survey as its own container with no limit on the number of surveys. Idle services scale to zero (≈ $0 when unused), but a billing card is required on the project.\n\nYou can also install Posit Connect on your own server, which is the recommended approach for remaining compliant with any security protocols your organization requires.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Deployment"
     ]
@@ -769,7 +769,7 @@
     "section": "",
     "text": "If you have an html widget that isn’t yet directly supported by surveydown, you can still use it by defining it in the server and using the sd_question_custom() function to store the value in the resulting survey data.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Custom Questions"
     ]
@@ -781,7 +781,7 @@
     "section": "Basic Syntax",
     "text": "Basic Syntax\nUse the sd_question_custom() function to create custom questions. The function requires the following arguments:\n\n\nid: A unique identifier for the question, which will be used as the variable name in the resulting survey data (just like the id in sd_question()).\n\nlabel: The label that will be displayed on the question in the survey.\n\noutput: The output widget. This needs to be an output function designed for shiny, e.g. leafletOutput(), plotOutput(), etc.\n\nvalue: The value to be returned by the question. This must be a reactive value that updates based on user interaction with the output widget (e.g. selecting a state on a leaflet map).\n\nheight (optional): The height of the widget in pixels, defaults to 400.\n\nBelow is the basic syntax for creating a custom question:\nsd_question_custom(\n  id     = \"some_id\",\n  label  = \"Some Label\",\n  output = \"some_output_widget\",\n  value  = \"some_reactive_value\"\n)\nTo make sd_question_custom() work, you need to define the UI and functionality you want in the server() function in the app.R file. We have two examples that show how to set this up: an interactive map using leaflet, and an interactive plot using plotly.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Custom Questions"
     ]
@@ -793,7 +793,7 @@
     "section": "Leaflet Map Example",
     "text": "Leaflet Map Example\nTo reproduce this example, proceed to the Custom Leaflet Map template. This template has a leaflet map that looks like the map below. When a user clicks on the map, it turns orange and stores the selected state in the resulting survey response data:\n\nWhich state do you live in?",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Custom Questions"
     ]
@@ -805,7 +805,7 @@
     "section": "Plotly Chart Example",
     "text": "Plotly Chart Example\nTo reproduce this example, proceed to the Custom Plotly Chart template. This template has a plotly scatterplot map that looks like the chart below. When a user clicks on one of the points, it displays the point value and stores the point in the resulting survey response data:\n\nClick on a point to select it:",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Custom Questions"
     ]
@@ -817,7 +817,7 @@
     "section": "",
     "text": "Every surveydown survey is composed of a survey and an app, defined in two separate files:\n\n\nsurvey.qmd: A Quarto document that contains the main survey content, such as pages, questions, and navigation buttons. It is a standard Quarto document, so you can use any text editor or IDE to insert content.\n\napp.R: An R script defining a Shiny app that contains the global settings (libraries, database configuration, etc.) and any server configurations (e.g., conditional page skipping / question display, etc.).\n\nThese files must be named survey.qmd and app.R.\n\n\n\n\n\n\nNote\n\n\n\nYou do NOT need to render the survey.qmd file, and in fact we do not recommend doing so as the rendered output will not necessarily look like your final survey. Instead, to preview your survey you should locally run your survey by running the app.R file.\n\n\nHere is an example set of files for a basic survey:\n\n\nsurvey.qmd\napp.R\n\n\n\n\n---\nformat: html\n---\n\n```{r}\nlibrary(surveydown)\n```\n\n--- welcome\n\n# Welcome to our survey!\n\n```{r}\nsd_question(\n  type  = 'mc',\n  id    = 'penguins',\n  label = \"Which type of penguin do you like the best?\",\n  option = c(\n    'Adélie'    = 'adelie',\n    'Chinstrap' = 'chinstrap',\n    'Gentoo'    = 'gentoo'\n  )\n)\n```\n\n--- end\n\nThis is the last page of the survey.\n\n```{r}\nsd_close()\n```\n\n\n\n\nlibrary(surveydown)\n\n# Connects to database\ndb &lt;- sd_db_connect()\n\n# Main UI\nui &lt;- sd_ui()\n\nserver &lt;- function(input, output, session) {\n  # Main server\n  sd_server(db)\n}\n\nshiny::shinyApp(ui = ui, server = server)",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Basic Components"
     ]
@@ -829,7 +829,7 @@
     "section": "",
     "text": "Every surveydown survey is composed of a survey and an app, defined in two separate files:\n\n\nsurvey.qmd: A Quarto document that contains the main survey content, such as pages, questions, and navigation buttons. It is a standard Quarto document, so you can use any text editor or IDE to insert content.\n\napp.R: An R script defining a Shiny app that contains the global settings (libraries, database configuration, etc.) and any server configurations (e.g., conditional page skipping / question display, etc.).\n\nThese files must be named survey.qmd and app.R.\n\n\n\n\n\n\nNote\n\n\n\nYou do NOT need to render the survey.qmd file, and in fact we do not recommend doing so as the rendered output will not necessarily look like your final survey. Instead, to preview your survey you should locally run your survey by running the app.R file.\n\n\nHere is an example set of files for a basic survey:\n\n\nsurvey.qmd\napp.R\n\n\n\n\n---\nformat: html\n---\n\n```{r}\nlibrary(surveydown)\n```\n\n--- welcome\n\n# Welcome to our survey!\n\n```{r}\nsd_question(\n  type  = 'mc',\n  id    = 'penguins',\n  label = \"Which type of penguin do you like the best?\",\n  option = c(\n    'Adélie'    = 'adelie',\n    'Chinstrap' = 'chinstrap',\n    'Gentoo'    = 'gentoo'\n  )\n)\n```\n\n--- end\n\nThis is the last page of the survey.\n\n```{r}\nsd_close()\n```\n\n\n\n\nlibrary(surveydown)\n\n# Connects to database\ndb &lt;- sd_db_connect()\n\n# Main UI\nui &lt;- sd_ui()\n\nserver &lt;- function(input, output, session) {\n  # Main server\n  sd_server(db)\n}\n\nshiny::shinyApp(ui = ui, server = server)",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Basic Components"
     ]
@@ -841,7 +841,7 @@
     "section": "survey.qmd",
     "text": "survey.qmd\nThe survey.qmd file is where you will define all of the main survey content, such as pages, questions, and navigation buttons.\nYAML header\nThe YAML header is at the top of the survey.qmd file. It is where you specify all global settings for your survey. If you do not specify a YAML header, all default settings will be used. The simplest YAML header just specifies the output format as HTML, like this:\n---\nformat: html\n---\nThe YAML header can also contain other settings, such as theme settings, survey settings, and system message settings. See the Survey Settings page for details.\nThe rest of the content in the survey.qmd file is the content you want in your survey, including pages, navigation buttons, and questions.\nDefining pages\nIn surveydown, pages are defined using the shorthand syntax with three dashes --- followed by the page ID:\n\n--- page1\n\nPage 1 content here\n\n--- page2\n\nPage 2 content here\n\nEach new page delimiter automatically closes the previous page, so you don’t need explicit closing tags.\nAlternatively, you can use fence syntax with ::: to explicitly mark the start and end of pages (see the Page Navigation page for details on both syntax options).\nAdding questions\nEvery survey question is created using the sd_question() function inside a code chunk. The question type is defined by the type argument.\nFor example, to add a multiple choice question, you could insert the following code chunk:\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\nsd_question(\n  type = 'mc',\n  id = 'penguins',\n  label = \"Which is your favorite type of penguin?\",\n  option = c(\n    'Adélie' = 'adelie',\n    'Chinstrap' = 'chinstrap',\n    'Gentoo' = 'gentoo'\n  )\n)\n```\n\n\n\n\n\n\n\nWhich is your favorite type of penguin?\n\n\n\n\nAdélie\n\n\n\n\nChinstrap\n\n\n\n\nGentoo\n\n\n\n\n*\n\n\n\n\n\n\nThe sd_question() function can be used to create a variety of question types, like text input, select drop down choices, and more by changing the type argument (see the Question Types page for more on the types of questions supported)\nThe function has many other arguments for customizing the look and feel of the question, such as the height and width (see the Question Formatting page).\nBy default all questions are optional, but you can make questions required in the survey settings (see the Survey Settings page for details).\nNavigation buttons\nBy default, navigation buttons are automatically added to each page to allow respondents to move forward through the survey. To change the global settings (e.g., add a previous button on all pages, change the message shown on all next buttons, etc.), you can edit the survey settings in the YAML header (see the Survey Settings page for details).\nAdditionally, you can also manually add navigation buttons using the sd_nav() function inside code chunks on any page, which will override the global settings for that specific page, like this:\n\n```{r}\nsd_nav()\n```\n\nThe sd_nav() function allows you to control mutliple aspects of the navigation buttons on a given page, including control over the labels used in the navigation buttons, control over whether to show either button at all, and control over which page to navigate to next. See the Navigation Buttons page for more details.\nEnding the survey\nThe simplest way to end a survey is to create a page with no sd_next() button on it. This will effectively serve as a ending page, because the respondent will not be able to navigate anywhere else once reaching a page with no next button.\nFor example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see Conditional Survey Flow). You can do this by creating a page with no sd_next() button on it, like this:\n\n--- screenout\n\nSorry, you are not eligible for this survey.\n\nYou can close this window now.\n\nWhen a respondent reaches this page, they will not be able to navigate anywhere else, so the survey is over.\nYou can also add a button to end the survey programmatically using the sd_close() function inside a code chunk, like this:\n\n```{r}\nsd_close()\n```\n\nThis will create a button with the label “Exit Survey” that the respondent can click on to close the survey window. If you want to customize the label, use the label argument, like this:\n\n```{r}\nsd_close(label = 'Close Window')\n```\n\nThis button can be added anywhere in the survey, not necessarily on the last page - all it does is close the browser window.\nFinally, you can also add a button to end the survey and redirect the respondent to another page. You can do this using the sd_redirect() function, like this:\n\n\nCode chunk\nOutput\n\n\n\n\nsd_redirect(\n  id     = \"redirect\",\n  url    = \"https://www.google.com\",\n  label  = \"Redirect to Google\",\n  button = TRUE,\n  newtab = TRUE\n)\n\n\n\n\n\n\n\nRedirect to Google\n\n\n\n\n\n\n\nThis will create a button with the label “Redirect to Google” that the respondent can click on to be redirected to Google. You can also customize the url to include url parameters. See the External Redirect page for more details.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Basic Components"
     ]
@@ -853,7 +853,7 @@
     "section": "app.R",
     "text": "app.R\nThe main components of the app.R file are:\n\n\nGlobal settings: where you load the surveydown package and define the database connection.\n\nServer: where you define the logic of the survey (conditional question display / conditional survey flow, etc.)\n\nGlobal settings\nThe global settings are at the top of the app.R file. At a minimum, you need to load the surveydown package and define the database connection. You can also load other packages / global objects here if you need to. It typically looks like this:\n\nlibrary(surveydown)\n\n# sd_db_config()\ndb &lt;- sd_db_connect()\n\nThe db object is used to store survey data - see the Storing Data page for details on how to set up the database connection.\nServer\nThe server() function is a standard Shiny server function that takes input, output, and session as arguments. It is where you can set custom control logic and other configuration options, such as conditional showing logic with the sd_show_if() function, conditional page skipping logic with the sd_skip_if() function, or conditional stopping logic with the sd_stop_if() function. It is also where you can control the logic for reactive elements in your survey.\nIf you create a new survey using a template, the server() function might look something like this:\n\nserver &lt;- function(input, output, session) {\n\n  # Define conditional skip logic \n  # (skip forward to page if a condition is TRUE)\n  sd_skip_if()\n\n  # Define conditional display logic \n  # (show a question if a condition is TRUE)\n  sd_show_if()\n\n  # Main server to control the app\n  sd_server(db = db)\n\n}\n\nThe sd_server() function at the bottom makes everything run. It also includes some optional arguments that you can use to customize the survey.\n\n\n\n\n\n\nNote\n\n\n\nThe db = db argument in sd_server() is required if you are using a database connection, which should be defined using the sd_database() function as mentioned above in the Global Settings section. See the Store Data page for more details.\n\n\nLaunch app\nAt the very bottom of the app.R file, you will see the following code:\n\nshiny::shinyApp(ui = ui, server = server)\n\nThis code defines the Shiny app and should always be at the bottom of the app.R file.\nLocal run\nTo preview your survey, you can run the Shiny app locally by clicking the “Run App” button in RStudio or in your R console run the code shiny::runApp('app.R'). Typically, RStudio will launch the app in a new window, but you can also choose to have the app launch in a dedicated viewer pane, or in your external web browser. Make your selection by clicking the icon next to Run App:",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Basic Components"
     ]
@@ -865,7 +865,7 @@
     "section": "",
     "text": "The surveydown-skill is an agentic skill that teaches an AI coding agent (like Claude Code) how to work with surveydown surveys end to end. Instead of explaining surveydown’s syntax, hosts, and settings to your agent every time, you install the skill once and it knows how to author, host, and demo a survey on its own.\nWe have implemented the skill to become compatible with Claude Code. If you use Claude Code, you can follow the installation instructions and use it right away. If you use other agents, such as CodeX or Gemini, it is also not hard to convert the skill to make it compatible with those agents.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -877,7 +877,7 @@
     "section": "Installation",
     "text": "Installation\n\nClaude Code\nThe skill installs into Claude Code with a single command:\nnpx skills add surveydown-dev/surveydown-skill -a claude-code -g -y\nThis installs the skill globally to ~/.claude/skills/, which can be used in any of your new Claude Code sessions. Re-running the same command pulls the latest version.\nTo uninstall, run this command:\nnpx skills remove surveydown-dev/surveydown-skill -g\n\n\nOther agents\nIf you work with an agent other than Claude Code, such as Codex or Gemini, you can still use this skill. Visit the skill’s GitHub repository at surveydown-dev/surveydown-skill and download or clone it to your computer:\ngit clone https://github.com/surveydown-dev/surveydown-skill.git\nThe skill is just a set of plain Markdown instructions and helper scripts, so it isn’t locked to any one agent. Point your agent at the cloned folder and ask it to adapt the skill to your agent’s own format (for example, Codex’s AGENTS.md or Gemini’s instruction files). The agent can read the SKILL.md and section guides and rewrite them into whatever structure your tool expects.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -889,7 +889,7 @@
     "section": "Usage",
     "text": "Usage\nOnce installed, invoke the skill by the /surveydown-skill command in your agent. By design, your agent will also look through the installed skills on your computer, so even if you do not invoke a skill yourself, your agent will be smart enough to invoke it automatically.\nThe skill is organized around four things you can do with a survey: create a survey, connect a database, deploy online, and record a video walkthrough.\nHere are some example prompts that you can give to your agent:\n\n\n\n What you'll do\n Example prompt\n\n \n  Create a survey\n  \n   \n    Make me a surveydown survey about coffee preferences.\n    \n     \n     CopyCopied!\n    \n   \n  \n \n\n \n  Connect a database\n  \n   \n    /surveydown-skill connect my survey to a Supabase database.\n    \n     \n     CopyCopied!\n    \n   \n  \n \n\n \n  Deploy online\n  \n   \n    Deploy this survey to Hugging Face Spaces.\n    \n     \n     CopyCopied!\n    \n   \n  \n \n\n \n  Record a video walkthrough\n  \n   \n    /surveydown-skill record a video walkthrough of my survey.\n    \n     \n     CopyCopied!",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -901,7 +901,7 @@
     "section": "Create a survey",
     "text": "Create a survey\nThe agent scaffolds a new survey, a folder holding a survey.qmd (pages, questions, navigation) and an app.R (the Shiny app). It offers three starting points:\n\nMinimum starter — the bare default template: two pages, one multiple-choice and one text question, plus a finish page.\nThemed showcase — a richer survey built from one of the 17 official templates that demonstrate a real feature (varied question types, conditional logic, randomization, reactivity, conjoint, custom Plotly/Leaflet questions, and more).\nCustom survey — you describe the topic, questions, and flow, and the agent composes one from the template patterns.\n\nThe agent asks what survey you want and where to create it, scaffolds the files, and leaves it in mode: preview (responses saved to a local preview_data.csv) so you can preview it immediately with Run App in RStudio.\n\n\n\n\n\n\nTipExample prompts\n\n\n\n\n“Create a new surveydown survey with a few demographic questions.”\n“Scaffold the conditional skipping template into a folder called pilot-survey.”\n“Build a 3-page customer feedback survey: a rating slider, a multiple-choice, and a comment box.”",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -913,7 +913,7 @@
     "section": "Connect a database",
     "text": "Connect a database\nBy default a new survey writes responses to a local CSV, which is fine for testing but lost when the app restarts. This section switches the survey to a durable PostgreSQL database (the docs recommend Supabase as a free option) so responses are collected for real.\nThe agent locates your survey, asks whether you already have database credentials, and if not, walks you through creating a free Supabase project. It then writes the six SD_* credentials into a git-ignored .env file (via sd_db_config()), confirms app.R calls sd_db_connect(), flips the survey’s setting to mode: database, and verifies the connection. Credentials stay in the local .env and are never committed or pasted into the chat.\n\n\n\n\n\n\nTipExample prompts\n\n\n\n\n“Connect my survey to a database so responses are saved durably.”\n“I have a Supabase project already, wire pilot-survey up to it.”\n“Switch this survey to database mode and check that the connection works.”",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -925,7 +925,7 @@
     "section": "Deploy online",
     "text": "Deploy online\nA surveydown survey is a live R/Shiny app, so it needs a host that runs R, not a static host like GitHub Pages or Netlify. The skill supports the three valid hosts, each as its own deployment technique. The tooling treats your survey folder as the source of truth: it generates host-specific packaging and pushes it, but never modifies your survey.\nFor every host the agent always confirms two survey settings first, the data mode (local / preview / database) and whether to use cookies (per-browser resume), then handles the packaging and push for you.\n\nHugging Face Spaces\nDeploys the survey as a Docker Space served on a clean URL (https://&lt;owner&gt;-&lt;space&gt;.hf.space). The free tier runs roughly 3 surveys at once. The agent creates the Space if needed, uploads the survey, and for a database-mode survey syncs the SD_* credentials to the Space’s Secrets automatically. It can also wait for the build and report the live URL.\n\n\n\n\n\n\nTipExample prompts\n\n\n\n\n“Deploy this survey to Hugging Face Spaces.”\n“Push pilot-survey to Hugging Face as myname/pilot and wait until it’s running.”\n\n\n\n\n\nPosit Connect Cloud\nPublishes the survey via rsconnect to Posit’s managed R/Shiny host (the successor to the retiring shinyapps.io), served at https://&lt;account&gt;-&lt;slug&gt;.share.connect.posit.cloud. The free plan allows 5 applications. The agent sets the display title and custom URL slug for you, ships database credentials as content secrets, and tunes the survey for fast cold starts.\n\n\n\n\n\n\nTipExample prompts\n\n\n\n\n“Deploy this survey to Posit Connect Cloud with the title ‘Customer Feedback’.”\n“Publish pilot-survey to Connect Cloud at the slug pilot.”\n\n\n\n\n\nGoogle Cloud Run\nDeploys each survey as its own Cloud Run service with no limit on the number of surveys. Services scale to zero when idle, so an unused survey costs about $0, but a billing card is required on the project. The agent shows the billing caveat once, builds and deploys the container, stores database credentials in Google Secret Manager, and prints the live URL plus a dashboard link.\n\n\n\n\n\n\nTipExample prompts\n\n\n\n\n“Deploy this survey to Google Cloud Run.”\n“Put pilot-survey on Cloud Run in us-central1 with 2Gi of memory.”\n\n\n\n\n\n\n\n\n\nNote\n\n\n\nNot sure which host to pick? Just say you want to deploy a survey online and the agent will lay out the three options (and their free-tier limits) before choosing.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -937,7 +937,7 @@
     "section": "Record a video walkthrough",
     "text": "Record a video walkthrough\nWhen a survey can’t be hosted online (for example a free tier is full) but still needs a demo people can watch, the skill records one locally. It renders the survey, opens a visible Chrome window, drives a cursor through every question answering each one, and screen-captures the run to an .mp4 next to the survey.\nThis reuses surveydown’s own browser-automation test helpers as the interaction engine, so every question type is driven correctly. It is currently macOS only and needs Chrome, ffmpeg, and Screen Recording permission for your terminal. The section also documents how to publish the resulting video in a GitHub README.\n\n\n\n\n\n\nTipExample prompts\n\n\n\n\n“Record a video walkthrough of the reactive drilldown template.”\n“Make an mp4 demo of pilot-survey answering every question.”\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe full skill, including each section’s guide and tooling, lives on GitHub at surveydown-dev/surveydown-skill.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Agentic Skill"
     ]
@@ -949,7 +949,7 @@
     "section": "",
     "text": "Welcome to your first surveydown survey!\nWe recommend reading the Getting Started page to get a sense of how to use surveydown and perform your basic setups. The rest of the documentation covers more details on how to use surveydown.\n\nClick here to get started!\n\n\n\n\n\n Back to top",
     "crumbs": [
-      "Documentation"
+      "Docs"
     ]
   },
   {
@@ -1209,7 +1209,7 @@
     "href": "blog/2024-08-21-introducing-surveydown/index.html#reactivity",
     "title": "Introducing surveydown: A markdown-based framework for generating surveys with Quarto and shiny",
     "section": "Reactivity",
-    "text": "Reactivity\nOne other feature that is particularly powerful is the ability to use R code in your survey via Shiny’s reactive programming. This allows you to make your survey more interactive and to use the full power of R to create custom functionality.\nDemo 1: Displaying content based on previous responses\nLet’s say you wanted to create a survey that asked the respondent’s name, and then displayed a personalized message based on their name. You could do this by first asking their name:\n\nsd_question(\n  type  = \"text\",\n  id    = \"name\",\n  label = \"What is your name?\"\n)\n\nThen you can use the sd_display_value(\"name\") function to display the value of the name question in other parts of your survey. For example:\n\nWelcome, `r sd_display_value(\"name\")`!\n\nWhich would render as something like “Welcome, Dave!” (assuming the respondent entered “Dave” in the name question). This works because the sd_display_value() function is reactive, meaning it will update the display based on the respondent’s responses.\nDemo 2: Displaying randomized question labels\nLet’s say you wanted to show a series of questions, but you wanted to randomize the labels shown for each question. You could do this by first defining a list of labels, and then using the sd_question_reactive() function to create a question that will display a random label from the list.\nFor example, let’s ask the respondent to rate different car brands from a random set of brands. You could first pre-define the randomized sets of brands for each respondent and store it as a csv file, like this:\n\nbrands &lt;- c(\"Toyota\", \"Ford\", \"Chevrolet\", \"Honda\", \"Nissan\", \"Tesla\")\ndesign &lt;- data.frame(\n  respondent_id = rep(1:10, each = 3),\n  brand = unlist(lapply(1:10, function(x) sample(brands, 3, replace = FALSE)))\n)\nwrite_csv(design, \"design.csv\")\n\nThis would make a design file that looks like this:\n\n\n#&gt;   respondent_id     brand\n#&gt; 1             1    Toyota\n#&gt; 2             1     Honda\n#&gt; 3             1     Tesla\n#&gt; 4             2     Tesla\n#&gt; 5             2    Nissan\n#&gt; 6             2 Chevrolet\n\n\nNote that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).\nThen in your server code chunk, you could read in the design file and use it to randomize the labels for each question based on a randomly chosen respondent:\n\ndesign &lt;- read_csv(\"design.csv\")\nresp_id &lt;- sample(design$respondent_id, 1)\ndf_resp &lt;- design %&gt;% filter(respondent_id == resp_id)\n\noptions &lt;- c(1, 2, 3)\nnames(options) &lt;- df_resp$brand\n\nsd_question_reactive(\n  type  = \"mc\",\n  id    = \"brands\",\n  label = \"Which of these brands do you like best?\",\n  option = options\n)\n\nHere the sd_question_reactive() function is used because the labels depend on the randomly chosen respondent. This means the labels will be different for each respondent.\nSince this is a reactive question, this code must be placed inside the server code chunk, not where you want it to appear in the survey. To define where in the survey the question should appear, you use the sd_display_question() function with the id set to the same value as the id in the sd_question_reactive() function, like this:\n\nsd_display_question(id = \"brands\")\n\nNow the brands question will be displayed in the survey where you put this code chunk.\nNote that all question responses are automatically saved to the database, but if you wanted to store some other value (e.g. the randomly chosen respondent_id), you could do that with the sd_store_value() function, like this:\n\nsd_store_value(resp_id)"
+    "text": "Reactivity\nOne other feature that is particularly powerful is the ability to use R code in your survey via Shiny’s reactive programming. This allows you to make your survey more interactive and to use the full power of R to create custom functionality.\nDemo 1: Displaying content based on previous responses\nLet’s say you wanted to create a survey that asked the respondent’s name, and then displayed a personalized message based on their name. You could do this by first asking their name:\n\nsd_question(\n  type  = \"text\",\n  id    = \"name\",\n  label = \"What is your name?\"\n)\n\nThen you can use the sd_display_value(\"name\") function to display the value of the name question in other parts of your survey. For example:\n\nWelcome, `r sd_display_value(\"name\")`!\n\nWhich would render as something like “Welcome, Dave!” (assuming the respondent entered “Dave” in the name question). This works because the sd_display_value() function is reactive, meaning it will update the display based on the respondent’s responses.\nDemo 2: Displaying randomized question labels\nLet’s say you wanted to show a series of questions, but you wanted to randomize the labels shown for each question. You could do this by first defining a list of labels, and then using the sd_question_reactive() function to create a question that will display a random label from the list.\nFor example, let’s ask the respondent to rate different car brands from a random set of brands. You could first pre-define the randomized sets of brands for each respondent and store it as a csv file, like this:\n\nbrands &lt;- c(\"Toyota\", \"Ford\", \"Chevrolet\", \"Honda\", \"Nissan\", \"Tesla\")\ndesign &lt;- data.frame(\n  respondent_id = rep(1:10, each = 3),\n  brand = unlist(lapply(1:10, function(x) sample(brands, 3, replace = FALSE)))\n)\nwrite_csv(design, \"design.csv\")\n\nThis would make a design file that looks like this:\n\n\n#&gt;   respondent_id     brand\n#&gt; 1             1     Honda\n#&gt; 2             1      Ford\n#&gt; 3             1 Chevrolet\n#&gt; 4             2 Chevrolet\n#&gt; 5             2     Tesla\n#&gt; 6             2     Honda\n\n\nNote that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).\nThen in your server code chunk, you could read in the design file and use it to randomize the labels for each question based on a randomly chosen respondent:\n\ndesign &lt;- read_csv(\"design.csv\")\nresp_id &lt;- sample(design$respondent_id, 1)\ndf_resp &lt;- design %&gt;% filter(respondent_id == resp_id)\n\noptions &lt;- c(1, 2, 3)\nnames(options) &lt;- df_resp$brand\n\nsd_question_reactive(\n  type  = \"mc\",\n  id    = \"brands\",\n  label = \"Which of these brands do you like best?\",\n  option = options\n)\n\nHere the sd_question_reactive() function is used because the labels depend on the randomly chosen respondent. This means the labels will be different for each respondent.\nSince this is a reactive question, this code must be placed inside the server code chunk, not where you want it to appear in the survey. To define where in the survey the question should appear, you use the sd_display_question() function with the id set to the same value as the id in the sd_question_reactive() function, like this:\n\nsd_display_question(id = \"brands\")\n\nNow the brands question will be displayed in the survey where you put this code chunk.\nNote that all question responses are automatically saved to the database, but if you wanted to store some other value (e.g. the randomly chosen respondent_id), you could do that with the sd_store_value() function, like this:\n\nsd_store_value(resp_id)"
   },
   {
     "objectID": "about.html",
@@ -1484,7 +1484,7 @@
     "section": "",
     "text": "In surveydown, you often need to access the values that respondents have entered in your survey questions. This is essential for implementing conditional logic, creating reactive content, performing calculations, or storing derived values.\nThe primary way to access question values in your app.R file is through the sd_value() and sd_values() functions. The two functions are aliases - they work identically, so use whatever name is easier to remember for you. For the documentation, we’ll just be using sd_value().",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1496,7 +1496,7 @@
     "section": "Basic Usage",
     "text": "Basic Usage\nThe sd_value() function retrieves the value(s) that a respondent has entered for one or more questions.\n\nSingle Question Value\nTo get the value of a single question, pass the question ID to sd_value():\nserver &lt;- function(input, output, session) {\n\n  # Get the value of a single question\n  fruit_choice &lt;- sd_value(\"fruit\")\n\n  sd_server()\n}\n\n\nMultiple Question Values\nYou can retrieve multiple question values at once by passing multiple question IDs. This returns a vector of values:\nserver &lt;- function(input, output, session) {\n\n  # Get values from multiple questions\n  food_choices &lt;- sd_value(\"fruit\", \"vegetable\", \"protein\")\n  # Returns the vector of chosen values, something like c(\"apple\", \"lettuce\", \"chicken\")\n\n  sd_server()\n}",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1508,7 +1508,7 @@
     "section": "Quoted vs Unquoted IDs",
     "text": "Quoted vs Unquoted IDs\nOne of the convenient features of sd_value() is that it accepts both quoted and unquoted question IDs:\n# Both of these work identically:\nsd_value(\"fruit\")\nsd_value(fruit)\n\n# Also works with multiple IDs:\nsd_value(\"fruit\", \"vegetable\")\nsd_value(fruit, vegetable)\nChoose whichever style you prefer - they function the same way.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1520,7 +1520,7 @@
     "section": "Automatic Type Detection",
     "text": "Automatic Type Detection\nOne of the most convenient features of sd_value() is its automatic type detection and conversion. By default, the function intelligently determines the appropriate data type and format for the returned value.\n\nAutomatic Numeric Conversion\nWhen sd_value() retrieves a value that looks numeric, it automatically converts it to a numeric type. This means you don’t need to manually call as.numeric():\n# If age question value is \"25\", sd_value() returns 25 (numeric)\nage &lt;- sd_value(\"age\")\n\n# You can use it directly in numeric operations\nif (age &gt; 18) {\n  # Do something\n}\n\n# Works in calculations too\nage_in_months &lt;- sd_value(\"age\") * 12\nIf a value cannot be converted to numeric (e.g., it contains letters), sd_value() returns it as a character string.\n\n\nAutomatic Vector Splitting\nFor multiple-choice questions that allow multiple selections (like mc_multiple), responses are often stored with pipe separators (e.g., \"apple|banana|orange\"). The sd_value() function automatically detects and splits these into a vector:\n# If the stored value is \"apple|banana|orange\"\nfruits &lt;- sd_value(\"favorite_fruits\")\n# Returns: c(\"apple\", \"banana\", \"orange\")\n\n# You can use it directly in vector operations\nif (\"apple\" %in% fruits) {\n  # Do something\n}\n\n\nControlling Type Conversion\nWhile automatic detection works well in most cases, you can override this behavior using the as_numeric and as_vector parameters:\nForce numeric conversion:\n# Always convert to numeric (non-convertible values become NA)\nval &lt;- sd_value(\"some_field\", as_numeric = TRUE)\nPrevent numeric conversion:\nThis is useful for values like ZIP codes that should stay as strings to preserve leading zeros:\n# Keep as string (e.g., \"01234\" stays \"01234\", not converted to 1234)\nzip &lt;- sd_value(\"zip_code\", as_numeric = FALSE)\n\n\n\n\n\n\nWarningZIP Code Special Case\n\n\n\nZIP codes require as_numeric = FALSE to preserve leading zeros. Without it, automatic conversion will strip the leading zero:\n# Without as_numeric = FALSE (WRONG for ZIP codes):\nzip &lt;- sd_value(\"zip\")\n# \"01234\" becomes 1234 - leading zero lost!\n\n# With as_numeric = FALSE (CORRECT for ZIP codes):\nzip &lt;- sd_value(\"zip\", as_numeric = FALSE)\n# \"01234\" stays as \"01234\" - preserved correctly\nThis matters when you need to check the length:\n# Validate ZIP code length - must use as_numeric = FALSE\nsd_stop_if(\n  nchar(sd_value(\"zip\", as_numeric = FALSE)) != 5 ~ \"ZIP code must be 5 digits.\"\n)\nWithout as_numeric = FALSE, the ZIP code \"01234\" would be converted to 1234, and nchar(1234) would return 4, incorrectly rejecting a valid ZIP code.\n\n\nForce vector splitting:\n# Always split on pipe, even if no pipe is present\nvals &lt;- sd_value(\"some_field\", as_vector = TRUE)\nPrevent vector splitting:\n# Keep as single string, don't split\nraw &lt;- sd_value(\"favorite_fruits\", as_vector = FALSE)\n# Returns: \"apple|banana|orange\" (as single string)",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1532,7 +1532,7 @@
     "section": "Key Features",
     "text": "Key Features\n\nReactive by Default\nsd_value() is a reactive function, which means it automatically updates whenever the question value changes. This makes it ideal for use in reactive contexts like observe(), reactive(), or within sd_show_if() conditions.\nImportant: Because sd_value() is reactive, it can only be used inside the server() function in your app.R file, not in the survey.qmd file.\n\n\nPersistence After Refresh\nWhen cookies are enabled (the default), sd_value() will restore user inputs from the database even after a page refresh. This ensures that respondents don’t lose their progress if they accidentally refresh the page or close and reopen the survey.\n\n\nReplacement for input$\nIf you’re familiar with Shiny, you might know about accessing inputs using input$question_id. In surveydown, you should use sd_value() instead of input$ because:\n\nsd_value() restores values after page refresh\nsd_value() provides cleaner syntax with support for unquoted IDs\nsd_value() works seamlessly with surveydown’s data persistence features",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1544,7 +1544,7 @@
     "section": "Common Use Cases",
     "text": "Common Use Cases\n\nConditional Logic\nUse sd_value() to check question responses and show/hide content:\nserver &lt;- function(input, output, session) {\n\n  sd_show_if(\n    sd_value(\"pet_type\") == \"dog\" ~ \"dog_breed\",\n    sd_value(\"pet_type\") == \"cat\" ~ \"cat_breed\"\n  )\n\n  sd_server()\n}\nSee the Conditional Logic page for more details.\n\n\nNumeric Calculations\nWhen working with numeric questions, sd_value() automatically converts values to numbers, so you can use them directly in calculations:\nserver &lt;- function(input, output, session) {\n\n  # Create a reactive calculation\n  # sd_value() automatically converts to numeric\n  total &lt;- reactive({\n    sd_value(\"price\") * sd_value(\"quantity\")\n  })\n\n  # Store the calculated value\n  sd_reactive(\"total_cost\", total())\n\n  sd_server()\n}\n\n\nChecking Multiple Choice Selections\nFor mc_multiple or mc_multiple_buttons questions that return vectors:\nserver &lt;- function(input, output, session) {\n\n  # Check if a specific option was selected\n  sd_show_if(\n    \"apple\" %in% sd_value(\"favorite_fruits\") ~ \"apple_question\"\n  )\n\n  # Check how many options were selected\n  sd_show_if(\n    length(sd_value(\"favorite_fruits\")) &gt;= 3 ~ \"fruit_lover\"\n  )\n\n  sd_server()\n}\n\n\nCreating Derived Values\nYou can use question values to create new values and store them:\nserver &lt;- function(input, output, session) {\n\n  # Create a derived value based on responses\n  # sd_value() automatically converts age to numeric\n  category &lt;- reactive({\n    age &lt;- sd_value(\"age\")\n    if (age &lt; 18) {\n      \"minor\"\n    } else if (age &lt; 65) {\n      \"adult\"\n    } else {\n      \"senior\"\n    }\n  })\n\n  # Store the category for later analysis\n  sd_store_value(category = category())\n\n  sd_server()\n}\n\n\nChecking if Questions are Answered\nUse sd_is_answered() to check if a question has been answered at all:\nserver &lt;- function(input, output, session) {\n\n  sd_show_if(\n    sd_is_answered(\"name\") ~ \"greeting_message\"\n  )\n\n  sd_server()\n}\nThis is especially useful when you want to show follow-up content once any answer is provided, regardless of which specific option was chosen.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1556,7 +1556,7 @@
     "section": "Important Notes",
     "text": "Important Notes\n\nNULL Values\nIf a question hasn’t been answered yet, sd_value() returns NULL. Always check for this when performing operations that might fail on NULL:\n# Safe approach for conditional logic\nage &lt;- sd_value(\"age\")\nif (!is.null(age) && age &gt; 18) {\n  # Do something\n}\n\n\nMatrix Questions\nFor matrix type questions, sd_is_answered() only returns TRUE if all sub-questions (rows) have been answered.\n\n\nAutomatic Type Detection\nThanks to automatic type detection, sd_value() handles data type conversion for you:\n# Numeric values are automatically converted\n# This works directly, no need for as.numeric()\nif (sd_value(\"age\") &gt; 18) {\n  # This works because sd_value() returns 25 (numeric), not \"25\" (string)\n}\n\n# Pipe-separated values are automatically split into vectors\n# This works directly, no need to split manually\nif (\"apple\" %in% sd_value(\"favorite_fruits\")) {\n  # This works because sd_value() returns c(\"apple\", \"banana\"), not \"apple|banana\"\n}\nThe only time you need to manually control type conversion is for special cases like ZIP codes with leading zeros. In those cases, use as_numeric = FALSE to prevent conversion (see Controlling Type Conversion above).",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1568,7 +1568,7 @@
     "section": "Related Functions",
     "text": "Related Functions\n\nsd_is_answered() - Check if a question has been answered\nsd_store_value() - Store custom values in the survey data\nsd_reactive() - Create reactive values that are stored in the data\nsd_copy_value() - Create a copy of a question value for display\n\nSee the Reactivity page for more information on these related functions.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Accessing Question Values"
     ]
@@ -1580,7 +1580,7 @@
     "section": "",
     "text": "If you are interested in what is happening under the hood, here is a flow diagram that illustrates the overall architecture of a typical surveydown survey application:\n\n\n\n\nFollowing this flow diagram, survey designers only need to edit survey.qmd and app.R. Since the survey is launched by app.R, which holds the core control logic of the survey, we’ve placed it at top left as starting point of the logic flows.\nIn app.R, we have three logic flows:\n\n\nsd_db_connect(), as colored in green, creates database connection.\n\nsd_ui(), in orange, serves two purposes: 1) it renders the survey.qmd file into survey content in the “_survey” folder, and re-renders if changes detected; 2) it initializes the user interface container for the survey app.\n\nsd_server(), in blue, also serves two purposes: 1) it grabs the generated “_survey” folder and serves processed page content to the survey app; 2) it updates database with responses.\n\nOn the right most part of the flow diagram, we reach to the ending point of the logic flow. The survey app is what is presented to the survey participants, and the data in PostgreSQL is a collection of survey results for survey analysts to study for. As this flow diagram illustrates, the surveydown platform is the one product that streamlines the experience of survey designers, survey participants, and survey analysts.\n\n\n\n Back to top",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Other",
       "Architecture"
     ]
@@ -1592,7 +1592,7 @@
     "section": "",
     "text": "In surveydown, there are 3 conditional logic functions you can use to control the content and flow of your survey:",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Conditional Logic"
     ]
@@ -1604,7 +1604,7 @@
     "section": "Conditional Showing",
     "text": "Conditional Showing\nShowing Questions\nIt is often useful to show a question based on some condition, such as the respondent choosing a particular value in a multiple choice question. This can be achieved by the sd_show_if() function.\nFor example, let’s say we have a choice question about people’s favorite penguin type, and the last option is “other”. If the respondent chose it, you may want a second question to display that allows them to specify the “other” penguin type, like this:\n\n\n\n\nTo implement this, you first need to define both the conditional question and the target question in the survey.qmd file, like this:\n\n```{r}\n# Conditional question\nsd_question(\n  type  = \"mc\",\n  id    = \"penguins\",\n  label = \"Which is your favorite type of penguin?\",\n  option = c(\n    \"Adélie\"    = \"adelie\",\n    \"Chinstrap\" = \"chinstrap\",\n    \"Gentoo\"    = \"gentoo\",\n    \"Other\"     = \"other\"\n  )\n)\n\n# Target question\nsd_question(\n  type  = \"text\",\n  id    = \"penguins_other\", \n  label = \"Please specify the other penguin type:\"\n)\n```\n\nThen in the server function in the app.R file, you can use the sd_show_if() function to define that the \"penguins_other\" question would only be shown if the respondent chose the \"other\" option in the \"penguins\" question, like this:\n\n\n\n\n\n\nNote\n\n\n\nThe sd_value() function returns the chosen value or values for one or more questions. It is a reactive function and can only be used inside the server() function in your app.R file.\nSee the Accessing Question Values page for details on how to use sd_value().\n\n\n\nserver &lt;- function(input, output, session) {\n\n  sd_show_if(\n    sd_value(\"penguins\") == \"other\" ~ \"penguins_other\"\n  )\n\n  sd_server(db = db)\n\n}\n\nThe structure of the sd_show_if() function for question display is:\n\n&lt;condition&gt; ~ \"target_question_id\"\n\nYou can provide multiple conditions to the sd_show_if() function, each separated by a comma.\nIn the example above, sd_value(\"penguins\") == \"other\" is the condition, and \"penguins_other\" is the target question that will be shown if the condition is met. The ~ symbol is used to separate the condition from the target question.\nTake a look at the Common Conditions section for examples of other types of supported conditions you can use to conditionally display questions.\nShowing Pages\nYou can use sd_show_if() to also conditionally show a page in a similar pattern. The structure of the sd_show_if() function for page display is:\n\nsd_show_if(\n  &lt;condition_1&gt; ~ \"target_page_id_a\",\n  &lt;condition_2&gt; ~ \"target_page_id_b\"\n)\n\nNote that there are 2 condition checks and 2 target page branches in the example above. It means the navigation flow will choose from either page A or page B to show based on which condition is TRUE.\nOne use case for this is a design where you want to randomly show respondents one of a set of pages. For example, let’s say you have versions A and B of page 2 in your survey, and you want to randomly show one to each respondent. Here’s a visual explanation of this setup:\n\n\n\n\nTo implement this, you first need to define each of the pages in your survey.qmd file, like this (on page 1 I’m using sd_output to display the randomly chosen value, A or B, which we’ll define in the server function below):\n\n--- page1\n\nThis is page 1\n\nThe next page will be page 2 `r sd_output(\"rand_val\", type = \"value\")`\n\n```{r}\nsd_next()\n```\n\n--- page2a\n\nThis is page 2A\n\n```{r}\nsd_next()\n```\n\n--- page2b\n\nThis is page 2B\n\n```{r}\nsd_next()\n```\n\n--- page3\n\nThis is page 3\n\n```{r}\nsd_close()\n```\n\nThen in the server function in the app.R file, you can randomly generate a value to determine which of the page 2 version you’ll use (A or B), then condition on that value to display page2a or page2b using the sd_show_if() function, like this:\n\nserver &lt;- function(input, output, session) {\n\n  # Generate random condition\n  rand_val &lt;- sample(c('A', 'B'), 1)\n\n  # Store the condition value\n  sd_store_value(rand_val)\n\n  # Use sd_show_if to show target pages\n  sd_show_if(\n    rand_val == 'A' ~ 'page2a',\n    rand_val == 'B' ~ 'page2b'\n  )\n\n  sd_server()\n\n}\n\nThis approach will hide both page2a and page2b by default and only show the page if the condition on the left hand side is TRUE.\nNote that we’re also using sd_store_value() here to store the random value, A or B, in the response data so that we can know later which page was shown for each respondent.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Conditional Logic"
     ]
@@ -1616,7 +1616,7 @@
     "section": "Conditional Skipping",
     "text": "Conditional Skipping\nWhile basic page navigation is handled automatically (or with the sd_nav() function for more fine-tuned control), you can override this static navigation in your server function with the sd_skip_if() function to send the respondent to a forward page based on some condition.\nA common example is the need to screen out people based on their response(s) to a question. Let’s say you need to screen out people who do not own a vehicle. To do this, you would first define a question in your survey.qmd file about their vehicle ownership, e.g.:\n\n```{r}\nsd_question(\n  type  = 'mc',\n  id    = 'vehicle_ownership',\n  label = \"Do you own your vehicle?\",\n  option = c(\n    'Yes' = 'yes',\n    'No'  = 'no'\n  )\n)\n```\n\nYou would also need to define a screenout page to send respondents to, like this:\n\n--- screenout\n\nSorry, but you are not qualified to take our survey.\n\nThen in the server function in the app.R file, you can use the sd_skip_if() function to define the condition under which the respondent will be sent to the target screenout page, like this:\n\nserver &lt;- function(input, output, session) {\n\n  sd_skip_if(\n    sd_value(\"vehicle_ownership\") == \"no\" ~ \"screenout\"\n  )\n\n  # ...other server code...\n\n}\n\nYou can provide multiple conditions to the sd_skip_if() function, each separated by a comma. The structure for each condition is always:\n\n&lt;condition&gt; ~ \"target_page_id\"\n\nIn the example above, sd_value(\"vehicle_ownership\") == \"no\" is the condition, and \"screenout\" is the target page that the respondent will be sent to if the condition is met.\nTake a look at the Common Conditions section for examples of other types of supported conditions you can use to conditionally control the survey flow.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Conditional Logic"
     ]
@@ -1628,7 +1628,7 @@
     "section": "Conditional Stopping",
     "text": "Conditional Stopping\nSometimes you may want to stop the survey navigation based on some condition. For example, say you want to collect respondents’ ZIP code. In the U.S., ZIP codes are 5-digit numbers, so if a respondent enters a ZIP code that is not 5 digits long, you may want to stop the navigation and prevent them from proceeding further in the survey.\nHere is how you can implement this. Firstly, in the survey.qmd file, you would define a question to collect the ZIP code, like this:\n\n```{r}\nsd_question(\n  type  = \"numeric\",\n  id    = \"zip\",\n  label = \"What's your zip code?\"\n)\n```\n\nThen, in the app.R file, you can use the sd_stop_if() function to define the condition that will stop the navigation if the ZIP code is not 5 digits long, like this:\n\nserver &lt;- function(input, output, session) {\n\n  sd_stop_if(\n    # Use as_numeric = FALSE to preserve leading zeros (e.g., \"01234\")\n    # Otherwise sd_value() would convert it to 1234 (only 4 characters)\n    nchar(sd_value(\"zip\", as_numeric = FALSE)) != 5 ~ \"Zip code must be 5 digits.\"\n  )\n\n  sd_server(db = db)\n}\n\n\n\n\n\n\n\nTip\n\n\n\nZIP codes are a special case where you need to prevent automatic numeric conversion. Without as_numeric = FALSE, a ZIP code like \"01234\" would be converted to 1234, losing the leading zero. This would cause nchar() to return 4 instead of 5, incorrectly flagging valid ZIP codes as invalid.\n\n\nThe structure of the sd_stop_if() function is:\n\nsd_stop_if(\n  &lt;condition&gt; ~ \"error_message\"\n)\n\nIt means: if the &lt;condition&gt; is TRUE, display the \"error_message\" to the respondent while they attempt to trigger the navigation.\nLikewise, sd_stop_if() supports multiple conditions, each separated by a comma. If there are more than one conditions on the same page, the error messages will be concatenated and displayed together.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Conditional Logic"
     ]
@@ -1640,7 +1640,7 @@
     "section": "Common Conditions",
     "text": "Common Conditions\nThis section highlights some of the most common types of conditions you might need.\n\n\n\n\n\n\nNote\n\n\n\nWhile we use the sd_show_if() function in most of these examples, similar logic applies to sd_skip_if() and sd_stop_if().\n\n\nQuestion responses\nOne of the most common situations is conditioning on the response of a single question or multiple questions, like this:\n\nsd_show_if(\n\n # Simple condition based on single question choice\n sd_value(\"penguins1\") == \"other\" ~ \"penguins1_other\",\n\n # Multiple condition based on multiple question choices\n sd_value(\"penguins2\") == \"other\" & sd_value(\"show_other\") == \"show\" ~ \"penguins2_other\"\n\n)\n\nIn the first condition, the penguins1 question is checked to see if the respondent chose the \"other\" option. If they did, the penguins1_other question will be shown.\nIn the second condition, the penguins2 question is checked to see if the respondent chose the \"other\" option, and the show_other question is checked to see if the respondent chose the \"show\" option. With this condition, the penguins2_other question will only be shown if both conditions are TRUE.\nNumeric values\nAnother common condition is checking the value of a numeric question. The sd_value() function automatically converts numeric values, so you can use them directly in comparisons:\n\nsd_show_if(\n sd_value(\"car_number\") &gt; 1 ~ \"car_ownership\"\n)\n\nIn the condition above, the car_number question is checked to see if the respondent chose a number greater than 1. If they did, the car_ownership question will be shown.\nMultiple response questions\nFor multiple response question types (e.g. mc_multiple), the question returns a vector storing all the chosen values. You can use this vector to check for different conditions, such as whether the chosen values are in some set of values using the %in% operator, or whether the respondent chose a number of options using the length() function, like this:\n\nsd_show_if(\n\n # Check if the respondent chose \"apple\", \"banana\", or both\n (\"apple\" %in% sd_value(\"fav_fruits\")) | (\"banana\" %in% sd_value(\"fav_fruits\")) ~ \"apple_or_banana\",\n\n # Check if the respondent chose more than 3 fruits\n length(sd_value(\"fav_fruits\")) &gt; 3 ~ \"fruit_number\"\n\n)\n\nIn the first example, the fav_fruits question is checked to see if the respondent chose \"apple\", \"banana\", or both; if so, the apple_or_banana question will be shown.\nIn the second example, the fav_fruits question is checked to see if the respondent chose more than 3 fruits; if so, the fruit_number question will be shown.\nAnswering status\nYou may want to show a target question if a question is answered at all or not. To do this, we created the sd_is_answered() function that returns TRUE if a question is answered and FALSE otherwise.\nFor example, let’s say you had a multiple choice question fav_fruit that asked you to choose your favorite fruit from a list of options, and a target question num_fruit that asked how many fruit you eat per day. If we wanted to show the num_fruit question so long as the fav_fruit question is answered, we can use sd_is_answered(\"fav_fruit\") in the sd_show_if() function, like this:\n\nsd_show_if(\n  sd_is_answered(\"fav_fruit\") ~ \"num_fruit\" \n)\n\nThis way, as long as the fav_fruit question is answered, no matter which option the user picks the num_fruit question will appear.\nFor \"matrix\" type questions, sd_is_answered() will only be TRUE if all sub-questions (matrix rows) in it are answered.\nCustom functions\nFor situations where the conditional logic is more complex, we recommend defining a custom function that will return a logical value (TRUE or FALSE). You can then pass this function to sd_show_if(), sd_skip_if(), or sd_stop_if() as a condition.\nFor example, let’s say we had a mc type question where we asked how many cars the respondent owned, and we included numeric options 1 through 5 as well as a final option \"6 or more\". If we wanted to set a condition that would return TRUE if the user had more than one car, using sd_value(\"car_number\") &gt; 1 as the condition would be problematic, because sd_value() would return NA when trying to convert \"6 or more\" to a number (since it contains text), and comparisons with NA don’t work as expected.\nTo address this, we could create a custom function to handle this special condition:\n\nserver &lt;- function(input, output, session) {\n\n  more_than_one_car &lt;- function() {\n    val &lt;- sd_value(\"car_number\")\n    if (is.null(val)) {\n      return(FALSE)\n    }\n    # For \"6 or more\", sd_value() returns NA after trying to convert\n    # We treat NA as TRUE (more than one car)\n    if (is.na(val)) {\n      return(TRUE)\n    }\n    return(val &gt; 1)\n  }\n\n  sd_show_if(\n    more_than_one_car() ~ \"car_ownership\"\n  )\n\n  sd_server(db = db)\n\n}\n\nIn the more_than_one_car() function, we first return FALSE if the question is not yet answered (that’s the if (is.null(val)) part). Then we check if the value is NA (which happens when sd_value() tries to auto-convert \"6 or more\" to numeric and fails) - in that case we return TRUE because “6 or more” means more than one car. Otherwise, we return the simple condition val &gt; 1, which will return TRUE if the respondent chose a number greater than 1.\nAlternatively, you could prevent the automatic numeric conversion for this question by using as_numeric = FALSE:\n\nmore_than_one_car &lt;- function() {\n  val &lt;- sd_value(\"car_number\", as_numeric = FALSE)\n  if (is.null(val)) return(FALSE)\n  if (val == \"6 or more\") return(TRUE)\n  return(as.numeric(val) &gt; 1)\n}\n\nCustom values\nSometimes you’ll want to condition on values that aren’t directly related to question responses. For example, you might want to randomly assign respondents to different survey versions or experimental conditions.\nA common example is the same situation as the Showing Pages section above where you have two versions of a page, page2a and page2b, and you want half of your respondents to see page 2a and the other half to see page 2b. You can accomplish this by:\n\nGenerating a random condition value, A or B\nStoring that value for later use\nUsing sd_show_if() to conditionally show the correct page version\n\nHere’s how to implement this:\n\nserver &lt;- function(input, output, session) {\n\n  # Generate random condition\n  rand_val &lt;- sample(c('A', 'B'), 1)\n\n  # Store the condition value\n  sd_store_value(rand_val)\n\n  # Use sd_show_if to show target pages\n  sd_show_if(\n    rand_val == 'A' ~ 'page2a',\n    rand_val == 'B' ~ 'page2b'\n  )\n\n  sd_server()\n\n}\n\nIn this example, sample(c('A', 'B'), 1) randomly selects either 'A' or 'B'. The sd_store_value() function saves this value to the database, making it available for later analysis. Then, sd_show_if() uses this value to determine which page version the respondent should see.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Conditional Logic"
     ]
@@ -1652,7 +1652,7 @@
     "section": "",
     "text": "There are three different ways to define questions in a surveydown survey:\nThe sections below describes each approach in greater detail.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Defining Questions"
     ]
@@ -1664,7 +1664,7 @@
     "section": "Using sd_question()\n",
     "text": "Using sd_question()\n\nThe most typical approach to define survey questions is to use the sd_question() function inside code chunks in your survey.qmd file.\nThe question type is defined by the type argument, and each question requires a unique id and a label.\nHere’s a simple example of a multiple-choice question:\n\n\nCode\nOutput\n\n\n\n\nsd_question(\n  id    = \"favorite_penguin\",\n  type  = \"mc\",\n  label = \"Which type of penguin do you like the best?\",\n  option = c(\n    \"Adélie\"    = \"adelie\",\n    \"Chinstrap\" = \"chinstrap\",\n    \"Gentoo\"    = \"gentoo\"\n  )\n)\n\n\n\n\n\n\n\nWhich is your favorite type of penguin?\n\n\n\n\nAdélie\n\n\n\n\nChinstrap\n\n\n\n\nGentoo\n\n\n\n\n*\n\n\n\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nNote that either option or options can be used as the argument name for specifying the choices. If both are used, option takes precedence.\nThe standard way of defining options is to use the c(\"Label\" = \"value\") format, where the left side is the label shown to respondents, and the right side is the internal value stored in the survey results.\nThe short-hand format c(\"Label 1\", \"Label 2\") is also supported, in which case the values will be stored as they are.\n\n\nDifferent question types require different arguments. For example, a text input question is much simpler:\n\n\nCode\nOutput\n\n\n\n\nsd_question(\n  id    = \"phone_brand\",\n  type  = \"text\",\n  label = \"What is the brand of your phone?\"\n)\n\n\n\n\n\n\n\nWhat is the brand of your phone?\n\n\n\n*\n\n\n\n\n\n\nYou can find more question types and their specific parameters in the Question Types documentation.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Defining Questions"
     ]
@@ -1676,7 +1676,7 @@
     "section": "Using a YAML File",
     "text": "Using a YAML File\nYou can provide all of the question meta data (id, type, label, and option) inside a questions.yml to define your survey questions.\nThe purpose of using YAML files for question definition is to make it easier to re-use questions across surveys. When a surveydown survey is run, it renders all the survey content into a _survey folder. Inside that folder you will find a questions.yml file with all of the questions in the survey. This file will always get generated. You can then copy this file over to another survey to more easily re-use the questions.\nUsing Default questions.yml\n\n\nCreate a file named questions.yml in your project root directory (or copy it from another survey’s _survey folder).\nDefine any other questions you want using the YAML format.\nInsert questions in your survey.qmd file using sd_question(\"id\") function, matching the \"id\" to each question you want to insert from the questions.yml file.\n\nHere’s a simple example of how a question is defined in questions.yml:\n\nfavorite_penguin:\n  type: mc\n  label: Which type of penguin do you like the best?\n  options:\n    Adélie: adelie\n    Chinstrap: chinstrap\n    Gentoo: gentoo\n\nThe first name is the id for the question. In your survey.qmd file, you can insert the question using sd_question() with this id, like this:\n\nsd_question(\"favorite_penguin\")\n\nThis approach can make your survey.qmd file more streamlined in appearance as each question will be defined by one line of code calling sd_question(\"id\")\nUsing Custom YAML Files\nYou can also specify a different YAML file using the yml parameter:\n\nsd_question(\n  id = \"age\",\n  yml = \"questions/demographics.yml\"\n)\n\nIn the above example, you can see the \"age\" question is grabbed from the demographics.yml file in the questions/ directory.\nThis flexibility allows you to organize questions into multiple files or directories for more complex surveys.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Defining Questions"
     ]
@@ -1688,7 +1688,7 @@
     "section": "Using a GUI in RStudio",
     "text": "Using a GUI in RStudio\n\n\n\n\n\n\nNote\n\n\n\nWe made a blog post explaining the GUI features in full detail here.\n\n\nThe surveydown package includes two gadgets inside the RStudio IDE to provide a user-friendly interface to define survey questions. You can access this feature by clicking the “Add Question” button in the RStudio toolbar when editing your survey.qmd file. There’s another gadget for defining pages.\nUsing the Question Gadget\nThe Survey Question Gadget provides a simple form to create a new question:\n\nUse the Addins menu to select “Add Question”\nFill in the following:\n\n\nQuestion Type: Select from the dropdown (default is “Multiple Choice”)\n\nQuestion ID: Enter a unique identifier (no spaces)\n\nQuestion Label: Enter the actual question text\n\n\nSelect whether you need the R chunk option\nClick “Create Question” or press Enter\n\nThe gadget will insert the properly formatted question code at your cursor position, which you can then customize further as needed.\n\n\n\n\nSetting Up Keyboard Shortcuts\nYou can make it easier to trigger the gadget by binding it to a keyboard shortcut.\n\nGo to Tools → Addins → Browse Addins…\n\n\n\n\n\n\nIn the Addins popup window, click on the “Keyboard shortcuts…” button on the bottom left corner.\n\n\n\n\n\n\nInput “survey” in the search box.\n\n\n\n\n\n\nAssign whatever shortcuts you want, e.g.:\n\n\nCtrl+Shift+P for the Survey Page Gadget\n\nCtrl+Shift+Q for the Survey Question Gadget",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Defining Questions"
     ]
@@ -1700,7 +1700,7 @@
     "section": "",
     "text": "Like other operations, there are also two types of redirection: static and reactive. A static redirect provides a hard-coded URL, like google.com, apple.com, etc. A reactive redirect grabs parameters from your survey URL and allows you to use them to construct a new redirect URL.\nWe recommend you try out our external redirect template that showcases both static and reactive redirects so that you can have a full understanding of how this works:",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "External Redirect"
     ]
@@ -1712,7 +1712,7 @@
     "section": "Static Redirect",
     "text": "Static Redirect\nIn your survey body, use the sd_redirect() function and define your parameters. Below is an example of a redirect button that goes to google.com.\n\n\nCode chunk\nOutput\n\n\n\n\n# Static redirect\nsd_redirect(\n  id     = \"redirect\",\n  url    = \"https://www.google.com\",\n  label  = \"Redirect to Google\",\n  button = TRUE,\n  newtab = TRUE\n)\n\n\n\n\n\n\n\nRedirect to Google",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "External Redirect"
     ]
@@ -1724,7 +1724,7 @@
     "section": "Reactive Redirect",
     "text": "Reactive Redirect\nReactive redirect is essentially useful if you deploy your survey on survey panels like Prolific or Dynata. These survey panels usually use different IDs to identify survey respondents.\nTo make reactive redirect work, you need to edit both in your server chunk, and your survey body. We’ll use an example to explain the process. This is the same example in our demo survey.\nFirstly, in your server chunk, define url_normal. It is an reactive expression in Shiny apps. You’ll use the sd_get_url_pars() function to retrieve all the parameters in your survey URL, and concatenate with customized texts including id names, status values, etc. In this example, we defined 3 IDs: id_a, id_b, and id_c, which should be grabbed from your survey link.\n\n# Reactive expression that generates a url for a normal ending\nurl_normal &lt;- reactive({\n  params &lt;- sd_get_url_pars()\n  id_a &lt;- params[\"id_a\"]\n  id_b &lt;- params[\"id_b\"]\n  id_c &lt;- params[\"id_c\"]\n  return(paste0(\n    \"https://www.google.com?id_a=\", id_a,\n    \"&id_b=\", id_b,\n    \"&id_c=\", id_c,\n    \"&status=0\" # status of 0 indicates normal ending\n})\n\nSecondly, also in your server chunk, create the redirect button using sd_redirect(). Note that we passed url_normal() value, with a pair of parentheses, to the url parameter.\n\n# Create the redirect button for normal ending\nsd_redirect(\n  id = \"redirect_normal\",\n  url = url_normal(),\n  button = TRUE,\n  label = \"Redirect with Normal Status\"\n)\n\n\n\n\n\n\n\nTip\n\n\n\nYou may have noticed that we created url_normal, and then passed url_normal() to sd_redirect(). This is how Shiny app deals with reactivity. Here url_normal is created by reactive() and is called “reactive expression”. url_normal() is a string value containing the concatenated URL. In other words, the url_normal() value is the result of the url_normal expression.\n\n\nFinally, in your survey body, output this redirect_normal URL using the sd_output() function:\n\n# Put this in the desired place of your survey body\nsd_output(\"redirect_normal\")\n\nAfter all these are done, your sd_output() function will generate a button that redirects you to this link:\n\nhttps://www.google.com/?id_a=a123id_b=b234id_c=c345&status=0\n\n\n\n\n\n\n\nTip\n\n\n\nCount-down delay (only applies for static redirect):\n\n# count-down of 10 seconds\nsd_redirect(\n  # previous parameters...\n  delay  = 10\n)\n\nOpen at a new tab (applies for both static and reactive):\n\nsd_redirect(\n  # previous parameters...\n  newtab  = TRUE\n)\n\nIf newtab is used together with delay, the new tab opened after count-down might be blocked by the browser. We’ve tested it with Safari and Edge. It worked fine on Safari, but Edge blocks it with a pop-up notice.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "External Redirect"
     ]
@@ -1736,7 +1736,7 @@
     "section": "",
     "text": "Feature\nDocs\nVersion\nDiscussion\n\n\n\nWide variety of question types\nQuestion Types\nv0.0.1\n\n105, 109\n\n\n\nConditionally show questions\nConditional Logic\nv0.0.1\n\n\n\nMarkdown formatting for options and buttons\nMarkdown Formatting\nv0.0.1\n\n\n\nRequire specific questions or all questions be answered\nSurvey Settings\nv0.0.2\n\n\n\nSupport for bootstrap themes\nThemes\nv0.0.4\n\n\n\nCustomizable scss theme file\nThemes\nv0.0.4\n\n\n\nAbility to Ignore the database connection (deprecated in v1.2.0 in favor of mode YAML key)\nSupabase Ignore\nv0.0.8\n\n\n\nTime stamps recorded for each question and page interaction\n\nv0.0.9\n\n\n\nProgress bar that updates on each question interaction\nProgress Bar\nv0.0.9\n\n\n\nCustomizable progress bar color and position on page\nProgress Bar\nv0.0.9\n\n\n\nAbility to use latest survey results in the survey itself\nLive-polling Data\nv0.1.1\n\n\n\nPass parameters through the url e.g. to track user IDs\nReactive Redirect\nv0.2.2\n92\n\n\nRedirect users to an external url\nExternal Redirect\nv0.2.2\n\n\n\nStart the survey from a specific page (helpful when editing survey)\nSurvey Settings\nv0.3.0\n\n\n\nCreate a random numeric completion code\nCompletion Code\nv0.3.2\n\n\n\nAuto scroll according to the answering progress\nSurvey Settings\nv0.3.3\n104\n\n\nCustom languages / messages for system messages\nSystem Language\nv0.4.2\n134\n\n\nStore session ID in browser cookies to store user progress if they refresh the page\nSurvey Settings\nv0.6.0\n\n\n\nCustom question type to enable custom html widgets\nCustom Questions\nv0.7.2\n111\n\n\nDashboard page with password login to preview / download data / pause survey, etc.\nsdstudio\nv0.8.0\n\n\n\nFooter on every survey page\n\nv0.8.0\n\n\n\nConditionally skip to a forward page with skip_forward()\n\nConditional Logic\nv0.9.0\nIssue 169\n\n\nDefine questions using an external yml file\nDefining Questions\nv0.11.0\n132\n\n\nConditionally show pages\nConditional Logic\nv0.11.1\n\n\n\nForm validation (limit input based on question type, limit value range for numeric type)\nConditional Stopping\nv0.13.2\n125\n\n\nAbility to skip backwards\nSurvey Settings\nv0.15.0\nIssue 169\n\n\n\nmode key in survey.qmd YAML controls survey operating mode: database (default) / preview (saves to preview_data.csv) / local (saves to local_data.csv)\n\nv1.2.0\n\n\n\nVisual status banner shown at bottom of survey when in preview mode (yellow) or when database is not connected in database mode (red)\n\nv1.2.0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n      \n\n\nFeature\nDocs\nVersion\nDiscussion\n\n\n\nQuestion type - Best worst\n\n\n127\n\n\nQuestion type - Single checkbox with on and off toggle switches\nshinyWidgets - Single Checkbox\n\n\n\n\nQuestion type - Tree inputs\nshinyWidgets - Tree\n\n\n\n\nQuestion type of select menu - Dropdown select type with multiple selections\nshinyWidgets - Select Menu\n\n\n\n\n\nsd_store_data() function - store any values generated after survey launches in the db\n\n\n\n178\n\n\nTrigger print to pdf mode, e.g., sd_server(print_mode = TRUE)\n\n\n\nLook at {renderthis}",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Features & Roadmap"
     ]
   },
@@ -1747,7 +1747,7 @@
     "section": "",
     "text": "Feature\nDocs\nVersion\nDiscussion\n\n\n\nWide variety of question types\nQuestion Types\nv0.0.1\n\n105, 109\n\n\n\nConditionally show questions\nConditional Logic\nv0.0.1\n\n\n\nMarkdown formatting for options and buttons\nMarkdown Formatting\nv0.0.1\n\n\n\nRequire specific questions or all questions be answered\nSurvey Settings\nv0.0.2\n\n\n\nSupport for bootstrap themes\nThemes\nv0.0.4\n\n\n\nCustomizable scss theme file\nThemes\nv0.0.4\n\n\n\nAbility to Ignore the database connection (deprecated in v1.2.0 in favor of mode YAML key)\nSupabase Ignore\nv0.0.8\n\n\n\nTime stamps recorded for each question and page interaction\n\nv0.0.9\n\n\n\nProgress bar that updates on each question interaction\nProgress Bar\nv0.0.9\n\n\n\nCustomizable progress bar color and position on page\nProgress Bar\nv0.0.9\n\n\n\nAbility to use latest survey results in the survey itself\nLive-polling Data\nv0.1.1\n\n\n\nPass parameters through the url e.g. to track user IDs\nReactive Redirect\nv0.2.2\n92\n\n\nRedirect users to an external url\nExternal Redirect\nv0.2.2\n\n\n\nStart the survey from a specific page (helpful when editing survey)\nSurvey Settings\nv0.3.0\n\n\n\nCreate a random numeric completion code\nCompletion Code\nv0.3.2\n\n\n\nAuto scroll according to the answering progress\nSurvey Settings\nv0.3.3\n104\n\n\nCustom languages / messages for system messages\nSystem Language\nv0.4.2\n134\n\n\nStore session ID in browser cookies to store user progress if they refresh the page\nSurvey Settings\nv0.6.0\n\n\n\nCustom question type to enable custom html widgets\nCustom Questions\nv0.7.2\n111\n\n\nDashboard page with password login to preview / download data / pause survey, etc.\nsdstudio\nv0.8.0\n\n\n\nFooter on every survey page\n\nv0.8.0\n\n\n\nConditionally skip to a forward page with skip_forward()\n\nConditional Logic\nv0.9.0\nIssue 169\n\n\nDefine questions using an external yml file\nDefining Questions\nv0.11.0\n132\n\n\nConditionally show pages\nConditional Logic\nv0.11.1\n\n\n\nForm validation (limit input based on question type, limit value range for numeric type)\nConditional Stopping\nv0.13.2\n125\n\n\nAbility to skip backwards\nSurvey Settings\nv0.15.0\nIssue 169\n\n\n\nmode key in survey.qmd YAML controls survey operating mode: database (default) / preview (saves to preview_data.csv) / local (saves to local_data.csv)\n\nv1.2.0\n\n\n\nVisual status banner shown at bottom of survey when in preview mode (yellow) or when database is not connected in database mode (red)\n\nv1.2.0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n      \n\n\nFeature\nDocs\nVersion\nDiscussion\n\n\n\nQuestion type - Best worst\n\n\n127\n\n\nQuestion type - Single checkbox with on and off toggle switches\nshinyWidgets - Single Checkbox\n\n\n\n\nQuestion type - Tree inputs\nshinyWidgets - Tree\n\n\n\n\nQuestion type of select menu - Dropdown select type with multiple selections\nshinyWidgets - Select Menu\n\n\n\n\n\nsd_store_data() function - store any values generated after survey launches in the db\n\n\n\n178\n\n\nTrigger print to pdf mode, e.g., sd_server(print_mode = TRUE)\n\n\n\nLook at {renderthis}",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Features & Roadmap"
     ]
   },
@@ -1758,7 +1758,7 @@
     "section": "\nsdstudio package",
     "text": "sdstudio package\nFeatures\n\n\n\n\n\n      \n\n\nFeature\nDocs\nVersion\nDiscussion\n\n\n\nGUI support for survey construction with pre-defined templates\n\nv0.0.1\n\n\n\nDrag-n-drop for pages and contents\n\nv0.0.1\n\n\n\nDeleting and modifying for existing elements\n\nv0.0.1\n\n\n\nLive-preview of the working survey\n\nv0.0.1\n\n\n\nPackage renamed to sdstudio (used to be sdApps).\n\nv0.1.0\n\n\n\nLaunch the studio with sdstudio::launch().\n\nv0.1.0\n\n\n\n3 tabs: Build, Preview, and Responses.\n\nv0.1.0\n\n\n\nAll tabs support local and DB modes.\n\nv0.1.0\n\n\n\n\n\n\n\n\nTo Do\n\n\n\n\n\n      \n\n\nFeature\nDocs\nVersion\nDiscussion\n\n\n\nSupport for martix type\n\n\n\n\n\nSupport for reactive questions\n\n\n\n\n\nSupport for conditional skipping and showing",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Features & Roadmap"
     ]
   },
@@ -1769,7 +1769,7 @@
     "section": "",
     "text": "This page covers everything you need to get started making a survey with surveydown.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1781,7 +1781,7 @@
     "section": "Overview",
     "text": "Overview\nEvery surveydown survey is composed of a survey and an app, defined in two separate files:\n\n\nsurvey.qmd: A Quarto document that contains the main survey content, such as pages, questions, and navigation buttons. It is a standard Quarto document, so you can use any text editor or IDE to insert content.\n\napp.R: An R script defining a Shiny app that contains the global settings (libraries, database configuration, etc.) and any server configurations (e.g., conditional page skipping / question display, etc.).\n\nThese files must be named survey.qmd and app.R.\nThe surveydown R package provides a set of functions for defining the survey content and configuration options. Each function starts with sd_ to make them easy to identify.\nThe platform is based on some basic principles:\n\nAll content is defined and controlled in code, making it fully reproducible and version controllable.\nSurvey content is defined inside a Quarto document, allowing for rich content combining Markdown syntax and code chunks.\nEach survey is rendered as a single Shiny application, allowing for interactivity and dynamic behavior.\nData storage is flexible and managed independently of where the survey app is hosted, providing flexibility and control over all data handling and storage.\n\nThe remaining steps on this page will guide you through the process of creating a surveydown survey.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1793,7 +1793,7 @@
     "section": "1. Install",
     "text": "1. Install\nInstall R & Quarto\nYou need both:\n\nInstall \n\nInstall Quarto\n\n\nWe also recommend working with an IDE that has good support for R, Quarto, and Shiny.\nRStudio is great, and we also like VSCode and Positron.\nInstall the surveydown R package\nYou can install surveydown from CRAN in your R console:\n\ninstall.packages(\"surveydown\")\n\nor you can install the development version from GitHub:\n\n# install.packages(\"pak\")\npak::pak(\"surveydown-dev/surveydown\")\n\nLoad the package with:\n\nlibrary(surveydown)\n\nYou can also check which version you have installed:\n\nsurveydown::sd_version()",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1805,7 +1805,7 @@
     "section": "2. Start with a template",
     "text": "2. Start with a template\n\n\n\n\n\n\nNote\n\n\n\nEvery survey created with surveydown should be in its own separate project folder.\n\n\nWe recommend starting with a template to build your first surveydown survey. In the R console, run the following to to setup a generic template survey:\n\nsurveydown::sd_create_survey()\n\nYou can also specify where you want the template survey to be created using the path argument, and you can also specify which template to use with the template argument, like this:\n\nsurveydown::sd_create_survey(\n  path = \"path/to/folder\",\n  template = \"question_types\"\n)\n\nThe default is template = \"default\", but you can specify other templates. See the Templates page for an overview of all currently available templates.\n\n\n\n\n\n\nTip\n\n\n\nPrefer to let an AI agent do it? The /surveydown-skill can scaffold a survey from any template (or compose a custom one you describe) for you.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1817,7 +1817,7 @@
     "section": "3. Add survey content",
     "text": "3. Add survey content\nSurvey content is edited in the survey.qmd file. See the Basic Components page for more details on how to add more content to a surveydown survey. At a minimum, you can add pages and questions like this:\n\nAdd pages with the shorthand syntax (details here), like this:\n\n\n--- page1\n\nPage 1 content here\n\n--- page2\n\nPage 2 content here\n\n\nAdd questions with the sd_question() function in code chunks (see the Question Types page for more on the types of questions supported). For example, here’s a multiple choice question:\n\n\n\nCode chunk\nOutput\n\n\n\n\n```{r}\nsd_question(\n  type = 'mc',\n  id = 'penguins',\n  label = \"Which is your favorite type of penguin?\",\n  option = c(\n    'Adélie' = 'adelie',\n    'Chinstrap' = 'chinstrap',\n    'Gentoo' = 'gentoo'\n  )\n)\n```\n\n\n\n\n\n\n\nWhich is your favorite type of penguin?\n\n\n\n\nAdélie\n\n\n\n\nChinstrap\n\n\n\n\nGentoo\n\n\n\n\n*",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1829,7 +1829,7 @@
     "section": "4. Add control options",
     "text": "4. Add control options\nIn the server() function in the app.R file, add rich functionality to your survey using a variety of Survey Settings or Conditional Logic.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1841,7 +1841,7 @@
     "section": "5. Setup your database connection",
     "text": "5. Setup your database connection\nSetup your database connection using the sd_db_config() function. Once your configuration credentials are created (they get saved in a .env file), make a connection to your database using the sd_db_connect() function in the global settings at the top of the app.R file. To run the survey locally without storing data to a database, set mode: preview in your survey.qmd YAML. See the Storing Data page for more details on the available modes.\n\n\n\n\n\n\nTip\n\n\n\nThe /surveydown-skill can set up this database connection for you, including creating a free Supabase project and writing the .env.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1853,7 +1853,7 @@
     "section": "6. Locally preview",
     "text": "6. Locally preview\nPreview your survey by clicking the “Run App” button in RStudio or in your R console running the runApp() command.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1865,7 +1865,7 @@
     "section": "7. Deploy",
     "text": "7. Deploy\nDeploy your survey on a host that runs R/Shiny: Posit Connect Cloud, Hugging Face Spaces, or Google Cloud Run. See the Deployment page for details, or let the /surveydown-skill deploy it for you.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Getting Started"
     ]
@@ -1877,7 +1877,7 @@
     "section": "",
     "text": "Our goal in designing surveydown was to create a package that was both performant and easy to use. While we’ve worked to ensure that the package is efficient, the ultimate performance of your survey in the field will depend on the services you use to host your app, store your data, and field your survey.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Performance"
     ]
@@ -1889,7 +1889,7 @@
     "section": "Hosting",
     "text": "Hosting\nWe recommend using shinyapps.io to host your survey as it is designed to work with Shiny Apps. The platform offers a free tier that should work well for most simple surveys. However, more complex surveys may require paid plans to achieve better performance.\nOne thing you can do to improve the performance is to max out the memory settings for your app in the “settings” tab in your app dashboard. It should look something like this:\n\n\n\n\nThe free tier allows for 1 GB of memory, and paid plans can go up much higher (this screenhot is from an earlier period when the free tier memory limits were larger).\nThe other thing to consider is the number of active hours (the free tier allows for 25 active hours per month).\nDepending on your needs, a paid plan may be worth the investment during your actual survey fielding to ensure a smooth user experience. And of course, you can consider other hosting services that might have better options.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Performance"
     ]
@@ -1901,7 +1901,7 @@
     "section": "Database",
     "text": "Database\nThe surveydown package is designed to work with any PostgreSQL database, but we recommend using Supabase to store your survey responses as it is a fast, reliable, and scalable PostgreSQL database. Like shinyapps.io, Supabase offers a free tier that should work well for most simple surveys, but a paid plan may be needed if you expect to have a large number of concurrent respondents.\nThe free tier allows for 20 concurrent database connections, but since surveydown uses a pooled connection to the database, this limit not directly translate to a hard limit of 20 concurrent respondents.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Performance"
     ]
@@ -1913,7 +1913,7 @@
     "section": "Fielding Options",
     "text": "Fielding Options\nMany researchers use panel providers like Prolific to recruit respondents for their surveys. Given the large number of potential concurrent respondents, you may want to place a limit on the number of people who can complete your survey at once to avoid overloading your app. On prolific, for example, you can set a quota in your study settings, which looks something like this:\n\n\n\n\nAnother option to consider is what types of devices your respondents will be completing your survey on. You may want to test how your survey renders on phones versus computers to see if there are siginificant differences. Some panel providers have options to limit which devices respondents can use to take the survey. On prolific this looks like this:\n\n\n\n\nMany panel providers offer these kinds of fielding options, and we recommend checking with your panel provider to help prevent overloading your app.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Performance"
     ]
@@ -1925,7 +1925,7 @@
     "section": "",
     "text": "All questions in a surveydown survey are created using the sd_question() function. Calls to sd_question() should be put inside code chunks in the survey.qmd file to define the survey questions.\nThe function requires the following three arguments:\nMany question types also require an option argument, which is a named vector of options for the question (e.g. for multiple choice questions). The function also includes many other optional arguments that can be used to customize the question appearance and behavior. See the package documentation for more details.\nBelow are examples of each question type.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -1937,7 +1937,7 @@
     "section": "text",
     "text": "text\nUse type = 'text' to specify a text input type question.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWrite a word:\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = \"text\",\n  id    = \"word\",\n  label = \"Write a word:\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -1949,7 +1949,7 @@
     "section": "textarea",
     "text": "textarea\nUse type = 'textarea' to specify a text area input type question.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWrite a paragraph:\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = \"textarea\",\n  id    = \"paragraph\",\n  label = \"Write a paragraph:\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -1961,7 +1961,7 @@
     "section": "numeric",
     "text": "numeric\nUse type = 'numeric' to specify a numeric input type.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhat’s your age?\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'numeric',\n  id    = 'age',\n  label = \"What's your age?\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -1973,7 +1973,7 @@
     "section": "mc",
     "text": "mc\nUse type = 'mc' to specify a multiple choice type question with a single choice option.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhich artist do you prefer most from this list?\n\n\n\n\nTaylor Swift\n\n\n\n\nBeyoncé\n\n\n\n\nAdele\n\n\n\n\nRihanna\n\n\n\n\nLady Gaga\n\n\n\n\nEd Sheeran\n\n\n\n\nDrake\n\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc',\n  id     = 'artist',\n  label  = \"Which artist do you prefer most from this list?\",\n  option = c(\n    \"Taylor Swift\" = \"taylor_swift\",\n    \"Beyoncé\"      = \"beyonce\",\n    \"Adele\"        = \"adele\",\n    \"Rihanna\"      = \"rihanna\",\n    \"Lady Gaga\"    = \"ladygaga\",\n    \"Ed Sheeran\"   = \"ed_sheeran\",\n    \"Drake\"        = \"drake\"\n  )\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -1985,7 +1985,7 @@
     "section": "mc_multiple",
     "text": "mc_multiple\nUse type = 'mc_multiple' to specify a multiple choice type question with multiple selection enabled.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhat are your favorite Taylor Swift albums (select all that apply)?\n\n\n\n\nTaylor Swift (2006)\n\n\n\n\nFearless (2008)\n\n\n\n\nSpeak Now (2010)\n\n\n\n\nRed (2012)\n\n\n\n\n1989 (2014)\n\n\n\n\nReputation (2017)\n\n\n\n\nLover (2019)\n\n\n\n\nFolklore (2020)\n\n\n\n\nEvermore (2020)\n\n\n\n\nMidnights (2022)\n\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'mc_multiple',\n  id    = 'swift',\n  label = \"What are your favorite Taylor Swift albums (select all that apply)?\",\n  option = c(\n    \"Taylor Swift (2006)\" = \"taylor_swift\",\n    \"Fearless (2008)\"     = \"fearless\",\n    \"Speak Now (2010)\"    = \"speak_now\",\n    \"Red (2012)\"          = \"red\",\n    \"1989 (2014)\"         = \"1989\",\n    \"Reputation (2017)\"   = \"reputation\",\n    \"Lover (2019)\"        = \"lover\",\n    \"Folklore (2020)\"     = \"folklore\",\n    \"Evermore (2020)\"     = \"evermore\",\n    \"Midnights (2022)\"    = \"midnights\"\n  )\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -1997,7 +1997,7 @@
     "section": "mc_buttons",
     "text": "mc_buttons\nUse type = 'mc_buttons' to generate the button version of mc.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhich fruit do you prefer most from this list?\n\n\n\nApple\nBanana\nPear\nStrawberry\nGrape\nMango\nWatermelon\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc_buttons',\n  id     = 'fruit',\n  label  = \"Which fruit do you prefer most from this list?\",\n  option = c(\n    \"Apple\"      = \"apple\",\n    \"Banana\"     = \"banana\",\n    \"Pear\"       = \"pear\",\n    \"Strawberry\" = \"strawberry\",\n    \"Grape\"      = \"grape\",\n    \"Mango\"      = \"mango\",\n    \"Watermelon\" = \"watermelon\"\n  )\n)\n```\n\n\n\n\nUse direction = \"vertical\" to display the button options vertically.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhich fruit do you prefer most from this list?\n\n\n\nApple\nBanana\nPear\nStrawberry\nGrape\nMango\nWatermelon\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc_buttons',\n  id     = 'fruit_vertical',\n  label  = \"Which fruit do you prefer most from this list?\",\n  option = c(\n    \"Apple\"      = \"apple\",\n    \"Banana\"     = \"banana\",\n    \"Pear\"       = \"pear\",\n    \"Strawberry\" = \"strawberry\",\n    \"Grape\"      = \"grape\",\n    \"Mango\"      = \"mango\",\n    \"Watermelon\" = \"watermelon\"\n  ), \n  direction = \"vertical\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2009,7 +2009,7 @@
     "section": "mc_multiple_buttons",
     "text": "mc_multiple_buttons\nUse type = 'mc_multiple_buttons' to generate the button version of mc_multiple.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhich are your favorite Michael Jackson songs (select all that apply)?\n\n\n\nThriller (1982)\nBillie Jean (1982)\nBeat It (1982)\nMan in the Mirror (1987)\nSmooth Criminal (1987)\nBlack or White (1991)\nBad (1987)\nHuman Nature (1982)\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'mc_multiple_buttons',\n  id    = 'michael_jackson',\n  label = \"Which are your favorite Michael Jackson songs (select all that apply)?\",\n  option = c(\n    \"Thriller (1982)\"          = \"thriller\",\n    \"Billie Jean (1982)\"       = \"billie_jean\",\n    \"Beat It (1982)\"           = \"beat_it\",\n    \"Man in the Mirror (1987)\" = \"man_in_the_mirror\",\n    \"Smooth Criminal (1987)\"   = \"smooth_criminal\",\n    \"Black or White (1991)\"    = \"black_or_white\",\n    \"Bad (1987)\"               = \"bad\",\n    \"Human Nature (1982)\"      = \"human_nature\"\n  )\n)\n```\n\n\n\n\nUse direction = \"vertical\" to display the button options vertically.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhich are your favorite Michael Jackson songs (select all that apply)?\n\n\n\nThriller (1982)\nBillie Jean (1982)\nBeat It (1982)\nMan in the Mirror (1987)\nSmooth Criminal (1987)\nBlack or White (1991)\nBad (1987)\nHuman Nature (1982)\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'mc_multiple_buttons',\n  id    = 'michael_jackson_vertical',\n  label = \"Which are your favorite Michael Jackson songs (select all that apply)?\",\n  option = c(\n    \"Thriller (1982)\"          = \"thriller\",\n    \"Billie Jean (1982)\"       = \"billie_jean\",\n    \"Beat It (1982)\"           = \"beat_it\",\n    \"Man in the Mirror (1987)\" = \"man_in_the_mirror\",\n    \"Smooth Criminal (1987)\"   = \"smooth_criminal\",\n    \"Black or White (1991)\"    = \"black_or_white\",\n    \"Bad (1987)\"               = \"bad\",\n    \"Human Nature (1982)\"      = \"human_nature\"\n  ), \n  direction = \"vertical\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2021,7 +2021,7 @@
     "section": "mc_image",
     "text": "mc_image\nUse type = 'mc_image' for a single-choice question where each option is a clickable image card. Provide an image argument: a vector of image paths or URLs, one per option, in the same order as option. Paths are used directly in the image src, so they should resolve against your survey’s images or www folder (e.g. \"images/cat.png\") or be full URLs.\n\n\n\n\n\n\nNoteCaptions are optional\n\n\n\nFor image-choice questions, the option names control whether a text caption appears beneath each image:\n\n\nWith captions - give your options names, e.g. option = c('Cat' = 'cat', 'Dog' = 'dog'). The names (“Cat”, “Dog”) are shown as captions; the values (“cat”, “dog”) are stored in your data.\n\nWithout captions (images only) - pass an unnamed vector, e.g. option = c('cat', 'dog'). No captions are shown, and the values (“cat”, “dog”) are still stored in your data.\n\nThis is different from the other multiple choice types, where an unnamed option vector uses the values as the visible labels. For image questions an unnamed vector means “no caption”.\n\n\n\n\n\n\n\n\nNote\n\n\n\nThis widget only renders well in a Shiny environment, so we just show a screenshot here.\n\n\nWith captions:\n\n\nOutput\nCode\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc_image',\n  id     = 'pet',\n  label  = \"Which pet do you prefer?\",\n  option = c('Cat' = 'cat', 'Dog' = 'dog'),\n  image  = c('images/cat.png', 'images/dog.png')\n)\n```\n\n\n\n\nWithout captions (unnamed option, images only):\n\n\nOutput\nCode\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc_image',\n  id     = 'pet_no_caption',\n  label  = \"Which pet do you prefer?\",\n  option = c('cat', 'dog'),\n  image  = c('images/cat.png', 'images/dog.png')\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2033,7 +2033,7 @@
     "section": "mc_multiple_image",
     "text": "mc_multiple_image\nUse type = 'mc_multiple_image' for the multiple-selection version of mc_image, where respondents can select more than one image card.\n\n\n\n\n\n\nNote\n\n\n\nThis widget only renders well in a Shiny environment, so we just show a screenshot here.\n\n\n\n\nOutput\nCode\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = 'mc_multiple_image',\n  id     = 'pets_owned',\n  label  = \"Which pets have you owned? (select all that apply)\",\n  option = c('Cat' = 'cat', 'Dog' = 'dog'),\n  image  = c('images/cat.png', 'images/dog.png')\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2045,7 +2045,7 @@
     "section": "select",
     "text": "select\nUse type = 'select' to specify a drop down select type question.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nWhat is the highest level of education you have attained?\n\n\nChoose an option...\nDid not attend high school\nSome high school\nHigh school graduate\nSome college\nCollege\nGraduate Work\nPrefer not to say\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'select',\n  id    = 'education',\n  label = \"What is the highest level of education you have attained?\",\n  option = c(\n    \"Did not attend high school\" = \"hs_no\",\n    \"Some high school\"           = \"hs_some\",\n    \"High school graduate\"       = \"hs_grad\",\n    \"Some college\"               = \"college_some\",\n    \"College\"                    = \"college_grad\",\n    \"Graduate Work\"              = \"grad\",\n    \"Prefer not to say\"          = \"no_response\"\n  )\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2057,7 +2057,7 @@
     "section": "slider",
     "text": "slider\n\n\n\n\n\n\nNote\n\n\n\nThis widget only renders well in a Shiny environment, so we just show a screenshot here.\n\n\n\n\nOutput\nCode chunk\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'slider',\n  id    = 'experience',\n  label = \"How would you rate your overall experience?\",\n  option = c(\n    \"Very poor\" = \"very_poor\",\n    \"Poor\"      = \"poor\",\n    \"Neutral\"   = \"neutral\",\n    \"Good\"      = \"good\",\n    \"Very good\" = \"very_good\"\n  ),\n  selected = 'neutral'\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2069,7 +2069,7 @@
     "section": "slider_numeric",
     "text": "slider_numeric\n\n\n\n\n\n\nNote\n\n\n\nThis widget only renders well in a Shiny environment, so we just show a screenshot here.\n\n\nIf your slider uses numeric inputs, use the slider_numeric question type. This type of slider can be used for either single sliders or dual sliders that define a range of values.\nSingle slider:\n\n\nOutput\nCode chunk\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type = \"slider_numeric\", \n  id = 'slider_single_val',  \n  label = 'Single value example', \n  option = seq(0, 10, 1)\n)\n```\n\n\n\n\nRange slider:\n\n\nOutput\nCode chunk\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type = \"slider_numeric\", \n  id = 'slider_range',  \n  label = 'Range example', \n  option = seq(0, 10, 1), \n  default = c(3, 5)\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2081,7 +2081,7 @@
     "section": "date",
     "text": "date\nUse type = 'date' to specify a date input type. The date value will be today’s date by default. Upon clicking on the text box, you are provided with a date dialog box to choose date from.\n\n\n\n\n\n\nNote\n\n\n\nThis widget only renders well in a Shiny environment, so we just show a screenshot here.\n\n\n\n\nOutput\nCode\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'date',\n  id    = 'dob',\n  label = \"What is your date of birth?\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2093,7 +2093,7 @@
     "section": "daterange",
     "text": "daterange\nUse type = 'daterange' to specify a date range input type.\n\n\n\n\n\n\nNote\n\n\n\nThis widget only renders well in a Shiny environment, so we just show a screenshot here.\n\n\n\n\nOutput\nCode\n\n\n\n\n\n\n\n\n\n```{r}\nsd_question(\n  type  = 'daterange',\n  id    = 'hs_date',\n  label = \"When did you start and finish high school?\"\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2103,9 +2103,9 @@
     "href": "docs/question-types.html#matrix",
     "title": "Question Types",
     "section": "matrix",
-    "text": "matrix\nUse type = 'matrix' to specify a matrix input type.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nPlease indicate your agreement with the following statements.\n\n\n\n\n\n\n\n\n\n\n\nDisagree\nNeutral\nAgree\n\n\n\nI would buy a gasoline car.\n\n\n\n\n\n Disagree \n\n\n Neutral \n\n\n Agree \n\n\n\n*\n\n\n\nI would buy an EV.\n\n\n\n\n\n Disagree \n\n\n Neutral \n\n\n Agree \n\n\n\n*\n\n\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = \"matrix\",\n  id     = \"car_preference\",\n  label  = \"Please indicate your agreement with the following statements.\",\n  row    = c(\n    \"I would buy a gasoline car.\" = \"buy_gasoline\",\n    \"I would buy an EV.\"          = \"buy_ev\"\n  ),\n  option = c(\n    \"Disagree\" = \"disagree\",\n    \"Neutral\"  = \"neutral\",\n    \"Agree\"    = \"agree\"\n  )\n)\n```",
+    "text": "matrix\nUse type = 'matrix' to specify a matrix input type.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nPlease indicate your agreement with the following statements.\n\n\n\n\n\n\n\n\n\n\n\n\nDisagree\nNeutral\nAgree\n\n\n\nI would buy a gasoline car.\n\n\n\n\n\n Disagree \n\n\n Neutral \n\n\n Agree \n\n\n\n*\n\n\n\nI would buy an EV.\n\n\n\n\n\n Disagree \n\n\n Neutral \n\n\n Agree \n\n\n\n*\n\n\n\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = \"matrix\",\n  id     = \"car_preference\",\n  label  = \"Please indicate your agreement with the following statements.\",\n  row    = c(\n    \"I would buy a gasoline car.\" = \"buy_gasoline\",\n    \"I would buy an EV.\"          = \"buy_ev\"\n  ),\n  option = c(\n    \"Disagree\" = \"disagree\",\n    \"Neutral\"  = \"neutral\",\n    \"Agree\"    = \"agree\"\n  )\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2115,9 +2115,9 @@
     "href": "docs/question-types.html#matrix_multiple",
     "title": "Question Types",
     "section": "matrix_multiple",
-    "text": "matrix_multiple\nUse type = 'matrix_multiple' to specify a matrix input type where each row allows multiple selections (checkboxes) instead of a single selection (radio buttons).\nEach row becomes its own sub-question with the ID &lt;question_id&gt;_&lt;row_id&gt;, stored as a separate column in the resulting data. Multiple selections within a row are stored as a single pipe-separated string (e.g., \"online|app\"), just like the mc_multiple type.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nHow have you purchased each of the following? (select all that apply)\n\n\n\n\n\n\n\n\n\n\n\nIn store\nOnline\nMobile app\n\n\n\nGroceries\n\n\n\n\n\n\nIn store \n\n\n\nOnline \n\n\n\nMobile app \n\n\n\n*\n\n\n\nElectronics\n\n\n\n\n\n\nIn store \n\n\n\nOnline \n\n\n\nMobile app \n\n\n\n*\n\n\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = \"matrix_multiple\",\n  id     = \"purchase_channels\",\n  label  = \"How have you purchased each of the following? (select all that apply)\",\n  row    = c(\n    \"Groceries\"   = \"groceries\",\n    \"Electronics\" = \"electronics\"\n  ),\n  option = c(\n    \"In store\" = \"store\",\n    \"Online\"   = \"online\",\n    \"Mobile app\" = \"app\"\n  )\n)\n```",
+    "text": "matrix_multiple\nUse type = 'matrix_multiple' to specify a matrix input type where each row allows multiple selections (checkboxes) instead of a single selection (radio buttons).\nEach row becomes its own sub-question with the ID &lt;question_id&gt;_&lt;row_id&gt;, stored as a separate column in the resulting data. Multiple selections within a row are stored as a single pipe-separated string (e.g., \"online|app\"), just like the mc_multiple type.\n\n\nOutput\nCode\n\n\n\n\n\n\n\nHow have you purchased each of the following? (select all that apply)\n\n\n\n\n\n\n\n\n\n\n\n\nIn store\nOnline\nMobile app\n\n\n\nGroceries\n\n\n\n\n\n\nIn store \n\n\n\nOnline \n\n\n\nMobile app \n\n\n\n*\n\n\n\nElectronics\n\n\n\n\n\n\nIn store \n\n\n\nOnline \n\n\n\nMobile app \n\n\n\n*\n\n\n\n\n\n\n*\n\n\n\n\n\n\n```{r}\nsd_question(\n  type   = \"matrix_multiple\",\n  id     = \"purchase_channels\",\n  label  = \"How have you purchased each of the following? (select all that apply)\",\n  row    = c(\n    \"Groceries\"   = \"groceries\",\n    \"Electronics\" = \"electronics\"\n  ),\n  option = c(\n    \"In store\" = \"store\",\n    \"Online\"   = \"online\",\n    \"Mobile app\" = \"app\"\n  )\n)\n```",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Question Development",
       "Question Types"
     ]
@@ -2129,7 +2129,7 @@
     "section": "",
     "text": "Because surveydown renders to a Shiny app, it can take advantage of Shiny’s reactivity features. This means you can create reactive expressions and reactive values that update the survey in response to user input or other events.\nThis page demonstrates some common use cases for reactive programming in surveydown.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2141,7 +2141,7 @@
     "section": "Displaying question values in the survey",
     "text": "Displaying question values in the survey\nA simple example of using a reactive value is displaying a question value somewhere else in the survey.\nFor example, you might ask the respondent’s name in a question and then display their name somewhere else in the survey, like in a greeting message. First, you would ask the respondent’s name in a question in your survey.qmd file:\n\nsd_question(\n  type  = \"text\",\n  id    = \"name\",\n  label = \"What is your name?\"\n)\n\nThen you can use the sd_output() function to display the value of the \"name\" question elsewhere in the survey. For example, you could display the name in a greeting message:\n\nWelcome, `r sd_output(\"name\", type = \"value\")`!\n\nIf the respondent entered “Dave” in the name question, this would render as:\n\nWelcome, Dave!\n\nThe type = \"value\" argument tells sd_output() to display the value of the question rather than the question itself.\n\n\n\n\n\n\nNoteHow this works under the hood\n\n\n\nEvery question has it’s own id. To access the value that a respondent chose, we can’t use the same id. To address this, whenever you create a question we automatically create an object stored as id_value to store the value chosen by the respondent.\nFor example, if the question id was \"name\", then the value would be stored as \"name_value\". In the sd_output() function, when you use type = \"value\", the function automatically appends this _value to the id to get the question value we want to display, then uses an appropriate shiny output function to display it, e.g. shiny::textOutput().\nYou can also use type = \"question\" to display questions that are defined in the server() function in your app.R file (see the defining questions in the server function section below).",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2153,7 +2153,7 @@
     "section": "Displaying stored values (e.g. a completion code)",
     "text": "Displaying stored values (e.g. a completion code)\nYou can use sd_output() with type = \"value\" to display values that you stored in the server() function.\nFor example, you might want to display a completion code at the end of the survey. You can do this by defining a completion code in the server() function and then storing it in the survey data using the sd_store_value() function.\nSince completion codes are often needed, we made a simple sd_completion_code() function that returns a random numeric completion code as a string. Here’s an example of how to use it:\n\n# Make a 10-digit random number completion code\ncompletion_code &lt;- sd_completion_code(10)\n\n# Store the completion code in the survey data\nsd_store_value(completion_code)\n\nThis will store the completion code in the survey data under the completion_code column.\nYou can then display the completion code at the end of the survey using the sd_output() function in your survey.qmd file, like this:\n\nYour code is: `r sd_output(\"completion_code\", type = 'value')`\n\nThis should render as something like this:\n\nYour code is: 7408931907\n\n\n\n\n\n\n\nNoteWhy can’t I just use sd_completion_code() in the survey.qmd file?\n\n\n\nIf you use sd_completion_code() in the survey.qmd file, you will generate one single completion code that is the same for every respondent, because the survey.qmd file can only produce static content. If you want a unique code for each respondent, then you have to generate the code inside the server() function in the app.R file, then use sd_output() to display it in the survey.qmd file.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2165,7 +2165,7 @@
     "section": "Displaying the same value in multiple places",
     "text": "Displaying the same value in multiple places\nThe sd_output() function can only be used once per each unique question id because the id gets used in the rendered HTML divs, and HTML with more than one element with the same id is invalid HTML. This is a general issue for Shiny - outputs can only be used once per each unique id (see this GitHub issue on the topic).\nThe solution that we use is to simply make a copy of the value and then display the copy (this is also the solution on the GitHub issue linked above).\nTo do so, in the server function in the app.R file use the sd_copy_value() function to create a copy of the value, like this:\n\nsd_copy_value(id = \"name\", id_copy = \"name_copy\")\n\nYou can then use the sd_output() function in your survey.qmd file to display both the original and copied values. For example:\n\nWelcome, `r sd_output(\"name\", type = \"value\")`!\n\nIs it alright if we call you `r sd_output(\"name_copy\", type = \"value\")`?\n\nIf the respondent entered “Dave” in the name question, this would render as:\n\nWelcome, Dave!\nIs it alright if we call you Dave?\n\n\n\n\n\n\n\nNote\n\n\n\nIf you find this annoying, we agree! This is a bit of a hack and we are working on a better solution, but it is a limitation of Shiny that we have to live with, at least for now.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2177,7 +2177,7 @@
     "section": "Embedding question values in labels",
     "text": "Embedding question values in labels\nAnother common use case for reactivity is embedding a respondent’s answer to one question into the label of a follow-up question. This can make your survey feel more personalized and contextually relevant.\nFor example, you might ask what type of pet someone prefers, then use their answer in the label of a follow-up question. In your survey.qmd file, you can do this using the sd_output() function with the glue() function from the glue package to create dynamic strings:\n\nsd_question(\n  id     = \"pet_type\",\n  type   = \"mc\",\n  label  = \"Which do you like more, dogs or cats?\",\n  option = c(\"Dogs\" = \"dog\", \"Cats\" = \"cat\")\n)\n\npet_type_chosen &lt;- sd_output(id = \"pet_type\", type = \"value\")\n\nsd_question(\n  type   = \"mc\",\n  id     = \"pet_owner\",\n  label  = glue::glue(\"Are you a {pet_type_chosen} owner?\"),\n  option = c(\"Yes\" = \"yes\", \"No\" = \"no\")\n)\n\nIn this example, if the respondent selects “Cats” in the first question, the label for the second question will display as “Are you a cat owner?”.\n\n\n\n\n\n\nTip\n\n\n\nIf both questions are on the same page, you’ll probably want to conditionally display the second question so that the label doesn’t appear until the first question is answered. You can do this in your app.R file using sd_show_if():\n\nserver &lt;- function(input, output, session) {\n\n  #...other code\n\n  sd_show_if(\n    sd_is_answered(\"pet_type\") ~ \"pet_owner\"\n  )\n\n  #...other code\n\n}\n\nThis ensures that the pet_owner question only appears after the respondent has selected an answer to pet_type, preventing any awkward display of an incomplete label like “Are you a owner?”.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2189,7 +2189,7 @@
     "section": "Working with calculated values",
     "text": "Working with calculated values\nOften times you’ll need to create intermediate objects in your server that depend on question responses. In this situation, the intermediate objects won’t be generated when the survey launches since the question response(s) needed to calculate them are not yet answered. Instead, they’ll need to be reactively created once the respondent answers the questions.\nTo provide a concrete example, suppose you have a page in your survey.qmd file like the one below. In this page, the questions first_number and second_number define two numeric values. Below these questions, we have several lines that print out the following:\n\nThe values themselves\nTwo computed values based on the two input numbers (product and sum).\nA summary sentence that prints a summary of everything above, which is created in the server.\n\nExample page in survey.qmd** file**:\n\n--- page1\n\n# Demo - Calculation\n\n```{r}\nsd_question(\n  type  = 'numeric',\n  id    = 'first_number',\n  label = \"Type in your first number:\"\n)\n\nsd_question(\n  type  = 'numeric',\n  id    = 'second_number',\n  label = \"Type in your second number:\"\n)\n```\n\nYour first number is: `r sd_output(\"first_number\", type = \"value\")`.\n\nYour second number is: `r sd_output(\"second_number\", type = \"value\")`.\n\nThe product of these 2 numbers is: `r sd_output(\"product\", type = \"value\")`.\n\nThe sum of these 2 numbers is: `r sd_output(\"sum\", type = \"value\")`.\n\n**Summary**: `r sd_output(\"summary\", type = \"value\")`\n\nTo make these values display properly, you can create reactive values with the sd_reactive() function in the server, which reactively updates as the user changes any of the question values.\nThe sd_reactive() function takes an id, which is the name that will be used in the resulting survey response data to store the returned value. The created object is a reactive expression that can also be used anywhere else in the server using the () symbols. Inside the function can be any expression that returns a value.\nTo create all of the objects in the example page above, our server would look like the following below.\n\n\n\n\n\n\nNote\n\n\n\nThe sd_value() function returns the chosen value or values for one or more questions. It is a reactive function and can only be used inside the server() function in your app.R file.\nSee the Accessing Question Values page for details on how to use sd_value().\n\n\napp.R file:\n\nlibrary(surveydown)\n\nui &lt;- sd_ui()\n\nserver &lt;- function(input, output, session) {\n  # Create reactive values for 'product' and 'sum'\n  product &lt;- sd_reactive(\"product\", {\n    sd_value(\"first_number\") * sd_value(\"second_number\")\n  })\n\n  sum_val &lt;- sd_reactive(\"sum\", {\n    sd_value(\"first_number\") + sd_value(\"second_number\")\n  })\n\n  # Use the reactive values to create an additional 'summary' output\n  sd_reactive(\"summary\", {\n    paste(\"The product is\", product(), \"and the sum is\", sum_val())\n  })\n\n  sd_server()\n}\n\n# Launch Survey\nshiny::shinyApp(ui = ui, server = server)\n\nIn this server, we create two reactive values, product and sum, which get stored in our survey data under those respective names. We also use product() and sum_val() to create the summary object, which is just some rendered text to display on the survey page. (We name the R object sum_val rather than sum to avoid masking base R’s sum() function; the value is still stored in the data as \"sum\".)\nNote that the sd_value() calls are made inside each sd_reactive() expression. This is what makes the expressions reactive - they re-compute whenever the referenced answers change. It also lets sd_reactive() recognize when a calculation fails simply because a question hasn’t been answered yet (e.g., arithmetic on a blank value), in which case it quietly stores an empty value instead of raising a warning. Repeating a sd_value() call is essentially free - it’s just a fast lookup of the stored answer.\nThere is no need to wrap sd_reactive() calls in observe(). Each sd_reactive() manages its own reactivity, and capturing question values into local objects outside of the sd_reactive() call (e.g., n1 &lt;- sd_value(\"first_number\") followed by sd_reactive(\"product\", n1 * n2)) breaks both the reactivity and the quiet handling of unanswered questions.\n\n\n\n\n\n\nTipMany calculated values from the same questions?\n\n\n\nIf you have many sd_reactive() calls built from the same handful of answers, you can avoid repeating the question ids by defining shared reactive expressions plus a “ready” guard, and returning NA until the questions are answered (sd_reactive() stores NA results as empty values without warnings):\n\nn1 &lt;- reactive(sd_value(\"first_number\"))\nn2 &lt;- reactive(sd_value(\"second_number\"))\nready &lt;- reactive(is.numeric(n1()) && is.numeric(n2()))\n\nproduct &lt;- sd_reactive(\"product\", if (ready()) n1() * n2() else NA)\nsum_val &lt;- sd_reactive(\"sum\", if (ready()) n1() + n2() else NA)\n\nThe guard is required with this approach: question ids hidden behind n1() can’t be detected by sd_reactive(), so without it you would see warnings at survey startup while the questions are still unanswered.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2201,7 +2201,7 @@
     "section": "Defining questions in the server function",
     "text": "Defining questions in the server function\nOften you will want to define questions where the label or options change based on the respondent’s answers to other questions. You can do this by defining the question in the server function and then displaying it in the survey.qmd file using the sd_output() function.\nFor example, let’s say you want to ask a follow-up question based on the respondent’s answer to a previous question. To do this, you would define the first question in the survey.qmd file as usual, e.g.:\n\nsd_question(\n  id     = \"pet_type\",\n  type   = \"mc\",\n  label  = \"Which do you like more, dogs or cats?\",\n  option = c(\"Dogs\" = \"dog\", \"Cats\" = \"cat\")\n)\n\nMy follow-up question is whether or not the respondent has a pet of the type they chose above. To do this, you would define the follow-up question in the app.R file’s server() function like this:\n\nlibrary(surveydown)\nlibrary(glue)\n\nserver &lt;- function(input, output, session) {\n  observe({\n    # Get the chosen pet_type value\n    pet_type &lt;- sd_value(\"pet_type\")\n\n    # Make the option vector\n    options &lt;- c('yes', 'no')\n    names(options) &lt;- c(\n      glue(\"Yes, am a {pet_type} owner\"),\n      glue(\"No, I am not a {pet_type} owner\")\n    )\n\n    # Make the question with the chosen pet_type in the label and options\n    sd_question(\n      type = \"mc\",\n      id = \"pet_owner\",\n      label = glue(\"Are you a {pet_type} owner?\"),\n      option = options\n    )\n  })\n\n  sd_server()\n}\n\nThe pet_owner question is a reactive question where the label and options will change based on the respondent’s answer to the pet_type question.\nYou can then display the pet_owner question in the survey.qmd file using the sd_output() function, like this:\n\n```{r}\nsd_output(id = \"pet_owner\", type = \"question\")\n```\n\n\n\n\n\n\n\nNote\n\n\n\nThe observe() function in the above example is used to create the reactive question. This is a core concept in Shiny reactivity that allows you to create reactive expressions that can change based on the values of other reactive expressions.\nAlso, in this example we use the glue package to create the question label and options. This is a powerful package for creating strings that contain variable values.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Interactivity",
       "Reactivity"
     ]
@@ -2213,7 +2213,7 @@
     "section": "",
     "text": "There are three main security considerations when working with a surveydown survey:\nWhile we have worked to make our application code secure, it is ultimately up to you to choose appropriate host and data storage environments that are also secure for your needs.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Security"
     ]
@@ -2225,7 +2225,7 @@
     "section": "The surveydown application code",
     "text": "The surveydown application code\nThe application code refers to the resulting Shiny app generated from a surveydown survey. Since surveydown users will be collecting potentially sensitive data from survey respondents, we have tried to develop the platform with data security in mind. We have taken care to follow many best practices, such as using SQL injection prevention strategies in how we store the survey response data, and ensuring that users store their database credentials as a .env file that is also added to a .gitignore file. We also adopted an architecture where all content on any page in the survey is served entirely from the shiny server, meaning that respondents taking the survey cannot see the underlying html source code for any of the content being displayed in the survey. This is important so respondents cannot see content on other pages (e.g., completion codes) before getting there from the survey navigation buttons.\nDespite our efforts, however, we do not (yet) have any form of security compliance certificate that we can provide. This means we cannot guarantee the application code is compliant with common security protocols, such as SOC2 Type 2 or HIPPA. This is an eventual goal, but for now this is a limitation for using this package for some domains that require certain certifications.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Security"
     ]
@@ -2237,7 +2237,7 @@
     "section": "The hosting environment",
     "text": "The hosting environment\n\nShinyapps.io\nThe free service we use for hosting a surveydown survey is shinyapps.io, which is not HIPPA compliant. According to the Posit Documentation on Security and Compliance for shinyapps.io:\n\nshinyapps.io is currently hosted on Amazon’s Web Services (AWS) infrastructure in the us-east-1 region. The infrastructure used is not the HIPAA-compliant stack, so if you need to be in a HIPAA-compliant environment, we recommend deploying and operating your own Posit Connect or Shiny Server Open Source instance.\n\nThis means that if you require a HIPPA compliant hosting service, we recommend that follow Posit’s guidelines and deploy your own instance of Posit Connect.\n\n\nOther Hosting Services\nYou can deploy a surveydown survey to any service that runs R/Shiny. Here are guides for the three platforms we recommend:\n\nPosit Connect Cloud\nHugging Face Spaces\nGoogle Cloud Run\n\nYou can also install Posit Connect on your own server, which is the recommended approach for remaining compliant with any security protocols your organization requires.\nWhatever hosting service you choose, please read carefully about the security implications of the environment you choose.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Security"
     ]
@@ -2249,7 +2249,7 @@
     "section": "The data storage environment",
     "text": "The data storage environment\nWe designed surveydown to be able to store data on any PostgreSQL database. This gives you flexibility on where you choose to store your data, and it is up to you to find a suitable host.\nFortunately, the default service we recommend using (Supabase) is actually SOC2 Type 2 and HIPPA compliant 🎉\nAs with the hosting service, please choose a data storage environment carefully and read about the security implications of the environment you choose.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Deployment & Operations",
       "Security"
     ]
@@ -2261,7 +2261,7 @@
     "section": "",
     "text": "All survey settings are configured in the YAML header of the survey.qmd file. If you wish to use the default settings, no YAML header is required.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Survey Settings"
     ]
@@ -2273,7 +2273,7 @@
     "section": "Default settings",
     "text": "Default settings\nThere are three categories of settings:\n\nThe theme-settings control the visual appearance of the survey. You can customize the theme, position of the progress bar, and footer text.\nThe survey-settings includes various options to customize the survey behavior, such as enabling cookies, enabling auto-scrolling, changing the system language, highlighting unanswered questions, and specifying required questions.\nThe system-messages section allows you to customize the text for various buttons and messages displayed throughout the survey.\n\nThis is the comprehensive list of all default survey configuration settings:\n---\ntheme-settings:\n  theme: default\n  barposition: top\n  barcolor: ~\n  footer-left: ''\n  footer-center: ''\n  footer-right: ''\n\nsurvey-settings:\n  mode: database\n  show-previous: no\n  use-cookies: yes\n  auto-scroll: no\n  rate-survey: no\n  all-required: no\n  start-page: initial_page\n  system-language: en\n  highlight-unanswered: yes\n  highlight-color: gray\n  capture-metadata: yes\n  required: []\n  all-shuffled: no\n  shuffled: []\n\nsystem-messages:\n  cancel: Cancel\n  confirm-exit: Confirm Exit\n  sure-exit: Are you sure you want to exit the survey?\n  submit-exit: Submit and Exit\n  warning: Warning\n  required: Please answer all required questions before proceeding.\n  rating-title: Before you go...\n  rating-text: 'Rate your survey experience:'\n  rating-scale: from 1-poor to 5-excellent\n  previous: Previous\n  next: Next\n  exit: Exit Survey\n  close-tab: Please close this tab manually to exit the survey.\n  choose-option: Choose an option...\n  click: Click here\n  redirect: Redirecting in\n  seconds: seconds\n  new-tab: Opens in a new tab\n  redirect-error: \"Error: This text won't trigger any redirection...\"\n---\n\n\n\n\n\n\nNote\n\n\n\n\nAll YAML keys can be written with underscores (_) or hyphens (-), so both use-cookies and use_cookies are valid.\nIn YAML keys, you have 2 ways to represent boolean values: true/false or yes/no. Both are acceptable. For true/false, you can also use capitalized versions: True/False.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Survey Settings"
     ]
@@ -2285,7 +2285,7 @@
     "section": "settings.yml file",
     "text": "settings.yml file\nWhen you render your surveydown survey, a _survey folder is generated that contains all files needed to run the survey. In that folder, there is a settings.yml file that contains all survey settings in YAML format. This file is automatically generated based on the YAML header in your survey.qmd file. You can open and inspect this file to see how your survey settings are stored.\n\n\n\n\n\n\nWarning\n\n\n\nDo not manually edit the settings.yml file, as any changes you make will be overwritten the next time you render your survey.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Survey Settings"
     ]
@@ -2297,7 +2297,7 @@
     "section": "Theme settings",
     "text": "Theme settings\n\nOverall theme\nBecause the survey.qmd is a Quarto document, you can use any of the Quarto formatting options to change the appearance of your survey.\nFor example, you can change the overall survey theme using the theme key:\ntheme: united # Any bootswatch theme \nThere are 25 bootswatch themes to choose from. You can also provide a custom.scss file to further modify the theme, or even combine the two, e.g.:\ntheme: [united, custom.scss]\n\n\nProgress bar\nYou can modify the survey progress bar with the barcolor and barposition keys, e.g.:\nbarcolor: \"#768692\"\nbarposition: top \nThe barcolor key defines the color of the progress bar. It defaults to the primary theme color, but you can change it to text color names (over 140 supported by browser CSS) and hex color codes in 3 or 6 digits, e.g. #FF5733 or #F53.\nThe barposition key defines the position of the progress bar. It defaults to top, but can also be changed to bottom or none (to remove the bar). The progress bar updates on every question the user clicks on, not pages.\n\n\nFooter\nYou can customize the footer text using the footer, footer-left, footer-center, and footer-right keys.\nIf you only want to set a centered footer text, use the footer key, like this:\nfooter: This is your centered footer text.\nOr, you can customize the left, center, and right footer texts separately using the footer-left, footer-center, and footer-right keys, like this:\nfooter-left: Footer Left Test\nfooter-center: Footer Center Test\nfooter-right: Footer Right Test",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Survey Settings"
     ]
@@ -2309,7 +2309,7 @@
     "section": "Survey settings",
     "text": "Survey settings\n\nMode\nThe mode setting controls how your survey stores response data. There are three options:\n\n\n\n\n\n\n\n\n\nMode\nCSV file\nBanner\nUse case\n\n\n\n\ndatabase (default)\n—\nRed footer banner if connection fails\nLive deployment; responses stored in PostgreSQL.\n\n\npreview\npreview_data.csv\nYellow footer banner on every page\nTesting before deployment.\n\n\nlocal\nlocal_data.csv\nNone\nIntentional offline data collection.\n\n\n\nSet the mode in the survey-settings section of your survey.qmd YAML header:\nsurvey-settings:\n  mode: preview\nSince database is the default, you only need to set mode when using preview or local. When you are ready to deploy, remove the mode key (or set it back to database), then run the app once locally so the change is picked up before deploying.\nPreview mode shows a yellow banner at the bottom of every page, making it immediately obvious that responses are not being saved to the database:\n\n\n\n\n\nLocal mode is for intentional offline data collection — no internet connection required, no banner shown, and responses are saved to a local_data.csv file in your project folder.\nIf mode is set to database but the connection fails (e.g. no .env file or incorrect credentials), a red banner appears instead:\n\n\n\n\n\nSee the Storing Data page for full details on database setup and connection configuration.\n\n\nCookies\nCookies are used to store user sessions, including their session ID, survey data storage (backend), and their survey progress (frontend).\nDefine your cookies like this in YAML:\nuse-cookies: true\nBy default, the cookies are enabled. You can disable the cookies by changing the YAML key to false.\n\n\nAuto scroll\nThe auto scroll feature allows the page to automatically scroll according to the user’s working progress.\nDefine auto scroll like this in YAML:\nauto-scroll: true\nBy default, auto scroll is disabled.\n\n\nSurvey rating\nYou may want to add a survey rating question by the end of the survey to collect user reflections. Simply set rate-survey to true (Default to false) in YAML:\nrate-survey: true\nBy default, survey rating is disabled.\nSurvey rating is triggered by the “Exit Survey” button by the end of the survey. If you want to implement the survey rating, make sure you define the Exit Button by the end of the survey using the sd_close() function.\nBelow are the true and false cases for rate-survey:\n\nTRUEFALSE\n\n\nIf rate-survey is true, a survey rating question will pop up:\n\n\n\n\n\nIf rate-survey is false, a confirm exit dialog box will pop up:\n\n\n\n\n\n\n\n\nSystem language\nTo systematically display the preset system messages and button text elements in a different language, change the system language using a different country code.\nBy default, the system language is set to English (en):\nsystem-language: en\nSix languages are internally supported by surveydown:\n\nEnglish (en)\nGerman (de)\nSpanish (es)\nFrench (fr)\nItalian (it)\nChinese (zh-CN)\n\nBelow is an example of the system language set to Spanish (es):\n\n\n\n\nYou can also customize any system message beyond these default values (see the System Messages section below).\n\n\nHighlight unanswered questions\nYou can highlight unanswered questions to help respondents identify which questions they have not answered yet:\nhighlight-unanswered: true\nhighlight-color: gray\nBy default, highlighting unanswered questions is enabled. You can disable this feature by setting highlight-unanswered to false.\nBy default, the highlight color is set to gray (equivalent to grey). We also provide 4 other colors: blue, orange, green, and purple.\nBelow is an example of unanswered questions being highlighted in gray:\n\n\n\nChanged to blue:\n\n\n\n\n\n\n\n\n\nNote\n\n\n\nWe auto-trigger red highlighting for required questions that are not answered, if the respondent attempts to click on the “Next” button without answering them, regardless of the highlight-unanswered setting.\n\n\n\n\nCapture metadata\nsurveydown supports metadata capturing. If enabled, the data sheet will show columns of browser and ip_address, in which browser contains information of the respondent’s browser name, version, and operating system, and ip_address shows the respondent’s IP address. To enable metadata capturing, set capture-metadata to true in YAML:\ncapture-metadata: true\nBy default, metadata capturing is enabled.\n\n\nStart page\nWhen editing your survey, it can be helpful to start the survey at a specific page. You can define the start page in YAML like this:\nstart-page: page_1\nBy default, the survey starts at the first page.\n\n\nRequired questions\nBy default, no questions are required. We provide 2 YAML keys to define required questions:\nFirstly, set all-required to true to make all questions required:\nall-required: true\nBy default, all-required is set to false.\nSecondly, use required to provide a list of question IDs to make specific questions required:\nrequired:\n  - question_1\n  - question_2\nThe questions set to required will make the respondent unable to proceed until they have answered all of them on the current page. It will also place a red asterisk (*) next to the question label to indicate that the question is required.\n\n\nShuffled questions\nBy default, question options and matrix subquestions are displayed in the order they are defined. You can shuffle options/subquestions for supported question types using the shuffled and all-shuffled settings.\nOption shuffling is supported for these question types:\n\nmc (multiple choice)\nmc_buttons (multiple choice buttons)\nmc_multiple (multiple choice multiple selection)\nmc_multiple_buttons (multiple choice multiple selection buttons)\n\nSubquestion shuffling is supported for:\n\nmatrix (matrix questions)\n\n\nShuffle all questions\nSet all-shuffled to true to shuffle all supported questions:\nall-shuffled: true\nBy default, all-shuffled is set to false.\n\n\nShuffle specific questions\nUse shuffled to specify which questions should have their options/subquestions shuffled. You can shuffle all options/subquestions, or use indexing to shuffle only specific positions:\nShuffle all options/subquestions:\nshuffled:\n  - question_1\n  - question_2\nIndexed shuffling:\nYou can specify which positions to shuffle using several syntax options:\n\nRange notation: 1-5 shuffles positions 1 through 5\nList notation: [1, 2, 4, 7] shuffles positions 1, 2, 4, and 7\nCombined ranges: [1-5, 8-10] shuffles positions 1-5 and 8-10\n\nshuffled:\n  - artist: 1-5                  # Shuffle first 5 options\n  - fruit: [1, 2, 4, 7]          # Shuffle options at positions 1, 2, 4, 7\n  - swift: [1-5, 8-10]           # Shuffle options 1-5 and 8-10\n  - michael_jackson              # Shuffle all options\n  - car_preference: [1, 3]       # Shuffle options at positions 1 and 3\nFor matrix questions, the same syntax applies but shuffles subquestions instead of options.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Survey Settings"
     ]
@@ -2321,7 +2321,7 @@
     "section": "System messages",
     "text": "System messages\nYou can customize all system messages and button text elements displayed throughout the survey by modifying the system-messages section in YAML. By default, all system messages are in English, though you can set the default language to one of six supported languages by changing the system-language setting.\nAny customizations you make in the system-messages section will override the default messages, regardless of the system language setting.\nHere is a description of each system message key and its default value:\n\ncancel: Text for the cancel button in dialog boxes.\nconfirm-exit: Title text for the confirm exit dialog box (when using sd_close() to insert a closing button).\nsure-exit: Message text asking if the user is sure they want to exit the survey (when using sd_close() to insert a closing button).\nsubmit-exit: Text for the submit and exit button in the confirm exit dialog box.\nwarning: Title text for warning dialog boxes.\nrequired: Message text prompting the user to answer all required questions before proceeding.\nrating-title: Title text for the survey rating dialog box.\nrating-text: Message text prompting the user to rate their survey experience.\nrating-scale: Description of the rating scale used in the survey rating question.\nprevious: Text for all previous navigation buttons.\nnext: Text for all next navigation buttons.\nexit: Text for the exit survey button.\nclose-tab: Message prompting the user to close the tab manually to exit the survey.\nchoose-option: Placeholder text for dropdown menus.\nclick: Text for clickable links.\nredirect: Text indicating that the user is being redirected.\nseconds: Text indicating the number of seconds remaining before redirection.\nnew-tab: Text indicating that a link opens in a new tab.\nredirect-error: Error message displayed if redirection fails.",
     "crumbs": [
-      "Documentation",
+      "Docs",
       "Survey Basics",
       "Survey Settings"
     ]
@@ -2380,7 +2380,7 @@
     "href": "templates.html",
     "title": "Templates",
     "section": "",
-    "text": "To help you get started with surveydown, we created some templates that cover many of the features of the package. Feel free to use any as a starting point for your own surveys or as a reference for specific features.\nCall sd_create_survey() with proper arguments to create your desired templates in your preferred directory. Refer to the Start with a template section for more details.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDefault Template\n\n\n\nBasic\n\n\n\nA minimum template for starting from scratch.\n\n\n\n\n\n\n\n\n\n\n\n\nQuestion Types\n\n\n\nBasic\n\nLive Demo\n\n\n\nA template showcasing all built-in question types.\n\n\n\n\n\n\n\n\n\n\n\n\nQuestions Defined with YAML\n\n\n\nBasic\n\n\n\nA template showcasing all built-in question types using a YAML file.\n\n\n\n\n\n\n\n\n\n\n\n\nConditional Showing\n\n\n\nConditions\n\n\n\nA template for conditional showing.\n\n\n\n\n\n\n\n\n\n\n\n\nConditional Skipping\n\n\n\nConditions\n\n\n\nA template for conditional skipping.\n\n\n\n\n\n\n\n\n\n\n\n\nConditional Stopping\n\n\n\nConditions\n\nLive Demo\n\n\n\nA template for conditional stopping.\n\n\n\n\n\n\n\n\n\n\n\n\nRandom Options\n\n\n\nRandomization\n\n\n\nA template for creating randomized survey options.\n\n\n\n\n\n\n\n\n\n\n\n\nPredefined Random Options\n\n\n\nRandomization\n\n\n\nA template for creating predefined randomized survey options.\n\n\n\n\n\n\n\n\n\n\n\n\nOption Shuffling\n\n\n\nRandomization\n\n\n\nA template for creating questions with shuffled options.\n\n\n\n\n\n\n\n\n\n\n\n\nReactive Questions\n\n\n\nReactivity\n\n\n\nA template for creating reactive survey questions.\n\n\n\n\n\n\n\n\n\n\n\n\nReactive drilldown\n\n\n\nReactivity\n\nLive Demo\n\n\n\nA reactive question template, with latter question options defined from former selection.\n\n\n\n\n\n\n\n\n\n\n\n\nExternal Redirect\n\n\n\nReactivity\n\n\n\nA reactive question template with redirectional links, accepting URL parameters.\n\n\n\n\n\n\n\n\n\n\n\n\nLive Polling\n\n\n\nReactivity\n\n\n\nA reactive question template of live-polling with responses shown as a bar chart.\n\n\n\n\n\n\n\n\n\n\n\n\nChoice-based-conjoint Survey with Buttons\n\n\n\nConjoint\n\n\n\nA conjoint survey template with options shown in buttons.\n\n\n\n\n\n\n\n\n\n\n\n\nChoice-based-conjoint Survey with Tables\n\n\n\nConjoint\n\n\n\nA conjoint survey template, with option contents shown in a table.\n\n\n\n\n\n\n\n\n\n\n\n\nCustom Leaflet Map\n\n\n\nCustom\n\nLive Demo\n\n\n\nA template of custom leaflet map question using sd_question_custom().\n\n\n\n\n\n\n\n\n\n\n\n\nCustom Plotly Chart\n\n\n\nCustom\n\nLive Demo\n\n\n\nA template of custom plotly chart question using sd_question_custom().\n\n\n\n\n\nNo matching items\n Back to top",
+    "text": "To help you get started with surveydown, we created some templates that cover many of the features of the package. Feel free to use any as a starting point for your own surveys or as a reference for specific features.\nCall sd_create_survey() with proper arguments to create your desired templates in your preferred directory. Refer to the Start with a template section for more details.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBasic\n\n\n\nA minimum template for starting from scratch.\n\n\n\n\n\n\n\n\n\n\n\n\n\nBasic\n\nLive Demo\n\n\n\nA template showcasing all built-in question types.\n\n\n\n\n\n\n\n\n\n\n\n\n\nBasic\n\n\n\nA template showcasing all built-in question types using a YAML file.\n\n\n\n\n\n\n\n\n\n\n\n\n\nConditions\n\n\n\nA template for conditional showing.\n\n\n\n\n\n\n\n\n\n\n\n\n\nConditions\n\n\n\nA template for conditional skipping.\n\n\n\n\n\n\n\n\n\n\n\n\n\nConditions\n\nLive Demo\n\n\n\nA template for conditional stopping.\n\n\n\n\n\n\n\n\n\n\n\n\n\nRandomization\n\n\n\nA template for creating randomized survey options.\n\n\n\n\n\n\n\n\n\n\n\n\n\nRandomization\n\n\n\nA template for creating predefined randomized survey options.\n\n\n\n\n\n\n\n\n\n\n\n\n\nRandomization\n\n\n\nA template for creating questions with shuffled options.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReactivity\n\n\n\nA template for creating reactive survey questions.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReactivity\n\nLive Demo\n\n\n\nA reactive question template, with latter question options defined from former selection.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReactivity\n\n\n\nA reactive question template with redirectional links, accepting URL parameters.\n\n\n\n\n\n\n\n\n\n\n\n\n\nReactivity\n\n\n\nA reactive question template of live-polling with responses shown as a bar chart.\n\n\n\n\n\n\n\n\n\n\n\n\n\nConjoint\n\n\n\nA conjoint survey template with options shown in buttons.\n\n\n\n\n\n\n\n\n\n\n\n\n\nConjoint\n\n\n\nA conjoint survey template, with option contents shown in a table.\n\n\n\n\n\n\n\n\n\n\n\n\n\nCustom\n\nLive Demo\n\n\n\nA template of custom leaflet map question using sd_question_custom().\n\n\n\n\n\n\n\n\n\n\n\n\n\nCustom\n\nLive Demo\n\n\n\nA template of custom plotly chart question using sd_question_custom().\n\n\n\n\n\nNo matching items\n Back to top",
     "crumbs": [
       "Templates"
     ]
@@ -2424,7 +2424,7 @@
   {
     "objectID": "templates/conjoint_buttons.html#create-this-template",
     "href": "templates/conjoint_buttons.html#create-this-template",
-    "title": "Choice-based-conjoint Survey with Buttons",
+    "title": "Choice-based Conjoint Survey with Buttons",
     "section": "Create this template",
     "text": "Create this template\nRun this command in your R console:\n\nsurveydown::sd_create_survey(\n  #path = \"path/to/survey\",\n  template = \"conjoint_buttons\"\n)",
     "crumbs": [
@@ -2436,7 +2436,7 @@
   {
     "objectID": "templates/conjoint_buttons.html#video-walkthrough",
     "href": "templates/conjoint_buttons.html#video-walkthrough",
-    "title": "Choice-based-conjoint Survey with Buttons",
+    "title": "Choice-based Conjoint Survey with Buttons",
     "section": "Video Walkthrough",
     "text": "Video Walkthrough",
     "crumbs": [
@@ -2448,7 +2448,7 @@
   {
     "objectID": "templates/conjoint_buttons.html#learn-more",
     "href": "templates/conjoint_buttons.html#learn-more",
-    "title": "Choice-based-conjoint Survey with Buttons",
+    "title": "Choice-based Conjoint Survey with Buttons",
     "section": "Learn more",
     "text": "Learn more\n\nStart with a template",
     "crumbs": [
@@ -2640,37 +2640,37 @@
   {
     "objectID": "templates/reactive_drilldown.html#create-this-template",
     "href": "templates/reactive_drilldown.html#create-this-template",
-    "title": "Reactive drilldown",
+    "title": "Reactive Drilldown",
     "section": "Create this template",
     "text": "Create this template\nRun this command in your R console:\n\nsurveydown::sd_create_survey(\n  #path = \"path/to/survey\",\n  template = \"reactive_drilldown\"\n)",
     "crumbs": [
       "Templates",
       "Reactivity",
-      "Reactive drilldown"
+      "Reactive Drilldown"
     ]
   },
   {
     "objectID": "templates/reactive_drilldown.html#video-walkthrough",
     "href": "templates/reactive_drilldown.html#video-walkthrough",
-    "title": "Reactive drilldown",
+    "title": "Reactive Drilldown",
     "section": "Video Walkthrough",
     "text": "Video Walkthrough",
     "crumbs": [
       "Templates",
       "Reactivity",
-      "Reactive drilldown"
+      "Reactive Drilldown"
     ]
   },
   {
     "objectID": "templates/reactive_drilldown.html#learn-more",
     "href": "templates/reactive_drilldown.html#learn-more",
-    "title": "Reactive drilldown",
+    "title": "Reactive Drilldown",
     "section": "Learn more",
     "text": "Learn more\n\nReactivity\nStart with a template",
     "crumbs": [
       "Templates",
       "Reactivity",
-      "Reactive drilldown"
+      "Reactive Drilldown"
     ]
   }
 ]

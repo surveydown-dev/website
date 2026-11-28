@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-798d8e674069ee7add9990363cd70c50.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-707ae9d7f9d4eb63c079f7c7ba8d4766.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-798d8e674069ee7add9990363cd70c50.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9e6a896ec3c2c7a74235ab2557739905.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-f72cb1435c0d8f0b228d4f003df73f07.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9e6a896ec3c2c7a74235ab2557739905.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -243,7 +243,8 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -257,6 +258,15 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -268,8 +278,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">surveydown.org</span>
+    <span class="navbar-title">surveydown</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -278,9 +290,9 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
 <li class="nav-item">
-    <a class="nav-link" href="../index.html"> <i class="bi bi-house-door" role="img">
+    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown/releases"> <i class="bi bi-box-seam" role="img">
 </i> 
-<span class="menu-text">surveydown.org</span></a>
+<span class="menu-text"><span id="nav-version" class="nav-version">Releases</span></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> <i class="bi bi-info-circle" role="img">
@@ -290,7 +302,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   <li class="nav-item">
     <a class="nav-link active" href="../docs.html" aria-current="page"> <i class="bi bi-book" role="img">
 </i> 
-<span class="menu-text">Documentation</span></a>
+<span class="menu-text">Docs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../templates.html"> <i class="bi bi-grid-1x2" role="img">
@@ -302,26 +314,16 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </i> 
 <span class="menu-text">Blog</span></a>
   </li>  
-</ul>
-<ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link" href="../faq.html"> <i class="bi bi-question-circle" role="img">
 </i> 
 <span class="menu-text">FAQ</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="../blog.xml"> <i class="bi bi-rss" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
 </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/surveydown-dev/surveydown" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="../blog.xml" title="RSS" class="quarto-navigation-tool px-1" aria-label="RSS"><i class="bi bi-rss"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -341,7 +343,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Documentation</span></a>
+ <span class="menu-text">Docs</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -583,37 +585,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_zexpecd8oqvbvwwcko5x = TinyTable.createTableFunctions("tinytable_zexpecd8oqvbvwwcko5x");
+      const tableFns_0zenso89scs9du1wvcrk = TinyTable.createTableFunctions("tinytable_0zenso89scs9du1wvcrk");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '16', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 }, { i: '20', j: 3 }, { i: '21', j: 3 }, { i: '22', j: 3 }, { i: '23', j: 3 }, { i: '24', j: 3 }, { i: '25', j: 3 }, { i: '26', j: 3 }, { i: '27', j: 3 }, { i: '28', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '13', j: 4 }, { i: '14', j: 4 }, { i: '15', j: 4 }, { i: '16', j: 4 }, { i: '17', j: 4 }, { i: '18', j: 4 }, { i: '19', j: 4 }, { i: '20', j: 4 }, { i: '21', j: 4 }, { i: '22', j: 4 }, { i: '23', j: 4 }, { i: '24', j: 4 }, { i: '25', j: 4 }, { i: '26', j: 4 }, { i: '27', j: 4 }, { i: '28', j: 4 } ], css_id: 'tinytable_css_x6mynddhsroow2wokv3p',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '20', j: 2 }, { i: '21', j: 2 }, { i: '22', j: 2 }, { i: '23', j: 2 }, { i: '24', j: 2 }, { i: '25', j: 2 }, { i: '26', j: 2 }, { i: '27', j: 2 }, { i: '28', j: 2 } ], css_id: 'tinytable_css_ehztacxgpcp0n7zo58we',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_ypzdc0k0xdl781wwgsdz',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 }, { i: '20', j: 1 }, { i: '21', j: 1 }, { i: '22', j: 1 }, { i: '23', j: 1 }, { i: '24', j: 1 }, { i: '25', j: 1 }, { i: '26', j: 1 }, { i: '27', j: 1 }, { i: '28', j: 1 } ], css_id: 'tinytable_css_ftbxmkcc0cujywwyb97g',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_fupplcv91h7bheozl9k8',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '14', j: 3 }, { i: '15', j: 3 }, { i: '16', j: 3 }, { i: '17', j: 3 }, { i: '18', j: 3 }, { i: '19', j: 3 }, { i: '20', j: 3 }, { i: '21', j: 3 }, { i: '22', j: 3 }, { i: '23', j: 3 }, { i: '24', j: 3 }, { i: '25', j: 3 }, { i: '26', j: 3 }, { i: '27', j: 3 }, { i: '28', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '13', j: 4 }, { i: '14', j: 4 }, { i: '15', j: 4 }, { i: '16', j: 4 }, { i: '17', j: 4 }, { i: '18', j: 4 }, { i: '19', j: 4 }, { i: '20', j: 4 }, { i: '21', j: 4 }, { i: '22', j: 4 }, { i: '23', j: 4 }, { i: '24', j: 4 }, { i: '25', j: 4 }, { i: '26', j: 4 }, { i: '27', j: 4 }, { i: '28', j: 4 } ], css_id: 'tinytable_css_dpn8k89o9vipha2djzqf',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '14', j: 2 }, { i: '15', j: 2 }, { i: '16', j: 2 }, { i: '17', j: 2 }, { i: '18', j: 2 }, { i: '19', j: 2 }, { i: '20', j: 2 }, { i: '21', j: 2 }, { i: '22', j: 2 }, { i: '23', j: 2 }, { i: '24', j: 2 }, { i: '25', j: 2 }, { i: '26', j: 2 }, { i: '27', j: 2 }, { i: '28', j: 2 } ], css_id: 'tinytable_css_60y4m9i8m3x58j0yajiz',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_mwut2d9jzyn1t1482e6q',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 }, { i: '14', j: 1 }, { i: '15', j: 1 }, { i: '16', j: 1 }, { i: '17', j: 1 }, { i: '18', j: 1 }, { i: '19', j: 1 }, { i: '20', j: 1 }, { i: '21', j: 1 }, { i: '22', j: 1 }, { i: '23', j: 1 }, { i: '24', j: 1 }, { i: '25', j: 1 }, { i: '26', j: 1 }, { i: '27', j: 1 }, { i: '28', j: 1 } ], css_id: 'tinytable_css_fnd3040vb19kx9rydbby',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_ve97n92kn8vlru70u4gk',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_zexpecd8oqvbvwwcko5x.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_0zenso89scs9du1wvcrk.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_zexpecd8oqvbvwwcko5x td.tinytable_css_x6mynddhsroow2wokv3p, #tinytable_zexpecd8oqvbvwwcko5x th.tinytable_css_x6mynddhsroow2wokv3p { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_zexpecd8oqvbvwwcko5x td.tinytable_css_ehztacxgpcp0n7zo58we, #tinytable_zexpecd8oqvbvwwcko5x th.tinytable_css_ehztacxgpcp0n7zo58we { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_zexpecd8oqvbvwwcko5x td.tinytable_css_ypzdc0k0xdl781wwgsdz, #tinytable_zexpecd8oqvbvwwcko5x th.tinytable_css_ypzdc0k0xdl781wwgsdz { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_zexpecd8oqvbvwwcko5x td.tinytable_css_ftbxmkcc0cujywwyb97g, #tinytable_zexpecd8oqvbvwwcko5x th.tinytable_css_ftbxmkcc0cujywwyb97g { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_zexpecd8oqvbvwwcko5x td.tinytable_css_fupplcv91h7bheozl9k8, #tinytable_zexpecd8oqvbvwwcko5x th.tinytable_css_fupplcv91h7bheozl9k8 { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_0zenso89scs9du1wvcrk td.tinytable_css_dpn8k89o9vipha2djzqf, #tinytable_0zenso89scs9du1wvcrk th.tinytable_css_dpn8k89o9vipha2djzqf { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_0zenso89scs9du1wvcrk td.tinytable_css_60y4m9i8m3x58j0yajiz, #tinytable_0zenso89scs9du1wvcrk th.tinytable_css_60y4m9i8m3x58j0yajiz { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_0zenso89scs9du1wvcrk td.tinytable_css_mwut2d9jzyn1t1482e6q, #tinytable_0zenso89scs9du1wvcrk th.tinytable_css_mwut2d9jzyn1t1482e6q { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_0zenso89scs9du1wvcrk td.tinytable_css_fnd3040vb19kx9rydbby, #tinytable_0zenso89scs9du1wvcrk th.tinytable_css_fnd3040vb19kx9rydbby { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_0zenso89scs9du1wvcrk td.tinytable_css_ve97n92kn8vlru70u4gk, #tinytable_0zenso89scs9du1wvcrk th.tinytable_css_ve97n92kn8vlru70u4gk { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_zexpecd8oqvbvwwcko5x" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_0zenso89scs9du1wvcrk" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -804,37 +806,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_a9chj0fqaoesibkwq10k = TinyTable.createTableFunctions("tinytable_a9chj0fqaoesibkwq10k");
+      const tableFns_apfa125pr8c9cs5o7haw = TinyTable.createTableFunctions("tinytable_apfa125pr8c9cs5o7haw");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_p0kijmlgd0efy76wfgcy',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_m9szwtj0zvu4w135jkcc',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_ynk7suivnm7mq19mrwwc',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_6ei54o4yzqym1tztqhh4',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_z410grr8r1mticpsypwr',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_wq67z447h91w4xxjn1w9',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_qjm362d7qy7bqay50u8f',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_1n4nsnnuhxqy1icwdcri',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 } ], css_id: 'tinytable_css_hnl6qyb34m3214c2z7ye',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_16p11o9fynceiw5hrgsh',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_a9chj0fqaoesibkwq10k.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_apfa125pr8c9cs5o7haw.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_a9chj0fqaoesibkwq10k td.tinytable_css_p0kijmlgd0efy76wfgcy, #tinytable_a9chj0fqaoesibkwq10k th.tinytable_css_p0kijmlgd0efy76wfgcy { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_a9chj0fqaoesibkwq10k td.tinytable_css_m9szwtj0zvu4w135jkcc, #tinytable_a9chj0fqaoesibkwq10k th.tinytable_css_m9szwtj0zvu4w135jkcc { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_a9chj0fqaoesibkwq10k td.tinytable_css_ynk7suivnm7mq19mrwwc, #tinytable_a9chj0fqaoesibkwq10k th.tinytable_css_ynk7suivnm7mq19mrwwc { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_a9chj0fqaoesibkwq10k td.tinytable_css_6ei54o4yzqym1tztqhh4, #tinytable_a9chj0fqaoesibkwq10k th.tinytable_css_6ei54o4yzqym1tztqhh4 { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_a9chj0fqaoesibkwq10k td.tinytable_css_z410grr8r1mticpsypwr, #tinytable_a9chj0fqaoesibkwq10k th.tinytable_css_z410grr8r1mticpsypwr { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_apfa125pr8c9cs5o7haw td.tinytable_css_wq67z447h91w4xxjn1w9, #tinytable_apfa125pr8c9cs5o7haw th.tinytable_css_wq67z447h91w4xxjn1w9 { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_apfa125pr8c9cs5o7haw td.tinytable_css_qjm362d7qy7bqay50u8f, #tinytable_apfa125pr8c9cs5o7haw th.tinytable_css_qjm362d7qy7bqay50u8f { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_apfa125pr8c9cs5o7haw td.tinytable_css_1n4nsnnuhxqy1icwdcri, #tinytable_apfa125pr8c9cs5o7haw th.tinytable_css_1n4nsnnuhxqy1icwdcri { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_apfa125pr8c9cs5o7haw td.tinytable_css_hnl6qyb34m3214c2z7ye, #tinytable_apfa125pr8c9cs5o7haw th.tinytable_css_hnl6qyb34m3214c2z7ye { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_apfa125pr8c9cs5o7haw td.tinytable_css_16p11o9fynceiw5hrgsh, #tinytable_apfa125pr8c9cs5o7haw th.tinytable_css_16p11o9fynceiw5hrgsh { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_a9chj0fqaoesibkwq10k" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_apfa125pr8c9cs5o7haw" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -894,37 +896,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_bqpyipsggk0yhlz61yv1 = TinyTable.createTableFunctions("tinytable_bqpyipsggk0yhlz61yv1");
+      const tableFns_ma6t4mz1kp7o7ot1r8gp = TinyTable.createTableFunctions("tinytable_ma6t4mz1kp7o7ot1r8gp");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_djaoy79qrqcsbr6ot37q',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_9gqa9rhgiior4b1i0d5f',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_fqfew3y0k7wtfyluui49',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 } ], css_id: 'tinytable_css_nfswt5h75d8rf3p2hbz0',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_semkg4mdrjprpnyueq7c',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_kubln3pnjqjru7k6as75',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_tv04y38phv24dddf8yo9',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_ysmsvsbpvwtqxw7hfyo7',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 } ], css_id: 'tinytable_css_e0f2mzbriiiqs8spdlwu',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_eltbvhi7lf7zw915hl64',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_bqpyipsggk0yhlz61yv1.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_ma6t4mz1kp7o7ot1r8gp.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_bqpyipsggk0yhlz61yv1 td.tinytable_css_djaoy79qrqcsbr6ot37q, #tinytable_bqpyipsggk0yhlz61yv1 th.tinytable_css_djaoy79qrqcsbr6ot37q { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_bqpyipsggk0yhlz61yv1 td.tinytable_css_9gqa9rhgiior4b1i0d5f, #tinytable_bqpyipsggk0yhlz61yv1 th.tinytable_css_9gqa9rhgiior4b1i0d5f { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_bqpyipsggk0yhlz61yv1 td.tinytable_css_fqfew3y0k7wtfyluui49, #tinytable_bqpyipsggk0yhlz61yv1 th.tinytable_css_fqfew3y0k7wtfyluui49 { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_bqpyipsggk0yhlz61yv1 td.tinytable_css_nfswt5h75d8rf3p2hbz0, #tinytable_bqpyipsggk0yhlz61yv1 th.tinytable_css_nfswt5h75d8rf3p2hbz0 { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_bqpyipsggk0yhlz61yv1 td.tinytable_css_semkg4mdrjprpnyueq7c, #tinytable_bqpyipsggk0yhlz61yv1 th.tinytable_css_semkg4mdrjprpnyueq7c { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_ma6t4mz1kp7o7ot1r8gp td.tinytable_css_kubln3pnjqjru7k6as75, #tinytable_ma6t4mz1kp7o7ot1r8gp th.tinytable_css_kubln3pnjqjru7k6as75 { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_ma6t4mz1kp7o7ot1r8gp td.tinytable_css_tv04y38phv24dddf8yo9, #tinytable_ma6t4mz1kp7o7ot1r8gp th.tinytable_css_tv04y38phv24dddf8yo9 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_ma6t4mz1kp7o7ot1r8gp td.tinytable_css_ysmsvsbpvwtqxw7hfyo7, #tinytable_ma6t4mz1kp7o7ot1r8gp th.tinytable_css_ysmsvsbpvwtqxw7hfyo7 { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_ma6t4mz1kp7o7ot1r8gp td.tinytable_css_e0f2mzbriiiqs8spdlwu, #tinytable_ma6t4mz1kp7o7ot1r8gp th.tinytable_css_e0f2mzbriiiqs8spdlwu { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_ma6t4mz1kp7o7ot1r8gp td.tinytable_css_eltbvhi7lf7zw915hl64, #tinytable_ma6t4mz1kp7o7ot1r8gp th.tinytable_css_eltbvhi7lf7zw915hl64 { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_bqpyipsggk0yhlz61yv1" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_ma6t4mz1kp7o7ot1r8gp" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -991,37 +993,37 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div class="cell-output-display">
 <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script><script>
       // Create table-specific functions using external factory
-      const tableFns_j26a33qlfjrygfcspvma = TinyTable.createTableFunctions("tinytable_j26a33qlfjrygfcspvma");
+      const tableFns_4ntgmd80f8xridcpvnab = TinyTable.createTableFunctions("tinytable_4ntgmd80f8xridcpvnab");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_dwev5tdnn68lvmeimtxa',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_q65set5hkz0vmi56t9c7',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_5575rpmvyvnof7jzd7ov',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_h4id3ara0h9kz9o5qgwr',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_1ym23vfplamm8kdq0c1c',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_zobb9cfhpyxe9y04r83p',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_4cpg4icy6e3poupnqq71',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_h0wun6l1ctdnnmjf96ar',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_72qoslt2i81otntbbrrq',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_vg6upvqo6pvgnwtgucka',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_j26a33qlfjrygfcspvma.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_4ntgmd80f8xridcpvnab.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
     </script><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
 <style>
     /* tinytable css entries after */
-    #tinytable_j26a33qlfjrygfcspvma td.tinytable_css_dwev5tdnn68lvmeimtxa, #tinytable_j26a33qlfjrygfcspvma th.tinytable_css_dwev5tdnn68lvmeimtxa { text-align: center; font-size: 1em; width: 11.1111111111111%; }
-    #tinytable_j26a33qlfjrygfcspvma td.tinytable_css_q65set5hkz0vmi56t9c7, #tinytable_j26a33qlfjrygfcspvma th.tinytable_css_q65set5hkz0vmi56t9c7 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_j26a33qlfjrygfcspvma td.tinytable_css_5575rpmvyvnof7jzd7ov, #tinytable_j26a33qlfjrygfcspvma th.tinytable_css_5575rpmvyvnof7jzd7ov { text-align: center; font-size: 1em; width: 22.2222222222222%; }
-    #tinytable_j26a33qlfjrygfcspvma td.tinytable_css_h4id3ara0h9kz9o5qgwr, #tinytable_j26a33qlfjrygfcspvma th.tinytable_css_h4id3ara0h9kz9o5qgwr { text-align: left; font-size: 1em; width: 55.5555555555556%; }
-    #tinytable_j26a33qlfjrygfcspvma td.tinytable_css_1ym23vfplamm8kdq0c1c, #tinytable_j26a33qlfjrygfcspvma th.tinytable_css_1ym23vfplamm8kdq0c1c { text-align: center; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_4ntgmd80f8xridcpvnab td.tinytable_css_zobb9cfhpyxe9y04r83p, #tinytable_4ntgmd80f8xridcpvnab th.tinytable_css_zobb9cfhpyxe9y04r83p { text-align: center; font-size: 1em; width: 11.1111111111111%; }
+    #tinytable_4ntgmd80f8xridcpvnab td.tinytable_css_4cpg4icy6e3poupnqq71, #tinytable_4ntgmd80f8xridcpvnab th.tinytable_css_4cpg4icy6e3poupnqq71 { text-align: left; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_4ntgmd80f8xridcpvnab td.tinytable_css_h0wun6l1ctdnnmjf96ar, #tinytable_4ntgmd80f8xridcpvnab th.tinytable_css_h0wun6l1ctdnnmjf96ar { text-align: center; font-size: 1em; width: 22.2222222222222%; }
+    #tinytable_4ntgmd80f8xridcpvnab td.tinytable_css_72qoslt2i81otntbbrrq, #tinytable_4ntgmd80f8xridcpvnab th.tinytable_css_72qoslt2i81otntbbrrq { text-align: left; font-size: 1em; width: 55.5555555555556%; }
+    #tinytable_4ntgmd80f8xridcpvnab td.tinytable_css_vg6upvqo6pvgnwtgucka, #tinytable_4ntgmd80f8xridcpvnab th.tinytable_css_vg6upvqo6pvgnwtgucka { text-align: center; font-size: 1em; width: 55.5555555555556%; }
     </style>
 <div class="container">
       
-<table id="tinytable_j26a33qlfjrygfcspvma" class="tinytable table table-bordered caption-top table-sm table-striped small">
+<table id="tinytable_4ntgmd80f8xridcpvnab" class="tinytable table table-bordered caption-top table-sm table-striped small">
 <thead><tr class="header">
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="1">Feature</th>
 <th data-quarto-table-cell-role="th" scope="col" data-row="0" data-col="2">Docs</th>
@@ -1581,20 +1583,16 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p><a class="foot-org" href="https://www.jhelvy.com/lab"><span>©&nbsp;<span class="foot-year">2026</span> Helveston Lab</span></a></p>
+</div>   
     <div class="nav-footer-center">
-      <ul class="footer-items list-unstyled">
-<li class="nav-item">
- Site made with <i class="bi bi-heart-fill"></i>, <i class="bi bi-git"></i>, and <img src="../images/icon-quarto.svg" width="13" style="vertical-align:-1px;margin-right:0.25em"><a href="https://quarto.org/" target="_blank">Quarto</a>
-  </li>  
-</ul>
+<p><a class="foot-brand" href="../">surveydown</a></p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
+</div>
   </div>
-</footer><script src="../js/navbar-logo.js"></script>
+</footer><script src="../js/site.js"></script>
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>

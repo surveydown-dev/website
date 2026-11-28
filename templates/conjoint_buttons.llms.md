@@ -1,4 +1,4 @@
-# Choice-based-conjoint Survey with Buttons
+# Choice-based Conjoint Survey with Buttons
 
 Conjoint
 

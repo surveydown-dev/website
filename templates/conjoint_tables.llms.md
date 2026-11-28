@@ -1,4 +1,4 @@
-# Choice-based-conjoint Survey with Tables
+# Choice-based Conjoint Survey with Tables
 
 Conjoint
 

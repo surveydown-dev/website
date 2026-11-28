@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-43114cf60e7f09b603b739e294f623ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-0861b57de934565913ee08400a2d1871.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-43114cf60e7f09b603b739e294f623ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -311,7 +311,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -325,6 +326,15 @@ window.Quarto = {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -338,8 +348,12 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content">
+    <img src="./images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">surveydown.org</span>
+    <span class="navbar-title">surveydown</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -348,9 +362,9 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> <i class="bi bi-house-door" role="img">
+    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown/releases"> <i class="bi bi-box-seam" role="img">
 </i> 
-<span class="menu-text">surveydown.org</span></a>
+<span class="menu-text"><span id="nav-version" class="nav-version">Releases</span></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> <i class="bi bi-info-circle" role="img">
@@ -360,7 +374,7 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="./docs.html"> <i class="bi bi-book" role="img">
 </i> 
-<span class="menu-text">Documentation</span></a>
+<span class="menu-text">Docs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./templates.html"> <i class="bi bi-grid-1x2" role="img">
@@ -372,26 +386,16 @@ window.Quarto = {
 </i> 
 <span class="menu-text">Blog</span></a>
   </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="./faq.html"> <i class="bi bi-question-circle" role="img">
 </i> 
 <span class="menu-text">FAQ</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="./blog.xml"> <i class="bi bi-rss" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/surveydown-dev/surveydown" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="./blog.xml" title="RSS" class="quarto-navigation-tool px-1" aria-label="RSS"><i class="bi bi-rss"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -440,7 +444,7 @@ window.Quarto = {
     </div>
 </div>
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="cGFja2FnZSUyQ2ZlYXR1cmU=" data-listing-date-sort="1763683200000" data-listing-file-modified-sort="1795853477888" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1183">
+<div class="quarto-post image-right" data-index="0" data-categories="cGFja2FnZSUyQ2ZlYXR1cmU=" data-listing-date-sort="1763683200000" data-listing-file-modified-sort="1795866920920" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1183">
 <div class="thumbnail"><a href="./blog/2025-11-21-announcing-surveydown-version-1/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-11-21-announcing-surveydown-version-1/banner.png" class="thumbnail-image">
@@ -467,7 +471,7 @@ John Paul Helveston, Pingfan Hu
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="UiUyQ3BhY2thZ2UlMkNzeW50YXglMkNmZWF0dXJl" data-listing-date-sort="1763164800000" data-listing-file-modified-sort="1795853477877" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
+<div class="quarto-post image-right" data-index="1" data-categories="UiUyQ3BhY2thZ2UlMkNzeW50YXglMkNmZWF0dXJl" data-listing-date-sort="1763164800000" data-listing-file-modified-sort="1795866920909" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1026">
 <div class="thumbnail"><a href="./blog/2025-11-15-shorthand-page-syntax/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-11-15-shorthand-page-syntax/banner.png" class="thumbnail-image">
@@ -494,7 +498,7 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="UiUyQ3BhY2thZ2UlMkNzaGlueSUyQ3R1dG9yaWFsJTJDR1VJ" data-listing-date-sort="1751155200000" data-listing-file-modified-sort="1795853477876" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1792">
+<div class="quarto-post image-right" data-index="2" data-categories="UiUyQ3BhY2thZ2UlMkNzaGlueSUyQ3R1dG9yaWFsJTJDR1VJ" data-listing-date-sort="1751155200000" data-listing-file-modified-sort="1795866920908" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1792">
 <div class="thumbnail"><a href="./blog/2025-06-29-sdstudio/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-06-29-sdstudio/banner.png" class="thumbnail-image">
@@ -521,7 +525,7 @@ John Paul Helveston, Pingfan Hu
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="UlN0dWRpbyUyQ3R1dG9yaWFs" data-listing-date-sort="1744070400000" data-listing-file-modified-sort="1795853477772" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="630">
+<div class="quarto-post image-right" data-index="3" data-categories="UlN0dWRpbyUyQ3R1dG9yaWFs" data-listing-date-sort="1744070400000" data-listing-file-modified-sort="1795866920803" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="630">
 <div class="thumbnail"><a href="./blog/2025-04-08-surveydown-gadgets/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2025-04-08-surveydown-gadgets/banner.png" class="thumbnail-image">
@@ -548,7 +552,7 @@ John Paul Helveston, </a><a href="https://pingfanhu.com">Pingfan Hu</a>
 
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ0NSQU4=" data-listing-date-sort="1734652800000" data-listing-file-modified-sort="1795853477660" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="755">
+<div class="quarto-post image-right" data-index="4" data-categories="UiUyQ0NSQU4=" data-listing-date-sort="1734652800000" data-listing-file-modified-sort="1795866920690" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="755">
 <div class="thumbnail"><a href="./blog/2024-12-20-surveydown-on-cran/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-12-20-surveydown-on-cran/banner.png" class="thumbnail-image">
@@ -575,7 +579,7 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="Ug==" data-listing-date-sort="1726617600000" data-listing-file-modified-sort="1795853477656" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1422">
+<div class="quarto-post image-right" data-index="5" data-categories="Ug==" data-listing-date-sort="1726617600000" data-listing-file-modified-sort="1795866920687" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1422">
 <div class="thumbnail"><a href="./blog/2024-09-18-new-app-design/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-09-18-new-app-design/banner.png" class="thumbnail-image">
@@ -602,7 +606,7 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ3R1dG9yaWFsJTJDY29uam9pbnQ=" data-listing-date-sort="1724803200000" data-listing-file-modified-sort="1795853477652" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2570">
+<div class="quarto-post image-right" data-index="6" data-categories="UiUyQ3R1dG9yaWFsJTJDY29uam9pbnQ=" data-listing-date-sort="1724803200000" data-listing-file-modified-sort="1795866920683" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="13" data-listing-word-count-sort="2570">
 <div class="thumbnail"><a href="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png" class="thumbnail-image">
@@ -629,7 +633,7 @@ John Paul Helveston
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="UiUyQ3BhY2thZ2UlMkNtYXJrZG93biUyQ3NoaW55JTJDcXVhcnRv" data-listing-date-sort="1724198400000" data-listing-file-modified-sort="1795853477648" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3593">
+<div class="quarto-post image-right" data-index="7" data-categories="UiUyQ3BhY2thZ2UlMkNtYXJrZG93biUyQ3NoaW55JTJDcXVhcnRv" data-listing-date-sort="1724198400000" data-listing-file-modified-sort="1795866920679" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="18" data-listing-word-count-sort="3593">
 <div class="thumbnail"><a href="./blog/2024-08-21-introducing-surveydown/index.html" class="no-external-icon">
 
 <img loading="lazy" src="./blog/2024-08-21-introducing-surveydown/banner.png" class="thumbnail-image">
@@ -1211,21 +1215,17 @@ John Paul Helveston
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p><a class="foot-org" href="https://www.jhelvy.com/lab"><span>©&nbsp;<span class="foot-year">2026</span> Helveston Lab</span></a></p>
+</div>   
     <div class="nav-footer-center">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item">
- Site made with <i class="bi bi-heart-fill"></i>, <i class="bi bi-git"></i>, and <img src="./images/icon-quarto.svg" width="13" style="vertical-align:-1px;margin-right:0.25em"><a href="https://quarto.org/" target="_blank">Quarto</a>
-  </li>  
-</ul>
-    </div>
+<p><a class="foot-brand" href="./">surveydown</a></p>
+</div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
+</div>
   </div>
 </footer>
-<script src="./js/navbar-logo.js"></script>
+<script src="./js/site.js"></script>
 
 
 

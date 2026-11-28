@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-43114cf60e7f09b603b739e294f623ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-0861b57de934565913ee08400a2d1871.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-43114cf60e7f09b603b739e294f623ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -93,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-categories','listing-image',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
       searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
@@ -312,7 +312,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -326,6 +327,15 @@ window.Quarto = {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -339,8 +349,12 @@ window.Quarto = {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content">
+    <img src="./images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">surveydown.org</span>
+    <span class="navbar-title">surveydown</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -349,9 +363,9 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> <i class="bi bi-house-door" role="img">
+    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown/releases"> <i class="bi bi-box-seam" role="img">
 </i> 
-<span class="menu-text">surveydown.org</span></a>
+<span class="menu-text"><span id="nav-version" class="nav-version">Releases</span></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./about.html"> <i class="bi bi-info-circle" role="img">
@@ -361,7 +375,7 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="./docs.html"> <i class="bi bi-book" role="img">
 </i> 
-<span class="menu-text">Documentation</span></a>
+<span class="menu-text">Docs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./templates.html" aria-current="page"> <i class="bi bi-grid-1x2" role="img">
@@ -373,26 +387,16 @@ window.Quarto = {
 </i> 
 <span class="menu-text">Blog</span></a>
   </li>  
-</ul>
-            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="./faq.html"> <i class="bi bi-question-circle" role="img">
 </i> 
 <span class="menu-text">FAQ</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="./blog.xml"> <i class="bi bi-rss" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/surveydown-dev/surveydown" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="./blog.xml" title="RSS" class="quarto-navigation-tool px-1" aria-label="RSS"><i class="bi bi-rss"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -514,7 +518,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./templates/reactive_drilldown.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reactive drilldown</span></a>
+ <span class="menu-text">Reactive Drilldown</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -602,6 +606,8 @@ window.Quarto = {
 </header>
 
 
+<script src="./templates/banners/specs.js" defer=""></script>
+<script src="./js/hairline.js" defer=""></script>
 <p>To help you get started with surveydown, we created some templates that cover many of the features of the package. Feel free to use any as a starting point for your own surveys or as a reference for specific features.</p>
 <p>Call <code>sd_create_survey()</code> with proper arguments to create your desired templates in your preferred directory. Refer to the <a href="./docs/getting-started.html#start-with-a-template">Start with a template</a> section for more details.</p>
 <p><br></p>
@@ -611,16 +617,13 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="QmFzaWM=" data-listing-date-sort="1735689600000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="43">
+<div class="g-col-1" data-index="0" data-categories="QmFzaWM=" data-listing-date-sort="1735689600000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="43">
 <a href="./templates/default.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/default.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Default Template
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('QmFzaWM='); return false;">Basic</div>
@@ -632,16 +635,13 @@ Default Template
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="1" data-categories="QmFzaWMlMkNMaXZlJTIwRGVtbw==" data-listing-date-sort="1735776000000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="36">
+<div class="g-col-1" data-index="1" data-categories="QmFzaWMlMkNMaXZlJTIwRGVtbw==" data-listing-date-sort="1735776000000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="36">
 <a href="./templates/question_types.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/question_types.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Question Types
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('QmFzaWM='); return false;">Basic</div>
@@ -655,16 +655,13 @@ Question Types
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="2" data-categories="QmFzaWM=" data-listing-date-sort="1735862400000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
+<div class="g-col-1" data-index="2" data-categories="QmFzaWM=" data-listing-date-sort="1735862400000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
 <a href="./templates/questions_yml.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/questions_yml.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Questions Defined with YAML
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('QmFzaWM='); return false;">Basic</div>
@@ -676,16 +673,13 @@ Questions Defined with YAML
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="3" data-categories="Q29uZGl0aW9ucw==" data-listing-date-sort="1735948800000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="37">
+<div class="g-col-1" data-index="3" data-categories="Q29uZGl0aW9ucw==" data-listing-date-sort="1735948800000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="37">
 <a href="./templates/conditional_showing.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/conditional_showing.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Conditional Showing
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q29uZGl0aW9ucw=='); return false;">Conditions</div>
@@ -697,16 +691,13 @@ Conditional Showing
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="4" data-categories="Q29uZGl0aW9ucw==" data-listing-date-sort="1736035200000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="37">
+<div class="g-col-1" data-index="4" data-categories="Q29uZGl0aW9ucw==" data-listing-date-sort="1736035200000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="37">
 <a href="./templates/conditional_skipping.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/conditional_skipping.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Conditional Skipping
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q29uZGl0aW9ucw=='); return false;">Conditions</div>
@@ -718,16 +709,13 @@ Conditional Skipping
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="5" data-categories="Q29uZGl0aW9ucyUyQ0xpdmUlMjBEZW1v" data-listing-date-sort="1736035200000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="38">
+<div class="g-col-1" data-index="5" data-categories="Q29uZGl0aW9ucyUyQ0xpdmUlMjBEZW1v" data-listing-date-sort="1736035200000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="38">
 <a href="./templates/conditional_stopping.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/conditional_stopping.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Conditional Stopping
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q29uZGl0aW9ucw=='); return false;">Conditions</div>
@@ -741,16 +729,13 @@ Conditional Stopping
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="6" data-categories="UmFuZG9taXphdGlvbg==" data-listing-date-sort="1738368000000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
+<div class="g-col-1" data-index="6" data-categories="UmFuZG9taXphdGlvbg==" data-listing-date-sort="1738368000000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
 <a href="./templates/random_options.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/random_options.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Random Options
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmFuZG9taXphdGlvbg=='); return false;">Randomization</div>
@@ -762,16 +747,13 @@ Random Options
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="7" data-categories="UmFuZG9taXphdGlvbg==" data-listing-date-sort="1738454400000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
+<div class="g-col-1" data-index="7" data-categories="UmFuZG9taXphdGlvbg==" data-listing-date-sort="1738454400000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
 <a href="./templates/random_options_predefined.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/random_options_predefined.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Predefined Random Options
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmFuZG9taXphdGlvbg=='); return false;">Randomization</div>
@@ -783,16 +765,13 @@ Predefined Random Options
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="8" data-categories="UmFuZG9taXphdGlvbg==" data-listing-date-sort="1738540800000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
+<div class="g-col-1" data-index="8" data-categories="UmFuZG9taXphdGlvbg==" data-listing-date-sort="1738540800000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
 <a href="./templates/option_shuffling.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/option_shuffling.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Option Shuffling
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmFuZG9taXphdGlvbg=='); return false;">Randomization</div>
@@ -804,16 +783,13 @@ Option Shuffling
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="9" data-categories="UmVhY3Rpdml0eQ==" data-listing-date-sort="1740787200000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="34">
+<div class="g-col-1" data-index="9" data-categories="UmVhY3Rpdml0eQ==" data-listing-date-sort="1740787200000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="34">
 <a href="./templates/reactive_questions.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/reactive_questions.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Reactive Questions
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmVhY3Rpdml0eQ=='); return false;">Reactivity</div>
@@ -825,16 +801,13 @@ Reactive Questions
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="10" data-categories="UmVhY3Rpdml0eSUyQ0xpdmUlMjBEZW1v" data-listing-date-sort="1740873600000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
+<div class="g-col-1" data-index="10" data-categories="UmVhY3Rpdml0eSUyQ0xpdmUlMjBEZW1v" data-listing-date-sort="1740873600000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
 <a href="./templates/reactive_drilldown.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/reactive_drilldown.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Reactive drilldown
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmVhY3Rpdml0eQ=='); return false;">Reactivity</div>
@@ -848,16 +821,13 @@ Reactive drilldown
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="11" data-categories="UmVhY3Rpdml0eQ==" data-listing-date-sort="1740960000000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
+<div class="g-col-1" data-index="11" data-categories="UmVhY3Rpdml0eQ==" data-listing-date-sort="1740960000000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="35">
 <a href="./templates/external_redirect.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/external_redirect.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-External Redirect
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmVhY3Rpdml0eQ=='); return false;">Reactivity</div>
@@ -869,16 +839,13 @@ External Redirect
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="12" data-categories="UmVhY3Rpdml0eQ==" data-listing-date-sort="1741046400000" data-listing-file-modified-sort="1795853478028" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="34">
+<div class="g-col-1" data-index="12" data-categories="UmVhY3Rpdml0eQ==" data-listing-date-sort="1741046400000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="34">
 <a href="./templates/live_polling.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/live_polling.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Live Polling
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('UmVhY3Rpdml0eQ=='); return false;">Reactivity</div>
@@ -890,16 +857,13 @@ Live Polling
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="13" data-categories="Q29uam9pbnQ=" data-listing-date-sort="1743465600000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="33">
+<div class="g-col-1" data-index="13" data-categories="Q29uam9pbnQ=" data-listing-date-sort="1743465600000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="33">
 <a href="./templates/conjoint_buttons.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/conjoint_buttons.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Choice-based-conjoint Survey with Buttons
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q29uam9pbnQ='); return false;">Conjoint</div>
@@ -911,16 +875,13 @@ Choice-based-conjoint Survey with Buttons
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="14" data-categories="Q29uam9pbnQ=" data-listing-date-sort="1743552000000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="33">
+<div class="g-col-1" data-index="14" data-categories="Q29uam9pbnQ=" data-listing-date-sort="1743552000000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="33">
 <a href="./templates/conjoint_tables.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/conjoint_tables.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Choice-based-conjoint Survey with Tables
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q29uam9pbnQ='); return false;">Conjoint</div>
@@ -932,16 +893,13 @@ Choice-based-conjoint Survey with Tables
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="15" data-categories="Q3VzdG9tJTJDTGl2ZSUyMERlbW8=" data-listing-date-sort="1746057600000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="38">
+<div class="g-col-1" data-index="15" data-categories="Q3VzdG9tJTJDTGl2ZSUyMERlbW8=" data-listing-date-sort="1746057600000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="38">
 <a href="./templates/custom_leaflet_map.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/custom_leaflet_map.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Custom Leaflet Map
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q3VzdG9t'); return false;">Custom</div>
@@ -955,16 +913,13 @@ Custom Leaflet Map
 </div>
 </div></a>
 </div>
-<div class="g-col-1" data-index="16" data-categories="Q3VzdG9tJTJDTGl2ZSUyMERlbW8=" data-listing-date-sort="1746144000000" data-listing-file-modified-sort="1795853478027" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="38">
+<div class="g-col-1" data-index="16" data-categories="Q3VzdG9tJTJDTGl2ZSUyMERlbW8=" data-listing-date-sort="1746144000000" data-listing-file-modified-sort="1795866921059" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="38">
 <a href="./templates/custom_plotly_chart.html" class="quarto-grid-link no-external-icon">
 <div class="quarto-grid-item card h-100 card-left">
 <p class="card-img-top">
 <img loading="lazy" src="./templates/banners/custom_plotly_chart.png" class="thumbnail-image card-img" style="height: auto;">
 </p>
 <div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Custom Plotly Chart
-</h5>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('Q3VzdG9t'); return false;">Custom</div>
@@ -1533,21 +1488,17 @@ Custom Plotly Chart
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p><a class="foot-org" href="https://www.jhelvy.com/lab"><span>©&nbsp;<span class="foot-year">2026</span> Helveston Lab</span></a></p>
+</div>   
     <div class="nav-footer-center">
-      <ul class="footer-items list-unstyled">
-    <li class="nav-item">
- Site made with <i class="bi bi-heart-fill"></i>, <i class="bi bi-git"></i>, and <img src="./images/icon-quarto.svg" width="13" style="vertical-align:-1px;margin-right:0.25em"><a href="https://quarto.org/" target="_blank">Quarto</a>
-  </li>  
-</ul>
-    </div>
+<p><a class="foot-brand" href="./">surveydown</a></p>
+</div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
+</div>
   </div>
 </footer>
-<script src="./js/navbar-logo.js"></script>
+<script src="./js/site.js"></script>
 
 
 

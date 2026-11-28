@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <meta name="dcterms.date" content="2025-04-01">
 <meta name="description" content="A conjoint survey template with options shown in buttons.">
-<title>Choice-based-conjoint Survey with Buttons – surveydown.org</title>
+<title>Choice-based Conjoint Survey with Buttons – surveydown.org</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-43114cf60e7f09b603b739e294f623ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-0861b57de934565913ee08400a2d1871.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-43114cf60e7f09b603b739e294f623ac.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -124,14 +124,14 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 }
 </style>
 <link rel="stylesheet" href="../css/templates.css">
-<meta property="og:title" content="Choice-based-conjoint Survey with Buttons – surveydown.org">
+<meta property="og:title" content="Choice-based Conjoint Survey with Buttons – surveydown.org">
 <meta property="og:description" content="A conjoint survey template with options shown in buttons.">
 <meta property="og:image" content="https://www.surveydown.org/templates/banners/conjoint_buttons.png">
 <meta property="og:site_name" content="https://surveydown.org">
 <meta property="og:locale" content="es_ES">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:width" content="1600">
-<meta name="twitter:title" content="Choice-based-conjoint Survey with Buttons – surveydown.org">
+<meta property="og:image:height" content="768">
+<meta property="og:image:width" content="1376">
+<meta name="twitter:title" content="Choice-based Conjoint Survey with Buttons – surveydown.org">
 <meta name="twitter:description" content="A conjoint survey template with options shown in buttons.">
 <meta name="twitter:image" content="https://www.surveydown.org/templates/banners/conjoint_buttons.png">
 <meta name="twitter:creator" content="@johnhelveston">
@@ -288,7 +288,8 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -302,6 +303,15 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -313,8 +323,10 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">surveydown.org</span>
+    <span class="navbar-title">surveydown</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -323,9 +335,9 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
 <li class="nav-item">
-    <a class="nav-link" href="../index.html"> <i class="bi bi-house-door" role="img">
+    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown/releases"> <i class="bi bi-box-seam" role="img">
 </i> 
-<span class="menu-text">surveydown.org</span></a>
+<span class="menu-text"><span id="nav-version" class="nav-version">Releases</span></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../about.html"> <i class="bi bi-info-circle" role="img">
@@ -335,7 +347,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   <li class="nav-item">
     <a class="nav-link" href="../docs.html"> <i class="bi bi-book" role="img">
 </i> 
-<span class="menu-text">Documentation</span></a>
+<span class="menu-text">Docs</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../templates.html" aria-current="page"> <i class="bi bi-grid-1x2" role="img">
@@ -347,26 +359,16 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </i> 
 <span class="menu-text">Blog</span></a>
   </li>  
-</ul>
-<ul class="navbar-nav navbar-nav-scroll ms-auto">
-<li class="nav-item">
+  <li class="nav-item">
     <a class="nav-link" href="../faq.html"> <i class="bi bi-question-circle" role="img">
 </i> 
 <span class="menu-text">FAQ</span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/surveydown-dev/surveydown"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="../blog.xml"> <i class="bi bi-rss" role="img">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
 </div> <!-- /navcollapse -->
-            <div class="quarto-navbar-tools">
+            <div class="quarto-navbar-tools tools-wide">
+    <a href="https://github.com/surveydown-dev/surveydown" title="GitHub" class="quarto-navigation-tool px-1" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="../blog.xml" title="RSS" class="quarto-navigation-tool px-1" aria-label="RSS"><i class="bi bi-rss"></i></a>
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -482,7 +484,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../templates/reactive_drilldown.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reactive drilldown</span></a>
+ <span class="menu-text">Reactive Drilldown</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -546,7 +548,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
     
 <!-- main -->
 <main class="content column-page-right" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../templates/conjoint_buttons.html">Conjoint</a></li><li class="breadcrumb-item"><a href="../templates/conjoint_buttons.html">Conjoint Buttons</a></li></ol></nav><div class="quarto-title">
-<h1 class="title">Choice-based-conjoint Survey with Buttons</h1>
+<h1 class="title">Choice-based Conjoint Survey with Buttons</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Conjoint</div>
   </div>
@@ -1142,22 +1144,17 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p><a class="foot-org" href="https://www.jhelvy.com/lab"><span>©&nbsp;<span class="foot-year">2026</span> Helveston Lab</span></a></p>
+</div>   
     <div class="nav-footer-center">
-      <ul class="footer-items list-unstyled">
-<li class="nav-item">
- Site made with <i class="bi bi-heart-fill"></i>, <i class="bi bi-git"></i>, and <img src="../images/icon-quarto.svg" width="13" style="vertical-align:-1px;margin-right:0.25em"><a href="https://quarto.org/" target="_blank">Quarto</a>
-  </li>  
-</ul>
+<p><a class="foot-brand" href="../">surveydown</a></p>
 </div>
     <div class="nav-footer-right">
-      &nbsp;
-    </div>
+<p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
+</div>
   </div>
-</footer><!-- Re-include the navbar lab logo: a directory-level include-after-body
-     overrides (not merges with) the project-level one in _quarto.yml, so
-     the logo script must be repeated here or it vanishes on template pages. --><script src="../js/navbar-logo.js"></script><script>
+</footer><!-- A directory-level include-after-body overrides (not merges with) the
+     project-level one in _quarto.yml, so the site's script is repeated here. --><script src="../js/site.js"></script><script>
 // Append action controls to the page title: a GitHub icon tile and a
 // "Live Demo" button (window icon followed by the label). The icons are
 // drawn from images/icon-*.svg via CSS mask (see css/templates.css), so

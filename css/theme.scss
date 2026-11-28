@@ -1,5 +1,11 @@
 @import "https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900";
 @import "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,600;0,800;0,900&display=swap&text=0123456789";
+// Maple Mono: the face of the chrome (the navbar, chips, the category list)
+// and of the words in the template banners.
+@import "https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css";
+// emaki.lol's faces for the navbar and the footer: JetBrains Mono for the
+// version, Source Serif 4 for the copyright (the rest is the system's).
+@import "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400&display=swap";
 
 /*-- scss:defaults --*/
 
@@ -14,6 +20,70 @@ $grid-margin-width: 300px !default;
 
 /*-- scss:rules --*/
 
+// ---- Tokens ----
+// A value for the light appearance (:root) and the dark (body.quarto-dark),
+// after the standard of pingfan.org: the frame (the navbar) is surveydown's
+// slate in both appearances, a step darker in the dark; the accent is
+// surveydown's teal, for what can be done: a link, the entry you are on,
+// a card under the pointer. Hairlines and no shadow at rest; one easing
+// for every motion.
+:root {
+  --page: #F4F1EA;             // emaki.lol's page
+  --ink: #2A2920;
+  --muted: #77746B;            // a line under a name, a caption, an icon at rest
+  --panel: #FFFFFF;            // a card: white, so it lifts off the cream
+  --panel-2: #F1F0E9;          // a shade past the panel
+  --border: #E0DED4;           // every hairline
+  --border-2: #D0CEC3;         // a control's edge
+  --frame: #2C3E50;            // the navbar: surveydown's slate
+  --paper: #F3F1EA;            // words on the frame
+  --accent: #18BC9C;
+  --accent-active: #12A589;
+  --accent-on-frame: #8FE3CF;  // the accent's light shade, the name on the frame
+  --wash: rgb(24 188 156 / 0.09);
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-ui: 'Maple Mono', ui-monospace, Menlo, monospace;
+  --font-wordmark: Optima, 'Avenir Next', Avenir, sans-serif;
+  // The navbar and the footer, as emaki.lol sets them: the system's sans for
+  // the links and the controls, a code face for the version, a serif for
+  // the copyright.
+  --font-chrome: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-version: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-credit: "Source Serif 4", Georgia, "Times New Roman", serif;
+  // The navbar's controls sit on the frame in both appearances, so their
+  // washes are light on dark throughout.
+  --w-bg: rgb(255 255 255 / 0.08);
+  --w-bg-hover: rgb(255 255 255 / 0.16);
+  --w-border: rgb(255 255 255 / 0.18);
+  --w-border-hover: rgb(255 255 255 / 0.3);
+  // The template banners' colors, as the hairline engine draws them.
+  --key-slate: #4489AE;
+  --key-ochre: #9E793D;
+  --key-mauve: #986EA2;
+  --key-sage: #578F63;
+  --key-rose: #AF6974;
+  --key-indigo: #5061B3;
+}
+
+body.quarto-dark {
+  --page: #1A1918;             // emaki.lol's page, and its neutrals after it
+  --ink: #F3F1EA;
+  --muted: #A09D94;
+  --panel: #232220;            // a step up from the page, as white is from the cream
+  --panel-2: #2F2E2B;
+  --border: #32312E;
+  --border-2: #4A4945;
+  --frame: #212E3B;            // the slate a step darker, to sit with the dark page
+  --accent-on-frame: #8FE3CF;
+  --wash: rgb(24 188 156 / 0.14);
+  --key-slate: #95CDEE;
+  --key-ochre: #E2C38E;
+  --key-mauve: #DDB8E5;
+  --key-sage: #A6D5AF;
+  --key-rose: #EFB3BB;
+  --key-indigo: #AAB9F3;
+}
+
 /* Typography */
 /* Raleway numbers aren't aligned, so use Roboto for numbers only: */
 /* https://stackoverflow.com/a/68779757/1456821 */
@@ -21,11 +91,16 @@ body {
   font-family: "Roboto", $font-family-base, sans-serif;
 }
 
-/* Page background — cream in light, navy in dark. Only the body is recolored;
+/* Page background — emaki.lol's: cream in light, warm black in dark. Only the body is recolored;
    the docked sidebar keeps its own `background: light` panel so it stays
    visually distinct from the content area. */
-body { background-color: #F8F7F0; }
-body.quarto-dark { background-color: #1a1f2e; }
+body {
+  background-color: var(--page);
+  // Grayscale antialiasing, as emaki.lol has it: macOS draws text thinner
+  // with it, light words on the dark frame most of all.
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 div.quarto-post .metadata {
   font-family: "Roboto", $font-family-base, sans-serif;
@@ -85,170 +160,628 @@ p {
   gap: 0.5rem;
 }
 
-/* Footer */
-.nav-footer {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-  height: 2rem;
-  min-height: unset !important;
-  padding: 0 !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  z-index: 1000;
-}
-
-footer.footer .nav-footer {
-  padding: 0 !important;
-}
-
-.nav-footer-left,
-.nav-footer-center,
-.nav-footer-right {
-  flex: 1 1 0px !important;
-  min-height: unset !important;
-  margin: 0 !important;
-  order: unset !important;
-  white-space: nowrap;
-}
-
-// Match body hyperlink styling (see css/surveydown.css link rules)
-.nav-footer-center a {
-  color: #fff;
-  text-decoration: underline;
-  &:hover { color: var(--bs-link-color); }
-}
-
 /* Navbar */
+// After pingfan.org's navbar: the frame (surveydown's slate) one height at
+// every width, the links in the chrome's face in the paper colour, dimmed
+// at rest, and nothing but opacity marks the link you are on. The site's
+// name stands first in the wordmark face, and the pages follow it. At the
+// right, one capsule holds the controls.
 
-// Show site title only when navbar is collapsed (mobile)
-@media (min-width: 992px) {
+// An icon drawn from an SVG mask in the current colour, so it takes the
+// frame's paper without a second file per appearance. Tabler's outline
+// icons, as on pingfan.org.
+@mixin glyph($size: 1.25rem) {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: $size;
+  height: $size;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+$glyphs: (
+  "github": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(12 12) scale(0.85) translate(-12 -12)' stroke-width='2.059'><path d='M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5'/></g></svg>",
+  // emaki.lol's footer mark (its assets/icons/github.svg), unscaled.
+  "github-mark": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5' /></svg>",
+  "rss": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M5 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0'/><path d='M4 4a16 16 0 0 1 16 16'/><path d='M4 11a9 9 0 0 1 9 9'/></svg>",
+  "moon": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z'/></svg>",
+  "sun": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0'/><path d='M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7'/></svg>",
+  "link": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 15l6 -6'/><path d='M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464'/><path d='M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463'/></svg>",
+  "search": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0'/><path d='M21 21l-6 -6'/></svg>"
+);
+
+@function glyph-url($name) {
+  @return url("data:image/svg+xml,#{map-get($glyphs, $name)}");
+}
+
+// The navbar's squares, all one size: the menu button at the left on a
+// narrow window, and the toggle and the search at the right.
+$tile: 30px;
+$tile-glyph: 16px;
+$tool-glyph: 20px;
+$navbar-h: 60px;  // emaki.lol's, at every width
+
+// A control tile: the frame's soft fill, a hairline and 8 px corners.
+@mixin frame-tile {
+  background: var(--w-bg) !important;
+  border: 1px solid var(--w-border) !important;
+  border-radius: 8px !important;
+  opacity: 1;
+  transition: background 160ms var(--ease), border-color 160ms var(--ease);
+  &:hover, &:focus-visible { background: var(--w-bg-hover) !important; border-color: var(--w-border-hover) !important; }
+}
+
+.navbar {
+  font-family: var(--font-chrome);
+  background-color: var(--frame) !important;
+  border-bottom: none;
+  padding-top: 0.3rem !important;
+  padding-bottom: 0.3rem !important;
+  min-height: $navbar-h;
+
   .navbar-brand-container,
-  .navbar .navbar-brand { display: none !important; }
+  .navbar-brand-container .navbar-brand {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .navbar-title, .navbar-nav .nav-link, .navbar-brand, .aa-DetachedSearchButton,
+  .quarto-navbar-tools a, .quarto-color-scheme-toggle, .bi {
+    color: var(--paper) !important;
+  }
+
+  // The package's name, in the wordmark face and the accent's light shade.
+  .navbar-title {
+    font-family: var(--font-wordmark);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--accent-on-frame) !important;
+  }
+
+  // The menu button is a control tile. No `display` here: Bootstrap hides
+  // it from 992 wide, and the collapsed rules below lay it out.
+  .navbar-toggler {
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 $tile;
+    width: $tile;
+    height: $tile;
+    padding: 0;
+    @include frame-tile;
+
+    &:focus { box-shadow: none; }
+    &:focus-visible { box-shadow: 0 0 0 2px var(--w-border); }
+    .navbar-toggler-icon { width: $tile-glyph; height: $tile-glyph; }
+  }
 }
 
-// Lab logo injected by JS into .navbar-container so flex `order` pushes it to the end.
-// Negative top/bottom margins (per Quarto's Posit-badge approach) keep the logo from
-// inflating the navbar height — the image renders larger than the navbar's natural
-// content height but doesn't contribute to vertical sizing.
-.navbar-lab-link {
-  order: 9999;
-  display: inline-flex;
+// The package's icon and name, the way home, as emaki.lol has its own;
+// after them the package's latest version in the chrome's face, a step
+// smaller (js/site.js writes it). On the desktop the version stands as a
+// word beside the name; in the folded menu it is a link with its box.
+.navbar .navbar-brand {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  margin-top: -100px;
-  margin-bottom: -100px;
-  margin-left: 8px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: background-color 0.15s ease, transform 0.1s ease;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.14);
-    text-decoration: none;
-  }
-
-  &:active {
-    background-color: rgba(255, 255, 255, 0.30);
-    transform: scale(0.97);
-  }
-
-  img {
-    height: 36px;
-    width: auto;
-    display: block;
-    border-radius: 7px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  }
+  gap: 0.55rem;
+  margin-right: 0.35rem;
 }
-
-// Hide the lab logo on very narrow viewports (phones in portrait) where the
-// navbar content otherwise wraps and overlaps the page below.
-@media (max-width: 575.98px) {
-  .navbar-lab-link { display: none !important; }
+.navbar .navbar-logo {
+  width: auto;
+  height: 34px;
+  max-height: none;
+  padding: 0;
+  margin: -2px 0;
 }
-
-nav.navbar {
-  padding-top: 0.6rem !important;
-  padding-bottom: 0.6rem !important;
-  min-height: 0;
-}
-
-// Shared hover/active "block" effect for left-side nav items and right-side tools.
-// Quarto renders `tools:` entries as `.quarto-navbar-tools > a` (or
-// `.quarto-navbar-tool`), which bypasses the `.nav-link` selectors — so they
-// must be listed explicitly here.
-.navbar-nav .nav-link,
-.quarto-navbar-tools > a,
-.quarto-navbar-tools > .quarto-navbar-tool {
-  text-decoration: none;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-
-  &:hover {
-    background-color: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    text-decoration: none;
-  }
-
-  &.active {
-    background-color: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-  }
-
-  &:active {
-    background-color: rgba(255, 255, 255, 0.30);
-  }
+.navbar .nav-version { font-family: var(--font-version); font-size: 0.82rem; }
+@media (min-width: 992px) {
+  .navbar .navbar-nav > .nav-item:first-child .bi { display: none; }
 }
 
 .navbar-nav .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;  // the icon and its word (flex drops the space between them)
   padding: 0.2rem 0.55rem !important;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-radius: 6px;
+  opacity: 0.78;
+  transition: opacity 160ms var(--ease), background-color 160ms var(--ease);
+
+  &:hover, &:focus-visible { opacity: 1; text-decoration: none; }
+  &.active { opacity: 1; }
+  &:active { background-color: var(--w-bg); }
 }
 
-.quarto-navbar-tools > a,
-.quarto-navbar-tools > .quarto-navbar-tool {
-  padding: 0.2rem 0.45rem !important;
-  margin: 0 0.05rem;
-  display: inline-flex;
+// ---- The controls: one capsule ----
+// Everything at the right of the bar is one capsule: the links that leave
+// the site (GitHub, the feed), the appearance toggle and the search, each a
+// segment of one fill and hairline, its ends rounded. On the collapsed bar
+// the two links fold into one segment that opens them as a menu. The
+// capsule stays at full strength; only the marks dim at rest, and the
+// segment under the pointer takes an inset wash.
+$seg: 32px;
+
+@mixin capsule-seg {
+  position: relative;
+  display: inline-flex !important;
   align-items: center;
   justify-content: center;
+  flex: none;
+  width: $seg !important;
+  height: $tile !important;
+  padding: 0 !important;
+  margin: 0 !important;
   line-height: 1;
+  opacity: 1;
+  border: 0 !important;
+  border-block: 1px solid var(--w-border) !important;
+  border-radius: 0 !important;
+  background: var(--w-bg) !important;
+  box-shadow: none !important;
+
+  // The wash, inset from the segment's edges. Bootstrap draws a dropdown's
+  // caret on the same pseudo-element; its borders are cleared here.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--w-bg-hover);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms var(--ease);
+  }
+  &:hover::after, &:focus-visible::after, &:active::after,
+  &[aria-expanded="true"]::after { opacity: 1; }
+  &:focus, &:focus-visible { outline: none; }  // the wash marks the focus
+
+  .bi, .aa-DetachedSearchButtonIcon { opacity: 0.78; transition: opacity 160ms var(--ease); }
+  &:hover, &:focus-visible, &[aria-expanded="true"] {
+    .bi, .aa-DetachedSearchButtonIcon { opacity: 1; }
+  }
 }
+@mixin capsule-first {
+  width: $seg + 2 !important;
+  padding-left: 2px !important;
+  border-left: 1px solid var(--w-border) !important;
+  border-radius: 8px 0 0 8px !important;
+  &::after { left: 4px; }
+}
+@mixin capsule-last {
+  width: $seg + 2 !important;
+  padding-right: 2px !important;
+  border-right: 1px solid var(--w-border) !important;
+  border-radius: 0 8px 8px 0 !important;
+  &::after { right: 4px; }
+}
+
+// The tools take Bootstrap icon names in Quarto; each is drawn as the
+// set's mark instead, matched by the link.
+.quarto-navbar-tools a[href*="github.com"] .bi::before { @include glyph($tool-glyph); --icon: #{glyph-url(github)}; vertical-align: middle; }
+.quarto-navbar-tools a[href$="blog.xml"] .bi::before { @include glyph($tool-glyph); --icon: #{glyph-url(rss)}; vertical-align: middle; }
 
 .quarto-navbar-tools {
   display: flex !important;
   align-items: center;
-}
+  margin: 0 !important;
 
-.navbar-nav {
-  @media (min-width: 768px) {
-    flex-wrap: nowrap !important;
-    white-space: nowrap;
-    .nav-item { flex-shrink: 1; }
+  > a,
+  > .quarto-color-scheme-toggle,
+  > .dropdown > .dropdown-toggle {
+    @include capsule-seg;
+    .bi { font-size: $tile-glyph; line-height: 1; }
+  }
 
-    // Spacing + dividers between left-nav items (skip right-side .ms-auto group)
-    &:not(.ms-auto) {
-      gap: 1rem;
+  // The toggle shows the appearance a press would bring: the moon on the
+  // light page, the sun on the dark. The appearance follows the system
+  // until it pins one.
+  > .quarto-color-scheme-toggle .bi::before {
+    @include glyph($tile-glyph);
+    --icon: #{glyph-url(moon)};
+    margin: 0;
+  }
+  > .quarto-color-scheme-toggle.alternate .bi::before { --icon: #{glyph-url(sun)}; }
 
-      .nav-item + .nav-item {
-        position: relative;
+  // The desktop: GitHub opens the capsule, the feed beside it.
+  @media (min-width: 992px) {
+    > .dropdown { display: none !important; }  // Quarto sets it inline-block
+    > a:first-child { @include capsule-first; }
+  }
 
-        &::before {
-          content: '';
-          position: absolute;
-          left: -0.5rem;
-          top: 50%;
-          transform: translateY(-50%);
-          width: 1px;
-          height: 1rem;
-          background-color: rgba(255, 255, 255, 0.35);
-          pointer-events: none;
-        }
-      }
+  // The collapsed bar: the two give way to one segment that opens them as
+  // a menu, so the row has room on a phone.
+  @media (max-width: 991.98px) {
+    > a { display: none !important; }
+    > .dropdown > .dropdown-toggle {
+      @include capsule-first;
+      .bi::before { @include glyph($tile-glyph); --icon: #{glyph-url(link)}; vertical-align: middle; }
+    }
+    // It sits at the bar's right, so it hangs from there.
+    > .dropdown > .dropdown-menu {
+      left: auto;
+      right: 0;
+      margin-top: 10px;
     }
   }
 }
+
+// The search closes the capsule, its glass the set's.
+.navbar #quarto-search { margin: 0 !important; }
+.navbar .aa-DetachedSearchButton {
+  @include capsule-seg;
+  @include capsule-last;
+  .aa-DetachedSearchButtonIcon {
+    display: flex;
+    width: $tile-glyph !important;
+    height: $tile-glyph !important;
+    margin: 0 !important;
+    &::before { @include glyph($tile-glyph); --icon: #{glyph-url(search)}; }
+  }
+  .aa-DetachedSearchButtonIcon svg { display: none !important; }
+}
+
+// The menu floats, so it takes the panel's ground and the one shadow. It
+// fades and slides open.
+.navbar ul.dropdown-menu {
+  min-width: 0;
+  width: max-content;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 12px 32px -8px rgb(42 41 32 / 0.14), 0 1px 3px rgb(42 41 32 / 0.06);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 240ms var(--ease), transform 240ms var(--ease), display 240ms allow-discrete;
+
+  &.show { opacity: 1; transform: translateY(0); }
+
+  li + li { margin-top: 2px; }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    color: var(--ink) !important;
+    text-decoration: none;
+    transition: background 160ms var(--ease);
+
+    &:hover, &:focus, &.active { background: var(--panel-2); color: var(--ink) !important; }
+    .bi { color: var(--muted) !important; }
+  }
+}
+
+@starting-style {
+  .navbar ul.dropdown-menu.show { opacity: 0; transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar ul.dropdown-menu { transition: none; }
+}
+
+// ---- The GitHub pill ----
+// The capsule's first segment, after emaki.lol: GitHub's mark, the
+// repository's stars and forks, and an arrow for its menu (js/site.js
+// builds it from the GitHub link). Until the counts are known it is the
+// mark alone. On the collapsed bar it folds to the mark, and its menu
+// takes the feed, whose own segment is hidden there.
+.quarto-navbar-tools { position: relative; }
+#github-widget { display: flex; }
+
+.gh-widget-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: $tile;
+  margin: 0;
+  padding: 0 9px 0 12px;
+  font-family: var(--font-chrome);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--paper);
+  cursor: pointer;
+  background: var(--w-bg);
+  border: 1px solid var(--w-border);
+  border-right: 0;
+  border-radius: 8px 0 0 8px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 2px 2px 2px 4px;
+    border-radius: 6px;
+    background: var(--w-bg-hover);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms var(--ease);
+  }
+  &:hover::after, &:focus-visible::after, &[aria-expanded="true"]::after { opacity: 1; }
+  &:focus, &:focus-visible { outline: none; }
+
+  > span { opacity: 0.78; transition: opacity 160ms var(--ease); }
+  &:hover > span, &:focus-visible > span, &[aria-expanded="true"] > span { opacity: 1; }
+}
+.gh-icon, .gh-stats, .gh-stat, .gh-dropdown-arrow { display: inline-flex; align-items: center; }
+.gh-stats { gap: 9px; margin-left: 3px; }
+.gh-stat { gap: 3px; }
+#github-widget.gh-unknown .gh-stats { display: none; }
+.gh-dropdown-arrow {
+  transition: transform 240ms var(--ease);
+  .gh-widget-open & { transform: rotate(180deg); }
+}
+
+// The menu floats, as the navbar's others do, hung from the capsule's end.
+.gh-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1000;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 12px 32px -8px rgb(42 41 32 / 0.14), 0 1px 3px rgb(42 41 32 / 0.06);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+
+  .gh-widget-open & {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+}
+// Under the navbar's rule that gives its links the paper, so outranked here.
+.navbar .quarto-navbar-tools .gh-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  font-family: var(--font-chrome);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transition: background 160ms var(--ease);
+
+  &:hover, &:focus-visible { background: var(--panel-2); outline: none; }
+  svg { flex: none; color: var(--muted); }
+}
+.gh-dropdown-divider { height: 1px; margin: 4px 6px; background: var(--border); }
+.gh-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--wash);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  &:empty { display: none; }
+}
+.gh-narrow { display: none !important; }
+
+@media (max-width: 991.98px) {
+  .gh-stats, .gh-dropdown-arrow { display: none !important; }
+  .gh-widget-trigger { width: $seg + 2; padding: 0 0 0 2px; justify-content: center; }
+  .gh-dropdown-item.gh-narrow { display: flex !important; }
+  .gh-dropdown-divider.gh-narrow { display: block !important; }
+}
+
+/* Footer */
+// One line in the frame, fixed at the window's foot on every page, as the
+// navbar is at its head, after emaki.lol: the lab at the left with its
+// logo, the package's icon and name in the middle, the source at the right
+// as a mark. A grid of three whose ends are one width, so the middle is
+// the window's middle at every width.
+// emaki.lol's height: its 2.25rem on its 17px root, and on its 16px root
+// below 600 wide.
+:root { --footer-h: 38.25px; }
+@media (max-width: 599.98px) { :root { --footer-h: 36px; } }
+$footer-h: var(--footer-h);
+
+body { padding-bottom: $footer-h; }
+#quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
+
+.nav-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  height: $footer-h;
+  min-height: 0 !important;
+  padding: 0 0.8rem !important;
+  border-top: none !important;  // Quarto's hairline would take a pixel from the row
+  background-color: var(--frame) !important;
+  color: var(--paper);
+  font-family: var(--font-chrome);
+  font-size: 0.8rem;
+  line-height: 1;
+
+  .nav-footer-left, .nav-footer-center, .nav-footer-right {
+    display: flex;
+    align-items: center;
+    flex: none !important;
+    order: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    font-size: inherit;
+  }
+  .nav-footer-left { justify-content: flex-start; white-space: nowrap; }
+  .nav-footer-center { justify-content: center; }
+  .nav-footer-right { justify-content: flex-end; }
+
+  p { margin: 0; display: contents; }
+  a { color: var(--paper); text-decoration: none; }
+}
+
+// The copyright in the body's face, as words are; the rest of the footer
+// is the chrome's.
+.foot-org {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-credit);
+  opacity: 0.75;
+  transition: opacity 160ms var(--ease);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 4px;
+    background: url("/images/logo-lab.png") center / contain no-repeat;
+  }
+  &:hover { opacity: 1; }
+}
+
+// The name, as the navbar sets it, with the icon before it.
+.foot-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-wordmark);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--accent-on-frame) !important;
+  transition: opacity 160ms var(--ease);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: url("/images/icon-surveydown.png") center / contain no-repeat;
+  }
+  &:hover { opacity: 0.85; }
+}
+
+// The source, as a mark alone.
+.foot-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+  opacity: 0.75;
+  transition: opacity 160ms var(--ease), background 160ms var(--ease);
+
+  // emaki.lol's mark at emaki.lol's size.
+  &::before { @include glyph(1.1rem); --icon: #{glyph-url(github-mark)}; }
+  &:hover { opacity: 1; background: var(--w-bg); }
+}
+
+// A phone, from where emaki.lol steps down (600): the lab's logo and the
+// name in the middle give way to the icon alone, so the copyright keeps
+// its year and the icon its middle.
+// emaki.lol's root steps to 16px there and its footer is sized in rem, so
+// its sizes are given in pixels here, where the root stays 17px.
+@media (max-width: 599.98px) {
+  .nav-footer { font-size: 12px; padding: 0 12px !important; }
+  .foot-org::before { display: none; }
+  .foot-brand { font-size: 0; gap: 0; }
+  .foot-brand::before { width: 20px; height: 20px; }
+  .foot-github { width: 28px; height: 28px; }
+  .foot-github::before { width: 17.6px; height: 17.6px; }
+}
+
+// ---- Navbar collapse breakpoint (native 992px) ----
+@media (min-width: 992px) {
+  .navbar-nav {
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+    align-items: center;
+    .nav-item { flex-shrink: 1; }
+    &:not(.ms-auto) { gap: 0.35rem; }
+  }
+}
+
+// ---- Collapsed navbar: one stable layout across the whole < 992px range ----
+// Every item of the top row has its place (the menu tile, the brand, then
+// the capsule flush right), and the links wrap onto
+// their own row below, at the left, under the brand.
+@media (max-width: 991.98px) {
+  .navbar-container { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+  .navbar #quarto-search.type-overlay .aa-Autocomplete { width: auto; }
+
+  // A strut that holds the top row at the bar's inner height, so the row
+  // does not move when the menu opens.
+  .navbar-container::before {
+    content: '';
+    order: 0;
+    width: 0;
+    height: calc(#{$navbar-h} - 0.6rem);
+  }
+
+  .navbar-toggler {
+    display: flex;
+    order: 1 !important;
+    margin-right: 12px !important;
+  }
+  .navbar-brand-container {
+    order: 2 !important;
+    margin: 0 !important;
+  }
+  .quarto-navbar-tools {
+    order: 3 !important;
+    margin-left: auto !important;
+  }
+  .type-overlay { order: 4 !important; }
+  .navbar-container > .navbar-collapse { order: 6 !important; }
+
+  // The open menu slides out from under the bar by `transform`, hung from
+  // the bar's foot in the frame's color while it moves, so the header keeps
+  // its height; js/site.js moves the page with it.
+  .navbar-container > .navbar-collapse.collapsing {
+    position: absolute;
+    z-index: -1;
+    top: calc(100% - 0.3rem);
+    left: 0;
+    right: 0;
+    padding: 0 1.5rem 0.3rem;
+    background: var(--frame);
+    height: auto !important;
+    overflow: visible;
+    transition: transform 240ms var(--ease);
+    will-change: transform;
+  }
+  .navbar-toggler[aria-expanded="false"] ~ .navbar-collapse.collapsing { transform: translateY(calc(-100% + 0.3rem)); }
+
+  @starting-style {
+    .navbar-toggler[aria-expanded="true"] ~ .navbar-collapse.collapsing { transform: translateY(calc(-100% + 0.3rem)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navbar-container > .navbar-collapse.collapsing { transition: none; }
+  }
+}
+
+html.menu-in-play, html.menu-in-play body { overflow-anchor: none; }
 
 /* Layout */
 main.content {
@@ -403,18 +936,14 @@ main.content {
 
 // Dark theme: dark card surface, lighter description text.
 body.quarto-dark .home-pill {
-  background: #1e2433;
+  background: var(--panel);
   border-color: rgba(24, 188, 156, 0.35);
 }
 body.quarto-dark .home-pill-desc { color: #cfd2cf; }
 
-/* ---- Listing cards: Templates grid (.quarto-grid-item) + Blog list
-   (.quarto-post). Ported from the personal site's listing styling, recolored
-   from its purple accent to surveydown's teal (#18bc9c). Resting borders use a
-   translucent teal so they read on both the light (flatly) and dark (darkly)
-   themes without separate per-theme overrides. Hover = teal glow (no lift);
-   active = dimmer glow + a faint inward press. */
-.quarto-grid-item.card,
+/* ---- Blog list (.quarto-post): a teal glow under the pointer, and a faint
+   inward press. Resting borders use a translucent teal so they read on both
+   the light (flatly) and dark (darkly) themes. */
 .quarto-post {
   border: 1.5px solid rgba(24, 188, 156, 0.30);
   border-radius: 14px;
@@ -434,10 +963,6 @@ body.quarto-dark .home-pill-desc { color: #cfd2cf; }
     transform: scale(0.992);
   }
 }
-
-// Clip grid card images to the rounded corners (box-shadow is painted outside
-// the border box, so overflow:hidden does not clip the hover glow).
-.quarto-grid-item.card { overflow: hidden; }
 
 // Blog list items: turn the default flex row into a padded card and make the
 // whole card follow the post's title link.
@@ -466,16 +991,167 @@ body.quarto-dark .home-pill-desc { color: #cfd2cf; }
   .thumbnail img { border-radius: 10px; overflow: hidden; }
 }
 
-// Category badges: teal fill on hover (templates + blog + title-block tags).
+// ---- The template grid ----
+// After the research grid of pingfan.org: a card is the panel's ground in
+// a hairline, radius 12, its banner on top edge to edge. The banner carries
+// the template's name, so the body holds only what it does, and its
+// categories at the foot, flush right. Under the pointer the edge takes the
+// banner's color; a press is a small scale. No shadow at rest, and none
+// under the pointer.
+.quarto-grid-item.card {
+  --bs-card-spacer-y: 0.6rem;
+  --bs-card-spacer-x: 0.8rem;
+  --bs-card-bg: var(--panel);
+  --bs-card-border-color: var(--border);
+  --bs-card-border-radius: 12px;
+  --bs-card-inner-border-radius: 11px;
+  --bs-card-color: var(--ink);
+  --card-key: var(--accent);
+  overflow: hidden;
+  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+
+  &:hover { border-color: var(--card-key) !important; }
+  &:active { border-color: var(--card-key) !important; transform: scale(0.992); }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 16px 14px;
+  }
+  .card-text {
+    order: 1;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    p { margin: 0; }
+  }
+  .listing-categories {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .listing-category { margin: 0; }
+}
+
+// A banner's color is its template's category, the hairline engine's keys
+// (js/hairline.js): Basic slate, Conditions ochre, Randomization mauve,
+// Reactivity sage, Conjoint rose, Custom the engine's accent. Quarto writes
+// a card's categories into `data-categories` as the base64 of the
+// URL-encoded list, so its first six characters name the first category.
+$card-keys: (
+  "QmFzaW": "slate",    // Basic
+  "Q29uZG": "ochre",    // Conditions
+  "UmFuZG": "mauve",    // Randomization
+  "UmVhY3": "sage",     // Reactivity
+  "Q29uam": "rose",     // Conjoint
+  "Q3VzdG": "indigo"    // Custom
+);
+@each $prefix, $key in $card-keys {
+  [data-categories^="#{$prefix}"] > a > .quarto-grid-item.card { --card-key: var(--key-#{$key}); }
+}
+
+// A three-column listing keeps each card at least 280 wide: as the window
+// narrows it drops to two columns, then one, instead of squeezing three
+// cards until the banner is a strip over a tall column of words. Never
+// more than three.
+.list.grid.quarto-listing-cols-3 {
+  grid-template-columns: repeat(auto-fill, minmax(max(280px, calc((100% - 2 * 1.5rem) / 3)), 1fr));
+}
+
+// ---- Categories ----
+// A chip: the chrome's face, a hairline, the muted ink; the accent under the
+// pointer.
 .quarto-category,
-.listing-category {
+.listing-category,
+.quarto-title .quarto-categories .quarto-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--border-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
 
   &:hover {
-    background-color: #18bc9c !important;
-    color: #fff !important;
-    border-color: #18bc9c !important;
+    background: var(--wash) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    opacity: 1 !important;
+  }
+}
+
+// The category list in the margin of a listing page.
+.quarto-listing-category-title {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.quarto-listing-category {
+  font-family: var(--font-ui);
+
+  .category {
+    padding: 0.2rem 0 0.2rem 0.85rem;
+    border-left: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+
+    &:hover { color: var(--ink); }
+    &.active { color: var(--ink); border-left-color: var(--accent); font-weight: 400; }
+  }
+}
+
+// ---- Template banners ----
+// Drawn in code (the ph-image skill's hairline engine, js/hairline.js) from
+// their specs (templates/banners/specs.js), in both appearances:
+// `{name}.png` and `{name}-dark.png` side by side. The listing draws them
+// live, so they move under the pointer and follow the appearance; where the
+// script has not run, the dark twin takes the PNG's place in the dark.
+.hl-live { display: block; border-radius: 8px; overflow: hidden; }
+.card-img-top > .hl-live { border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0; }
+
+$template-banners: (
+  "conditional_showing", "conditional_skipping", "conditional_stopping",
+  "conjoint_buttons", "conjoint_tables", "custom_leaflet_map",
+  "custom_plotly_chart", "default", "external_redirect", "live_polling",
+  "option_shuffling", "question_types", "questions_yml", "random_options",
+  "random_options_predefined", "reactive_drilldown", "reactive_questions"
+);
+@each $banner in $template-banners {
+  body.quarto-dark img[src$="banners/#{$banner}.png"] { content: url("/templates/banners/#{$banner}-dark.png"); }
+}
+
+// A card rises 12px and fades as it comes into view, once, cards a beat
+// apart (js/site.js sets --anim-delay). Not for someone who asked the
+// system for less motion.
+@media (prefers-reduced-motion: no-preference) {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms var(--ease) var(--anim-delay, 0ms),
+                transform 600ms var(--ease) var(--anim-delay, 0ms);
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
@@ -512,19 +1188,19 @@ body.quarto-dark .home-pill-desc { color: #cfd2cf; }
 }
 
 /* Panel tabsets — the active tab defaults to pure white (light) / pure black
-   (dark), which clashes with the cream/navy page background. Recolor the active
+   (dark), which clashes with the cream or warm black page background. Recolor the active
    tab and its border so it blends into the themed background instead of
    standing out as a stark white or black block. */
 .panel-tabset .nav-tabs .nav-link.active,
 .panel-tabset .nav-tabs .nav-item.show .nav-link {
-  background-color: #F8F7F0;
-  border-color: #e2e0d5 #e2e0d5 #F8F7F0;
+  background-color: var(--page);
+  border-color: var(--border) var(--border) var(--page);
 }
 
 body.quarto-dark .panel-tabset .nav-tabs .nav-link.active,
 body.quarto-dark .panel-tabset .nav-tabs .nav-item.show .nav-link {
-  background-color: #1a1f2e;
-  border-color: #2c3346 #2c3346 #1a1f2e;
+  background-color: var(--page);
+  border-color: var(--border) var(--border) var(--page);
 }
 
 /* Code blocks — the default light-gray fill reads cool and washed-out against
@@ -536,12 +1212,3 @@ body:not(.quarto-dark) pre:not(.sourceCode) {
   background-color: #F0EEE2;
 }
 
-/* Media queries */
-@media (max-width: 767.98px) {
-  .nav-footer-center,
-  .nav-footer-left,
-  .nav-footer-right {
-    margin-top: -1em;
-    margin-bottom: 0em;
-  }
-}

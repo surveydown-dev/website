@@ -11,10 +11,9 @@ include-in-header:
     </style>
 include-after-body:
   text: |
-    <!-- Re-include the navbar lab logo: a directory-level include-after-body
-         overrides (not merges with) the project-level one in _quarto.yml, so
-         the logo script must be repeated here or it vanishes on template pages. -->
-    <script src="/js/navbar-logo.js"></script>
+    <!-- A directory-level include-after-body overrides (not merges with) the
+         project-level one in _quarto.yml, so the site's script is repeated here. -->
+    <script src="/js/site.js"></script>
     <script>
     // Append action controls to the page title: a GitHub icon tile and a
     // "Live Demo" button (window icon followed by the label). The icons are

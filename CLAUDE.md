@@ -37,7 +37,8 @@ This is the source code for the [surveydown.org](https://surveydown.org/) websit
 
 ### Key Architecture Concepts
 - **Documentation structure**: Organized into logical sections (Survey Basics, Question Development, Survey Design Concepts, etc.) as defined in the sidebar navigation
-- **Template system**: Live, interactive examples hosted on shinyapps.io and embedded via iframes
+- **Template system**: one page per template in `templates/`, with its GitHub repo, a live demo on Posit Connect Cloud where there is one, and its walkthrough video (served by jsDelivr from the template's repo)
+- **Template banners**: drawn in code by the ph-image skill's hairline engine (`js/hairline.js`, a verbatim copy of the skill's `hairline/engine.js`) from `templates/banners/specs.js`. `Rscript make-banners.R [id ...]` shoots `templates/banners/{id}.png` and `{id}-dark.png`; the Templates page draws them live, moving under the pointer and following the appearance. A banner carries its template's title, whole (the listing card shows only the description and the categories), and the template's own questions and options where they fit. A new template needs a spec, a shot, and its name in the dark-twin list in `css/theme.scss`; a new category needs its banner color in that file's `$card-keys` too.
 - **Content reuse**: Common content stored in `chunks/` and included via Quarto's include directive
 - **R dependencies**: Listed in DESCRIPTION file, includes core packages like surveydown, dplyr, leaflet, plotly
 
@@ -48,8 +49,9 @@ The site uses a two-sidebar approach:
 
 ### Styling System
 - Uses Quarto's theme system with Bootstrap 5
-- Light/dark theme support via flatly/darkly themes
-- Custom SCSS in `css/theme.scss`
+- Light/dark theme support via flatly/darkly themes; the appearance follows the system (`respect-user-color-scheme`) and the navbar toggle pins one
+- Custom SCSS in `css/theme.scss`: tokens for both appearances at its top (page, panel, hairlines, the slate frame, the teal accent), then the navbar (the hex icon and the name, the live version, the page links, then one capsule of the GitHub pill, RSS, the appearance toggle and the search), the fixed footer (the lab, the package, the source) and the template grid, after pingfan.org's and emaki.lol's styling; the page colors are emaki.lol's
+- `js/site.js`: the navbar's live version (latest GitHub release, else jsDelivr's latest tag) and GitHub pill (stars, forks, a menu), cached a few hours in localStorage, the footer's year, the template breadcrumb (Templates > the template), the cards' one-time reveal, the navbar link of the section a page is in, and the phone menu's slide. `templates/_metadata.yml` replaces the site's `include-after-body`, so it loads `js/site.js` again
 - Template-specific styles in `css/templates.css`
 - Documentation styles in `css/surveydown.css`
 

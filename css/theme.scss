@@ -1035,10 +1035,54 @@ main.content { padding-bottom: 3em; }
   object-fit: contain;
 }
 
-/* "Packages sites:" label + the two pills. inline-flex so the whole group is
-   positioned by the parent text-align (left in the desktop hero, centered on
-   mobile). The two pills stay together as one wrapping unit, so on a narrow
-   screen the label sits on its own line with both pills neatly below it. */
+// The landing page's description wraps at a reading measure at every width.
+div.quarto-about-solana .about-entity h1 + p { max-width: 38em; text-wrap: pretty; }
+
+// The landing page's hero below 992 wide, after pingfan.org's masthead. The blocks between the hero and its words dissolve (`display: contents`), so the title, the description, the package sites, the logo and the cards sit in one grid; the empty title block goes. On a tablet the logo stands at the right of the title, the description and the package sites, as on the desktop, and the cards run the full width below; an empty flexible row under the words takes up the logo's extra height, so the words keep their spacing.
+@media (max-width: 991.98px) {
+  div.quarto-about-solana {
+    padding-top: 1.5em !important;
+
+    .about-entity {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) clamp(120px, 18vw, 160px);
+      grid-template-rows: auto auto auto 1fr auto;
+      column-gap: 24px;
+      align-items: start;
+      text-align: left;
+
+      .entity-contents, .about-contents, #quarto-document-content, section.level1 { display: contents; }
+      #title-block-header { display: none; }
+      section.level1 > * { grid-column: 1; }
+      section.level1 > h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.6rem, 6.4vw, 2.4rem);
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      section.level1 > .home-pills { grid-column: 1 / -1; grid-row: 5; }
+      .about-image { grid-column: 2; grid-row: 1 / 5; width: 100% !important; height: auto; margin: 0; }
+      .pkg-sites, .pkg-sites-pills { justify-content: flex-start; }
+    }
+  }
+}
+
+// On a phone the words would be too narrow beside the logo, so the title and a small logo share the first row, and the description, the package sites and the cards follow at full width.
+@media (max-width: 639.98px) {
+  div.quarto-about-solana .about-entity {
+    grid-template-columns: minmax(0, 1fr) clamp(80px, 24vw, 112px);
+    grid-template-rows: none;
+    column-gap: 20px;
+
+    section.level1 > * { grid-column: 1 / -1; }
+    section.level1 > h1 { grid-column: 1; grid-row: 1; align-self: center; margin: 0; }
+    section.level1 > .home-pills { grid-row: auto; }
+    .about-image { grid-row: 1; }
+    h1 + p { margin-top: 0.5rem; }
+  }
+}
+
+/* "Package sites:" label + the two pills, set left in the hero at every width. The two pills stay together as one wrapping unit, so on a narrow screen the label sits on its own line with both pills below it. */
 .pkg-sites {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1062,13 +1106,11 @@ main.content { padding-bottom: 3em; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  margin: 1rem 0 1.5rem;
+  margin: 2.5rem 0 1.5rem;
 }
 
 @media (max-width: 767.98px) {
-  // Single column, compact, left-aligned: tighter padding, text hugs the left,
-  // each pill sized to its own content (the hero is centered on mobile, so the
-  // text-align/align-items resets are needed to override that).
+  // Single column, compact: tighter padding, text hugs the left, each pill sized to its own content.
   // grid-auto-rows: 1fr stretches every row to the tallest, so all four
   // single-column pills share one height.
   .home-pills { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 0.75rem; }

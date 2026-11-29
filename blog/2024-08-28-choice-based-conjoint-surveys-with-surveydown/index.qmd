@@ -12,7 +12,6 @@ format: html
 execute: 
   eval: false
 toc: true
-css: /css/surveydown.css
 ---
 
 ```{r}
@@ -24,7 +23,6 @@ library(surveydown)
 library(dplyr)
 library(readr)
 library(glue)
-shiny::shinyOptions(bootstrapTheme = bslib::bs_theme(version = 5L))
 ```
 
 ::: {.callout-important}
@@ -33,7 +31,7 @@ shiny::shinyOptions(bootstrapTheme = bslib::bs_theme(version = 5L))
 
 :::
 
-Because [surveydown](https://surveydown.org/) surveys run as a shiny app, you can include custom logic in the background by writing some {{< fa brands r-project>}} code in your server. In this post, I'm going to show you one approach for using surveydown to create a particular type of complex survey: a **choice-based conjoint survey**. 
+Because [surveydown](https://surveydown.org/) surveys run as a shiny app, you can include custom logic in the background by writing some {{< var r >}} code in your server. In this post, I'm going to show you one approach for using surveydown to create a particular type of complex survey: a **choice-based conjoint survey**. 
 
 ::: {.callout-note}
 
@@ -51,9 +49,9 @@ If you've never used surveydown before, take a look at the [Getting Started](htt
 
 The basic concept is this:
 
-1.  Design your survey as a [Quarto](https://quarto.org/) document using markdown and R code.
-2.  Convert your survey into a [Shiny](https://shiny.posit.co/) app that can be hosted online and sent to respondents.
-3.  Store your survey responses in a [Supabase](https://supabase.com/) database.
+1.  Design your survey as a {{< var quarto >}} document using markdown and R code.
+2.  Convert your survey into a {{< var shiny >}} app that can be hosted online and sent to respondents.
+3.  Store your survey responses in a [[]{.glyph .glyph-supabase aria-hidden="true"}Supabase](https://supabase.com/){.tool} database.
 
 ## Getting started 
 

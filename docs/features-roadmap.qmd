@@ -27,9 +27,7 @@ df <- read.csv(
 df_list <- get_todo_dfs(df)
 ```
 
-## `surveydown` package
-
-### Features
+## Features
 
 ```{r}
 #| eval: true
@@ -42,38 +40,12 @@ df_list$df_feature_pkg |>
   format_tt(quarto = TRUE)
 ```
 
-### To Do
+## To Do
 
 ```{r}
 #| eval: true
 
 df_list$df_todo_pkg |>
-  tt(theme = "grid", width = c(0.5, 0.2, 0.1, 0.1)) |>
-  style_tt(fontsize = 1) |> 
-  style_tt(j = c(1, 2), align = "l") |> 
-  style_tt(j = c(3, 4), align = "c") |> 
-  style_tt(i = 0, align = "c") |> 
-  format_tt(quarto = TRUE)
-```
-
-## `sdstudio` package
-
-### Features
-
-```{r}
-df_list$df_feature_studio |> 
-  tt(theme = "grid", width = c(0.5, 0.2, 0.1, 0.1)) |>
-  style_tt(fontsize = 1) |> 
-  style_tt(j = c(1, 2), align = "l") |> 
-  style_tt(j = c(3, 4), align = "c") |> 
-  style_tt(i = 0, align = "c") |> 
-  format_tt(quarto = TRUE)
-```
-
-### To Do
-
-```{r}
-df_list$df_todo_studio |>
   tt(theme = "grid", width = c(0.5, 0.2, 0.1, 0.1)) |>
   style_tt(fontsize = 1) |> 
   style_tt(j = c(1, 2), align = "l") |> 

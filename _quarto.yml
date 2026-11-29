@@ -93,7 +93,8 @@ website:
 
   sidebar:
     - title: "Docs"
-      style: "floating"
+      style: "docked"
+      background: light
       contents:
         - text: "Docs"
           href: docs.qmd
@@ -165,7 +166,8 @@ website:
               href: docs/tips.qmd
 
     - title: "Templates"
-      style: "floating"
+      style: "docked"
+      background: light
       contents:
         - text: "Templates"
           href: templates.qmd
@@ -229,11 +231,9 @@ format:
       dark: [darkly, css/theme.scss]
     # The appearance follows the system; the toggle in the navbar pins one.
     respect-user-color-scheme: true
-    # After emaki.lol's page: the docs menu at the left, the words in the
-    # middle, and 28 between them; the table of contents a little wider
-    # (240), so short entries in Raleway stay on one line.
+    # After emaki.lol's page: the menu at the left, the words in the middle, and 28 between them; the table of contents a little wider (240), so short entries in Raleway stay on one line. Every menu (the docs' and the templates') is 300 wide, so no entry wraps.
     grid:
-      sidebar-width: 220px
+      sidebar-width: 300px
       body-width: 804px
       margin-width: 240px
       gutter-width: 28px

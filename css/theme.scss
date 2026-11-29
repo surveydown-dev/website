@@ -28,7 +28,7 @@ $border-radius-sm: 5px;
 
 // ---- Tokens ----
 // A value for the light appearance (:root) and the dark (body.quarto-dark).
-// The page, its panels, hairlines and inks are emaki.lol's; the frame (the
+// The light page, its panels, hairlines and inks are tinted with the frame's slate, the dark ones are emaki.lol's; the frame (the
 // navbar and the footer) is surveydown's slate in both appearances, a step
 // darker in the dark; the accent is surveydown's teal, for what can be
 // done: the one pill a page is for, the entry you are on, a card under the
@@ -36,14 +36,15 @@ $border-radius-sm: 5px;
 // (`--link`) so they read on the paper. Hairlines and no shadow at rest;
 // one easing for every motion.
 :root {
-  --page: #F4F1EA;
-  --ink: #1F1E1D;
-  --muted: #77746B;            // a line under a name, a caption, an icon at rest
-  --panel: #ECE8DF;            // a card, a step, a code block
-  --panel-2: #E3DED3;          // a shade past the panel: a hover, a cap
+  // The light page is a paper tinted with the frame's slate, so the frame, the menus' panel and the code read as one cool family, and the template banners' colors (ochre most of all) stand clear of it.
+  --page: #F5F7F9;
+  --ink: #1E252B;
+  --muted: #6A7580;            // a line under a name, a caption, an icon at rest
+  --panel: #EBEFF2;            // a card, a step, a code block
+  --panel-2: #E1E6EA;          // a shade past the panel: a hover, a cap
   --sheet: #FFFFFF;            // a template card, the ground its banner is drawn on
-  --border: #DED8CB;           // every hairline
-  --border-2: #C9C2B3;         // a control's edge, a cap's
+  --border: #DAE0E5;           // every hairline
+  --border-2: #C3CBD2;         // a control's edge, a cap's
   --frame: #2C3E50;            // the navbar and the footer: surveydown's slate
   --paper: #F3F1EA;            // words on the frame
 
@@ -59,7 +60,7 @@ $border-radius-sm: 5px;
 
   // What floats over the page (a menu, the search) takes its appearance.
   --pop-bg: #FFFFFF;
-  --pop-border: #DED8CB;
+  --pop-border: #DAE0E5;
   --shadow-float: 0 12px 32px -8px rgb(31 30 29 / 0.12), 0 1px 3px rgb(31 30 29 / 0.06);
 
   // Inline code: a lavender plate, its edge, and a deep violet for the
@@ -246,8 +247,10 @@ main.content ul:not(.list):not(.nav):not(.pagination):not(.listing-categories) {
   }
 }
 
+// A link takes the weight of the words it stands in, so a link in bold is bold (Bootstrap sets every link to 400).
 a {
   color: var(--link);
+  font-weight: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
@@ -309,43 +312,6 @@ blockquote {
 }
 #quarto-content { animation: page-in 400ms var(--ease) both; }
 
-// ---- Survey inputs ----
-// The pages that show a question draw Shiny's inputs: a group on the panel
-// in a hairline.
-.form-group {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
-  background-color: var(--panel);
-}
-
-.form-group > label.control-label {
-  margin-top: 0rem;
-  margin-bottom: 0.3rem;
-}
-
-.radio {
-  margin-top: 0.25rem;
-  margin-bottom: 0.25rem;
-}
-
-.radio-group-buttons,
-.checkbox-group-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.btn-group-container-sw {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.checkbox-group-buttons .btn-group-container-sw {
-  gap: 0.5rem;
-}
-
 /* Navbar */
 // After pingfan.org's navbar: the frame (surveydown's slate) one height at
 // every width, the links in the chrome's face in the paper color, dimmed
@@ -380,6 +346,15 @@ $glyphs: (
 
 @function glyph-url($name) {
   @return url("data:image/svg+xml,#{map-get($glyphs, $name)}");
+}
+
+@function str-replace($string, $find, $with) {
+  $i: str-index($string, $find);
+  @while $i {
+    $string: str-slice($string, 1, $i - 1) + $with + str-slice($string, $i + str-length($find));
+    $i: str-index($string, $find);
+  }
+  @return $string;
 }
 
 // The navbar's squares, all one size: the menu button at the left on a
@@ -975,7 +950,7 @@ html.menu-in-play, html.menu-in-play body { overflow-anchor: none; }
 // ---- Icons ----
 // Tabler's outline icons, drawn through a mask (`glyph`), so each takes the
 // color of its place: `.i-<name>` on a pill, a card or a step sets the
-// icon. R's and Quarto's marks are files of their own.
+// icon. Shiny's and PostgreSQL's marks are their official logos, as files (the tool links).
 $glyphs: map-merge($glyphs, (
   "play": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4v16l13 -8z'/></svg>",
   "arrow-right": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l14 0'/><path d='M13 18l6 -6'/><path d='M13 6l6 6'/></svg>",
@@ -983,10 +958,22 @@ $glyphs: map-merge($glyphs, (
   "tip": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7'/><path d='M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3'/><path d='M9.7 17l4.6 0'/></svg>",
   "warning": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9v4'/><path d='M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z'/><path d='M12 16h.01'/></svg>",
   "important": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.802 2.165l5.575 2.389c.48 .206 .863 .589 1.07 1.07l2.388 5.574c.22 .512 .22 1.092 0 1.604l-2.389 5.575c-.206 .48 -.589 .863 -1.07 1.07l-5.574 2.388c-.512 .22 -1.092 .22 -1.604 0l-5.575 -2.389a2.036 2.036 0 0 1 -1.07 -1.07l-2.388 -5.574a2.036 2.036 0 0 1 0 -1.604l2.389 -5.575c.206 -.48 .589 -.863 1.07 -1.07l5.574 -2.388a2.036 2.036 0 0 1 1.604 0z'/><path d='M12 8v4'/><path d='M12 16h.01'/></svg>",
+  "r": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><g stroke-opacity='.4'><path d='M3 11a9 6 0 1 0 18 0a9 6 0 1 0 -18 0'/></g><path d='M10.5 19.25v-9.75h5a2.25 2.25 0 0 1 0 4.5h-5'/><path d='M14.75 14l3.5 5.25'/></svg>",
+  "r-color": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 11a9 6 0 1 0 18 0a9 6 0 1 0 -18 0' stroke='rgb(160,164,172)'/><g stroke='rgb(39,109,195)'><path d='M10.5 19.25v-9.75h5a2.25 2.25 0 0 1 0 4.5h-5'/><path d='M14.75 14l3.5 5.25'/></g></svg>",
+  "quarto-color": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.9 3.045A9 9 0 0 1 20.955 11.1H12.9ZM20.955 12.9A9 9 0 0 1 12.9 20.955V12.9ZM11.1 20.955A9 9 0 0 1 3.045 12.9H11.1ZM3.045 11.1A9 9 0 0 1 11.1 3.045V11.1Z' fill='rgb(117,170,219)' stroke='none'/></svg>",
+  "app-window": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 5m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z'/><path d='M6 8h.01'/><path d='M9 8h.01'/></svg>",
+  // The tools named in the words: Tabler's own marks where it has them (Supabase, VS Code), pingfan.org's for Google Cloud and Claude, and, drawn here on Tabler's grid and stroke, RStudio (its R in a ring), Posit (its two chevron bands) and Hugging Face (the hugging face).
+  "supabase": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 14h8v7l8 -11h-8v-7z'/></svg>",
+  "vscode": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M16 3v18l4 -2.5v-13z'/><path d='M9.165 13.903l-4.165 3.597l-2 -1l4.333 -4.5m1.735 -1.802l6.932 -7.198v5l-4.795 4.141'/><path d='M16 16.5l-11 -10l-2 1l13 13.5'/></svg>",
+  "rstudio": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'/><path d='M9.5 16.5v-9h3.25a2.5 2.5 0 0 1 0 5h-3.25'/><path d='M12.5 12.5l3 4'/></svg>",
+  "posit": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4l8 3.5l8 -3.5v4l-8 3.5l-8 -3.5z'/><path d='M4 20l8 -3.5l8 3.5v-4l-8 -3.5l-8 3.5z'/></svg>",
+  "huggingface": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 11m-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0'/><path d='M9 9v.01'/><path d='M15 9v.01'/><path d='M9 13a3.5 3.5 0 0 0 6 0'/><path d='M4 18.5c0 -1.5 1.2 -3 2.8 -3c1 0 1.7 .6 1.7 1.5c0 1.6 -1.6 3 -3 3c-.9 0 -1.5 -.6 -1.5 -1.5z'/><path d='M20 18.5c0 -1.5 -1.2 -3 -2.8 -3c-1 0 -1.7 .6 -1.7 1.5c0 1.6 1.6 3 3 3c.9 0 1.5 -.6 1.5 -1.5z'/></svg>",
+  "google-cloud": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path transform='translate(12 12) scale(0.8) translate(-12 -12)' d='M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z' fill='black' stroke='none'/></svg>",
+  "claude": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'><path d='m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z'/></svg>",
   "caution": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235'/></svg>"
 ));
 
-@each $name in play {
+@each $name in play, github-mark, app-window {
   .i-#{$name} { --icon: #{glyph-url($name)}; }
 }
 
@@ -995,9 +982,7 @@ main.content { padding-bottom: 3em; }
 .sidebar { padding-bottom: 3em; }
 
 // ---- Pills ----
-// A button is a pill with an icon before its word: filled with the accent
-// for the one thing the page is for, quiet for the rest, a hairline and the
-// ink.
+// A button is a pill with an icon before its word, in the chrome's face, as emaki.lol's and pingfan.org's are: filled with the accent for the one thing the page is for, quiet for the rest, a hairline and the ink. Under the pointer a quiet pill takes the accent's edge and plate and its word the link's ink; a press is a small give. Nothing lifts and nothing glows.
 
 .pill {
   display: inline-flex;
@@ -1009,17 +994,19 @@ main.content { padding-bottom: 3em; }
   border: 1px solid var(--border-2);
   background: transparent;
   color: var(--ink) !important;
+  font-family: var(--font-chrome);
   font-size: 0.95rem;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
+  vertical-align: middle;
   text-decoration: none !important;
-  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
 
   &[class*="i-"]::before { @include glyph(1.1em); }
 
-  &:hover { background: var(--panel); border-color: var(--muted); }
-  &:active { background: var(--panel-2); }
+  &:hover, &:focus-visible { background: var(--wash); border-color: var(--accent); color: var(--link) !important; }
+  &:active { transform: scale(0.97); }
 
   &.pill-accent {
     background: var(--accent);
@@ -1027,62 +1014,26 @@ main.content { padding-bottom: 3em; }
     color: var(--on-accent) !important;
     font-weight: 600;
 
-    &:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    &:hover, &:focus-visible { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent) !important; }
     &:active { background: var(--accent-active); border-color: var(--accent-active); }
   }
 }
 
-/* Package site pills — split button: light icon tile (hard stroke) + solid
-   inverted text segment. Mirrors the template "Live Demo" pill (templates.css). */
-.pkg-pill {
-  display: inline-flex;
-  align-items: stretch;
-  height: 1.7em;
-  vertical-align: middle;
-  text-decoration: none;
-  border-radius: 0.32em;
-  white-space: nowrap;
+// A pill set in a line of words or beside a title is a size smaller. A product's own mark (its hex) stands before its word as a picture, the size of a glyph.
+.pill.pill-sm {
+  height: 2rem;
+  padding: 0 0.9rem;
+  gap: 0.45rem;
+  font-size: 0.875rem;
 }
-
-.pkg-pill .pill-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.7em;
-  background: color-mix(in srgb, var(--pkg-color) 14%, white);
-  color: var(--pkg-color);
-  border: 1.5px solid var(--pkg-color);
-  border-radius: 0.32em 0 0 0.32em;
-}
-
-// R logo as a mask so a single images/icon-r.svg can be tinted per package.
-.pkg-pill .pill-icon::before {
-  content: "";
+.pill > .pill-mark {
   display: block;
-  width: 0.95em;
-  height: 0.95em;
-  background-color: currentColor;
-  -webkit-mask: url(/images/icon-r.svg) center / contain no-repeat;
-  mask: url(/images/icon-r.svg) center / contain no-repeat;
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  margin: 0;
+  object-fit: contain;
 }
-
-.pkg-pill .pill-text {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 0.6em;
-  background: var(--pkg-color);
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.82em;
-  line-height: 1;
-  border-radius: 0 0.32em 0.32em 0;
-}
-
-.pkg-pill:hover .pill-icon { background: color-mix(in srgb, var(--pkg-color) 26%, white); }
-.pkg-pill:hover .pill-text { background: color-mix(in srgb, var(--pkg-color) 86%, black); }
-
-.pkg-pill-surveydown { --pkg-color: #2C8475; }
-.pkg-pill-sdstudio { --pkg-color: #5A9BD4; }
 
 /* "Packages sites:" label + the two pills. inline-flex so the whole group is
    positioned by the parent text-align (left in the desktop hero, centered on
@@ -1105,8 +1056,7 @@ main.content { padding-bottom: 3em; }
   gap: 0.5rem;
 }
 
-/* Home page navigation pills — the whole tile is one link to its page. Same
-   teal glow (hover) + press (active) language as the listing cards.
+/* Home page navigation pills — the whole tile is one link to its page. As the template cards: the border turns to the accent under the pointer and the tile gives a little when pressed.
    A CSS grid makes pills in the same row stretch to equal height. */
 .home-pills {
   display: grid;
@@ -1136,28 +1086,18 @@ main.content { padding-bottom: 3em; }
   display: flex;
   flex-direction: column;
   padding: 1.15rem 1.35rem;
-  border: 1.5px solid rgba(24, 188, 156, 0.30);
+  --pill-edge: rgba(24, 188, 156, 0.30);
+  border: 1.5px solid var(--pill-edge);
   border-radius: 14px;
-  // Warm near-white, not stark #fff, plus a soft resting lift so the pill
-  // separates smoothly from the cream body instead of a hard white edge.
-  background: #FDFCF8;
-  box-shadow: 0 2px 10px rgba(60, 50, 20, 0.05);
+  // The sheet, with a soft resting lift so the pill separates smoothly from the page.
+  background: var(--sheet);
+  box-shadow: 0 2px 10px rgb(30 37 43 / 0.05);
   text-decoration: none !important;
   color: inherit;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.12s ease;
+  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
 
-  &:hover {
-    border-color: #18bc9c;
-    color: inherit;
-    box-shadow: 0 0 16px 1px rgba(24, 188, 156, 0.22),
-                0 6px 16px rgba(24, 188, 156, 0.16);
-  }
-  &:active {
-    border-color: #12a589;
-    box-shadow: 0 0 9px 0 rgba(24, 188, 156, 0.18),
-                0 3px 8px rgba(24, 188, 156, 0.16);
-    transform: scale(0.992);
-  }
+  &:hover { border-color: var(--accent); color: inherit; }
+  &:active { border-color: var(--accent); transform: scale(0.992); }
 }
 
 .home-pill-label {
@@ -1177,9 +1117,173 @@ main.content { padding-bottom: 3em; }
 // Dark theme: dark card surface, lighter description text.
 body.quarto-dark .home-pill {
   background: var(--panel);
-  border-color: rgba(24, 188, 156, 0.35);
+  --pill-edge: rgba(24, 188, 156, 0.35);
 }
 body.quarto-dark .home-pill-desc { color: #cfd2cf; }
+
+// ---- The docs page ----
+// Its two pills in a row, then one card per section of the docs menu (docs.qmd), each a link to the section's first page, two to a row. A card is the template card's sheet and hairline, and answers the pointer as a template card does: the border turns to the accent and it gives a little when pressed.
+.docs-actions > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0 2.25rem;
+}
+
+.docs-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  @media (max-width: 767.98px) { grid-template-columns: 1fr; }
+}
+
+.docs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem 1.3rem 1.15rem;
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+
+  &:hover { border-color: var(--accent); }
+  &:active { border-color: var(--accent); transform: scale(0.992); }
+}
+
+.docs-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+
+  .bi { color: var(--accent); font-size: 1.05em; }
+}
+
+.docs-card-desc {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+// While the appearance switches (js/site.js), nothing eases from the old colors to the new.
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+
+// A page's live questions wait, hidden, for the package's stylesheet (js/site.js, Live questions).
+.sd-css-loading .cell-output-display :is(.question-container, .sd-wrapper) { visibility: hidden; }
+
+// ---- Tool links ----
+// After pingfan.org's: a tool named in the words (Quarto, Shiny, PostgreSQL, ...) is its mark followed by its name, the mark in the tool's color (`_variables.yml`). As a link, one underline runs under mark and name together: a text underline skips the mark, so the line is drawn instead, where a plain link puts its own. R, the language, is its logo alone (`.glyph-r`), in the words or as a link to CRAN: its logo already reads R.
+.glyph {
+  display: inline-flex;
+  &::before { @include glyph(1em); }
+}
+@each $name in (r, quarto, github-mark, supabase, vscode, rstudio, posit, huggingface, google-cloud, claude) {
+  .glyph-#{$name} { --icon: #{glyph-url($name)}; }
+}
+
+// The marks in color, drawn as pictures, not masks: R and Quarto in their own two colors, every other mark in its maker's color, a mid tone that reads on both pages; GitHub's stays in the muted ink and takes the link's under the pointer.
+$tool-tints: (
+  "supabase": "rgb(63,207,142)", "vscode": "rgb(0,122,204)",
+  "rstudio": "rgb(117,170,219)", "posit": "rgb(68,112,153)", "huggingface": "rgb(255,157,11)",
+  "google-cloud": "rgb(66,133,244)", "claude": "rgb(217,119,87)",
+);
+@mixin glyph-in-color($svg) {
+  -webkit-mask: none;
+  mask: none;
+  background: url("data:image/svg+xml,#{$svg}") center / contain no-repeat;
+}
+
+// R's logo in the words, in its colors: at 1.2em its R stands between the x-height and the cap height, its foot on the baseline. The letter R inside it is clipped on the page and kept for a copy and a screen reader.
+.glyph-r {
+  justify-content: flex-start;
+  vertical-align: -0.1875em;
+  width: 1.2em;
+  height: 1.2em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  &::before { flex: none; width: 1.2em; height: 1.2em; @include glyph-in-color(map-get($glyphs, "r-color")); }
+}
+
+main.content .tool {
+  white-space: nowrap;
+
+  > .glyph {
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.15em;
+    overflow: visible;
+    vertical-align: middle;
+    position: relative;
+    top: -0.1em;
+    margin-right: 0.3em;
+  }
+  > .glyph::before { width: 1.15em; height: 1.15em; flex: none; }
+  > .glyph-quarto::before { @include glyph-in-color(map-get($glyphs, "quarto-color")); }
+  // Shiny and PostgreSQL in their official logos, as files: Shiny's hex sticker (Posit's hex-stickers) and PostgreSQL's Slonik (its press kit). Each fills its whole picture where a Tabler mark leaves a margin on its grid, so each is drawn smaller in its box to stand as tall as Quarto's disc: the narrow hex at 86%, Slonik at 80%.
+  > .glyph-shiny::before { -webkit-mask: none; mask: none; background: url("/images/logo-shiny.svg") center / auto 86% no-repeat; }
+  > .glyph-postgresql::before { -webkit-mask: none; mask: none; background: url("/images/logo-postgresql.svg") center / auto 80% no-repeat; }
+  @each $name, $color in $tool-tints {
+    > .glyph-#{$name}::before { @include glyph-in-color(str-replace(map-get($glyphs, $name), "'black'", "'#{$color}'")); }
+  }
+  > .glyph-github-mark { color: var(--muted); transition: color 160ms var(--ease); }
+}
+
+main.content a.tool {
+  --under: color-mix(in srgb, var(--link) 45%, transparent);
+  text-decoration: none;
+  border-radius: 3px;
+  padding: 0 0.1em;
+  margin: 0 -0.1em;
+  background-image: linear-gradient(var(--under), var(--under));
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-clip: padding-box;
+  background-size: 100% 1px;
+  background-position: 0 1.12em;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+
+  &:hover, &:focus-visible { --under: currentColor; background-color: var(--wash); }
+  &:hover > .glyph-github-mark, &:focus-visible > .glyph-github-mark { color: currentColor; }
+
+  // R alone as a link: the logo with no name, so no line under it; the plate under the pointer.
+  &.tool-r {
+    --under: transparent;
+    margin: 0;
+    padding: 0 0.05em;
+    > .glyph-r { justify-content: flex-start; width: 1.2em; height: 1.2em; overflow: hidden; vertical-align: -0.1875em; top: 0; margin-right: 0; }
+    > .glyph-r::before { width: 1.2em; height: 1.2em; }
+  }
+}
+
+// ---- Video ----
+// A video is a card, as a template card is: the sheet in a hairline, radius 12, the video edge to edge at its top and its title under it, the speaker in the muted ink.
+.video-card {
+  margin: 1.25rem 0 2rem;
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+
+  .quarto-video { margin: 0; }
+  iframe { display: block; border: 0; }
+  > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.75rem 1.1rem 0.8rem;
+    font-size: 0.95rem;
+  }
+  .video-title { font-weight: 700; color: var(--ink); }
+  .video-by { color: var(--muted); }
+}
 
 // ---- Keys ----
 // A key is drawn as a key, never as code.
@@ -1214,8 +1318,12 @@ html body :not(pre) > code:not(.sourceCode) {
   border: 1px solid var(--code-edge);
   border-radius: 5px;
   padding: 0.05em 0.35em;
+  margin: 0 0.15em;
   font-size: 0.875em;
 }
+// Code that opens a list item or paragraph keeps its edge on the text's left line.
+html body li > code:not(.sourceCode):first-child,
+html body p > code:not(.sourceCode):first-child { margin-left: 0; }
 // Inline code inside a link takes the link's color and underline, so it
 // still reads as a link.
 html body a > code:not(.sourceCode) { color: inherit; text-decoration: inherit; }
@@ -1270,14 +1378,13 @@ pre.sourceCode a, code.sourceCode a {
 }
 
 // ---- Callouts ----
-// Quarto's callouts, calmed as emaki.lol's tiles are: the panel washed
-// faintly in the kind's color, its hairline the color mixed into the
-// border, radius 12, no bar. The title is a label in the chrome's face, its
-// icon in the color.
+// Quarto's callouts, calmed as emaki.lol's tiles are: the panel washed faintly in the kind's color, its hairline the color mixed into the border, radius 12, no bar. The title is a label in the chrome's face, its icon in the color; the room around them is close to Quarto's own. The title keeps the washed panel and the words below lie on a quieter ground: the sheet in the light, the page in the dark, each with a trace of the color. The change of ground parts the two, so no line does; Quarto's pull of the words up under the title (a negative margin) and its padding on the first paragraph are taken out, so each part has only its own even room.
 div.callout {
   --k: var(--key-slate);
-  margin: 1.5rem 0;
-  border: 1px solid color-mix(in oklab, var(--k) 26%, var(--border)) !important;
+  --callout-edge: color-mix(in oklab, var(--k) 26%, var(--border));
+  --callout-ground: color-mix(in oklab, var(--k) 3%, var(--sheet));
+  margin: 1.25rem 0;
+  border: 1px solid var(--callout-edge) !important;
   border-radius: 12px;
   background: color-mix(in oklab, var(--k) 6%, var(--panel));
   box-shadow: none;
@@ -1286,7 +1393,8 @@ div.callout {
   .callout-header {
     background: transparent !important;
     border: 0 !important;
-    padding: 0.85rem 1.1rem 0 !important;
+    margin: 0 !important;
+    padding: 0.45rem 0.9rem !important;
     align-items: center;
   }
   .callout-title-container {
@@ -1307,9 +1415,10 @@ div.callout {
     font-size: 0.95rem;
     line-height: 1.55;
   }
-  &.callout-titled .callout-body-container { padding: 0.35rem 1.1rem 0.95rem; }
-  &:not(.callout-titled) .callout-body { padding: 0.9rem 1.1rem; }
+  &.callout-titled .callout-body-container { padding: 0.55rem 0.9rem 0.65rem; background: var(--callout-ground); }
+  &:not(.callout-titled) .callout-body { padding: 0.6rem 0.9rem; background: var(--callout-ground); }
   .callout-body-container > :last-child, .callout-body > :last-child { margin-bottom: 0; }
+  .callout-body > :first-child { padding-top: 0 !important; padding-bottom: 0 !important; }
   pre, div.sourceCode { background: var(--page); }
 }
 // A callout whose words are meant to be copied (`.copyable`, the suggested
@@ -1319,8 +1428,8 @@ div.callout {
 div.callout.copyable { position: relative; }
 .callout-copy-button {
   position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
+  top: 0.35rem;
+  right: 0.5rem;
   z-index: 3;
   padding: 0.15rem 0.3rem;
   border: 0;
@@ -1338,6 +1447,8 @@ div.callout.copyable:hover .callout-copy-button { opacity: 1; }
 @media (hover: none) {
   .callout-copy-button { opacity: 1; }
 }
+
+body.quarto-dark div.callout { --callout-ground: color-mix(in oklab, var(--k) 3%, var(--page)); }
 
 $callouts: (note: var(--key-slate), tip: var(--accent), warning: var(--key-ochre), important: var(--key-rose), caution: var(--key-mauve));
 @each $kind, $color in $callouts {
@@ -1446,71 +1557,24 @@ main.content :is(.table, table):not(.matrix-question) {
   .thumbnail img { border-radius: 10px; overflow: hidden; }
 }
 
-// ---- The docs menu ----
-// emaki.lol's: the pages in the words' serif in the muted ink, the ink
-// under the pointer; the page showing in the accent's deep shade with a
-// short rounded bar in the accent at its row's left; a group's label in
-// small spaced capitals in the chrome's face, a shade lighter than the
-// pages, with a hairline over it. A group still folds from its label or
-// its arrow.
-#quarto-sidebar {
-  background: transparent !important;
-  border: 0 !important;
+// ---- The menus ----
+// The docs' and the templates' menus, docked on Quarto's light panel: a group's label and the page showing in bold. The hairline at the menu's edge is the site's, from the token, so it changes with the body's class the moment the appearance does: Quarto's own, set `!important` in each appearance's stylesheet, stayed light until the dark stylesheet came in.
+#quarto-sidebar.docked {
+  border-right: 1px solid var(--border) !important;
+  .sidebar-item-section > .sidebar-item-container > .sidebar-item-text { font-weight: bold; }
+  .sidebar-item-container .active { font-weight: bold !important; }
+}
 
-  .sidebar-item { margin: 0; }
-  .sidebar-item-container { position: relative; align-items: center; }
-  .sidebar-link, .sidebar-item-text {
-    display: block;
-    position: relative;
-    font-family: var(--font-words);
-    font-size: 0.95rem;
-    font-weight: 400 !important;
-    line-height: 1.3;
-    color: var(--muted);
-    padding: 0.35rem 0 0.35rem 0.9rem;
-    text-decoration: none;
-    transition: color 160ms var(--ease);
+// In the dark, Quarto's panel for them is a flat mid gray under near-white words. It takes the dark panel instead, a step over the page, and the light menu's order of emphasis: a group's label in the ink, a page in the muted ink and the ink under the pointer, the page showing in the accent's light shade. The phone's bar over the page, the same gray, takes the panel too.
+body.quarto-dark {
+  nav.sidebar.sidebar-navigation.docked:not(.rollup),
+  .quarto-secondary-nav { background-color: var(--panel); }
 
-    &:hover { color: var(--ink); }
-    &.active { color: var(--link); }
-    &.active::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 3px;
-      height: 56%;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-  }
-  .sidebar-link .menu-text { font-weight: 400 !important; }
-
-  .sidebar-item-section {
-    margin-top: 0.6rem;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--border);
-
-    > .sidebar-item-container > .sidebar-item-text {
-      font-size: 0.66rem;
-      font-weight: 500 !important;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: color-mix(in oklab, var(--muted) 72%, var(--page));
-      padding: 0.35rem 0 0.25rem 0.9rem;
-      user-select: none;
-
-      .menu-text { font-weight: 500 !important; }
-      &:hover { color: var(--muted); }
-    }
-    > .sidebar-item-container > .sidebar-item-toggle {
-      color: color-mix(in oklab, var(--muted) 72%, var(--page));
-      padding: 0 0.25rem;
-      font-size: 0.7rem;
-      &:hover { color: var(--muted); }
-    }
-    > ul.sidebar-section { padding-left: 0; margin: 0; }
+  #quarto-sidebar.docked {
+    .sidebar-link, .sidebar-item-text, .sidebar-item-toggle { color: var(--muted); }
+    .sidebar-link:hover { color: var(--ink); }
+    .sidebar-item-section > .sidebar-item-container > .sidebar-item-text { color: var(--ink); }
+    .sidebar-link.active, .sidebar-item-text.active { color: var(--link); }
   }
 }
 
@@ -1765,27 +1829,17 @@ $template-banners: (
   }
 }
 
-/* Template title-action glyphs (GitHub tile + Live Demo window icon). Defined
-   here rather than in css/templates.css because Quarto mangles absolute url()
-   paths inside plain `css:` files, but leaves the compiled SCSS bundle intact.
-   The tile/pill styling itself stays in css/templates.css. */
-#title-block-header h1.title .title-icon::before,
-#title-block-header h1.title .title-pill .pill-icon::before {
-  content: "";
-  display: block;
-  width: 0.74em;
-  height: 0.74em;
-  background-color: currentColor;
-}
-
-#title-block-header h1.title .title-icon::before {
-  -webkit-mask: url(/images/icon-github.svg) center / contain no-repeat;
-  mask: url(/images/icon-github.svg) center / contain no-repeat;
-}
-
-#title-block-header h1.title .title-pill .pill-icon::before {
-  -webkit-mask: url(/images/icon-window.svg) center / contain no-repeat;
-  mask: url(/images/icon-window.svg) center / contain no-repeat;
+// A template's title is followed by its pills (templates/_metadata.yml): GitHub, and a live demo where there is one, the one thing the page is for. They stand on the title's line, by their middles.
+#title-block-header h1.title .title-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.75rem;
+  vertical-align: middle;
+  position: relative;
+  top: -0.1em;
+  line-height: 1;
 }
 
 // ---- Images ----

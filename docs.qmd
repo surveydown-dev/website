@@ -1,6 +1,7 @@
 ---
+title: "Documentation"
 pagetitle: "Docs"
-execute: 
+execute:
   echo: false
   message: false
   warning: false
@@ -8,10 +9,43 @@ toc: false
 format:
   html:
     link-external-newwindow: false
-    grid:
-      body-width: 500px
 ---
 
-### Welcome to your first surveydown survey!
+We recommend reading the [Getting Started](docs/getting-started.qmd) page to get a sense of how to use surveydown and perform your basic setups. The rest of the documentation covers more details on how to use surveydown.
 
-{{< include chunks/start.qmd >}}
+::: {.docs-actions}
+[Get started](docs/getting-started.qmd){.pill .pill-accent .i-play}
+[Features & Roadmap](docs/features-roadmap.qmd){.pill}
+:::
+
+```{r}
+#| eval: true
+#| output: asis
+
+# One card per section of the docs sidebar in _quarto.yml: its icon, its name and a sentence on what it covers, linking to the section's first page.
+library(htmltools)
+
+sections <- list(
+  "Survey Basics" = c("rocket-takeoff", "Install surveydown, start a survey from a template, and learn how its pages and settings work."),
+  "Question Development" = c("ui-checks", "Define questions, choose among the question types, and format them or build your own."),
+  "Interactivity" = c("lightning-charge", "Use respondents' answers to show, skip and change what comes next, randomize content, and redirect at the end."),
+  "Data Management" = c("database", "Store responses in a database and fetch them back for analysis."),
+  "Deployment & Operations" = c("cloud-arrow-up", "Put a survey online and keep it fast and secure."),
+  "Other" = c("three-dots", "The agentic skill, the sdstudio package, how surveydown is built, outside resources and tips.")
+)
+
+yml <- readLines("_quarto.yml", encoding = "UTF-8", warn = FALSE)
+sidebar <- yaml::yaml.load(yml)$website$sidebar
+docs <- Filter(function(s) identical(s$title, "Docs"), sidebar)[[1]]
+
+cards <- lapply(Filter(function(x) !is.null(x$section), docs$contents), function(s) {
+  info <- sections[[s$section]] %||% c("journal-text", "")
+  tags$a(
+    class = "docs-card", href = sub("\\.qmd$", ".html", s$contents[[1]]$href),
+    tags$span(class = "docs-card-title", tags$i(class = paste0("bi bi-", info[1])), s$section),
+    tags$span(class = "docs-card-desc", info[2])
+  )
+})
+
+cat("```{=html}", as.character(div(class = "docs-cards", cards)), "```", sep = "\n")
+```

@@ -2,7 +2,7 @@
 title: "Agentic Skill"
 ---
 
-The [**surveydown-skill**](https://github.com/surveydown-dev/surveydown-skill) is an agentic skill that teaches an AI coding agent (like [Claude Code](https://www.anthropic.com/claude-code)) how to work with surveydown surveys end to end. Instead of explaining surveydown's syntax, hosts, and settings to your agent every time, you install the skill once and it knows how to author, host, and demo a survey on its own.
+The [**surveydown-skill**](https://github.com/surveydown-dev/surveydown-skill) is an agentic skill that teaches an AI coding agent (like [[]{.glyph .glyph-claude aria-hidden="true"}Claude Code](https://www.anthropic.com/claude-code){.tool}) how to work with surveydown surveys end to end. Instead of explaining surveydown's syntax, hosts, and settings to your agent every time, you install the skill once and it knows how to author, host, and demo a survey on its own.
 
 We have implemented the skill to become compatible with Claude Code. If you use Claude Code, you can follow the installation instructions and use it right away. If you use other agents, such as CodeX or Gemini, it is also not hard to convert the skill to make it compatible with those agents.
 
@@ -14,7 +14,7 @@ The [templates](/templates.qmd) on this website were built with this skill exten
 
 ### Claude Code
 
-The skill installs into [Claude Code](https://www.anthropic.com/claude-code) with a single command:
+The skill installs into [[]{.glyph .glyph-claude aria-hidden="true"}Claude Code](https://www.anthropic.com/claude-code){.tool} with a single command:
 
 ```bash
 npx skills add surveydown-dev/surveydown-skill -a claude-code -g -y
@@ -66,7 +66,7 @@ The agent asks *what* survey you want and *where* to create it, scaffolds the fi
 
 ## Connect a database
 
-By default a new survey writes responses to a local CSV, which is fine for testing but lost when the app restarts. This section switches the survey to a durable **PostgreSQL** database (the docs recommend [Supabase](https://supabase.com) as a free option) so responses are collected for real.
+By default a new survey writes responses to a local CSV, which is fine for testing but lost when the app restarts. This section switches the survey to a durable **PostgreSQL** database (the docs recommend [[]{.glyph .glyph-supabase aria-hidden="true"}Supabase](https://supabase.com){.tool} as a free option) so responses are collected for real.
 
 The agent locates your survey, asks whether you already have database credentials, and if not, walks you through creating a free Supabase project. It then writes the six `SD_*` credentials into a git-ignored `.env` file (via `sd_db_config()`), confirms `app.R` calls `sd_db_connect()`, flips the survey's setting to `mode: database`, and verifies the connection. Credentials stay in the local `.env` and are never committed or pasted into the chat.
 

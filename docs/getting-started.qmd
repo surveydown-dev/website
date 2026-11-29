@@ -1,7 +1,6 @@
 ---
 title: "Getting Started"
 eval: false
-css: ../css/surveydown.css
 ---
 
 ```{r}
@@ -9,7 +8,6 @@ css: ../css/surveydown.css
 #| eval: true
 
 library(surveydown)
-shiny::shinyOptions(bootstrapTheme = bslib::bs_theme(version = 5L))
 ```
 
 This page covers everything you need to get started making a survey with surveydown. 
@@ -23,7 +21,7 @@ The [**surveydown**]({{< var url_package >}}) R package provides a set of functi
 The platform is based on some basic principles:
 
 - All content is defined and controlled in code, making it fully reproducible and version controllable.
-- Survey content is defined inside a [Quarto](https://quarto.org/) document, allowing for rich content combining Markdown syntax and code chunks.
+- Survey content is defined inside a {{< var quarto >}} document, allowing for rich content combining Markdown syntax and code chunks.
 - Each survey is rendered as a single Shiny application, allowing for interactivity and dynamic behavior.
 - Data storage is flexible and managed independently of where the survey app is hosted, providing flexibility and control over all data handling and storage.
 
@@ -50,7 +48,7 @@ You can install surveydown from CRAN in your R console:
 install.packages("surveydown")
 ```
 
-or you can install the development version from [GitHub](https://github.com/surveydown-dev/surveydown):
+or you can install the development version from [[]{.glyph .glyph-github-mark aria-hidden="true"}GitHub](https://github.com/surveydown-dev/surveydown){.tool}:
 
 ```{r}
 # install.packages("pak")
@@ -173,4 +171,4 @@ Preview your survey by clicking the "Run App" button in RStudio or in your R con
 
 ## 7. Deploy
 
-Deploy your survey on a host that runs R/Shiny: [Posit Connect Cloud](https://connect.posit.cloud/), [Hugging Face Spaces](https://huggingface.co/), or [Google Cloud Run](https://cloud.google.com/run). See the [Deployment](deployment.html) page for details, or let the [`/surveydown-skill`](agentic-skill.html#deploy-online) deploy it for you.
+Deploy your survey on a host that runs R/Shiny: [[]{.glyph .glyph-posit aria-hidden="true"}Posit Connect Cloud](https://connect.posit.cloud/){.tool}, [[]{.glyph .glyph-huggingface aria-hidden="true"}Hugging Face Spaces](https://huggingface.co/){.tool}, or [[]{.glyph .glyph-google-cloud aria-hidden="true"}Google Cloud Run](https://cloud.google.com/run){.tool}. See the [Deployment](deployment.html) page for details, or let the [`/surveydown-skill`](agentic-skill.html#deploy-online) deploy it for you.

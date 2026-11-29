@@ -15,10 +15,9 @@ include-after-body:
          project-level one in _quarto.yml, so the site's script is repeated here. -->
     <script src="/js/site.js"></script>
     <script>
-    // Append action controls to the page title: a GitHub icon tile and a
-    // "Live Demo" button (window icon followed by the label). The icons are
-    // drawn from images/icon-*.svg via CSS mask (see css/templates.css), so
-    // no SVG markup is inlined here.
+    // The page title is followed by its pills (css/theme.scss): GitHub, and
+    // "Live Demo" in the accent where the template has one, each a glyph
+    // before its word.
     document.addEventListener('DOMContentLoaded', function () {
       var data = document.getElementById('template-links');
       var h1 = document.querySelector('#title-block-header h1.title');
@@ -28,19 +27,17 @@ include-after-body:
       if (!repo && !demo) return;
       var wrap = document.createElement('span');
       wrap.className = 'title-actions';
-      function add(href, cls, label, html) {
+      function add(href, cls, text) {
         var a = document.createElement('a');
         a.href = href;
-        a.className = cls;
+        a.className = 'pill pill-sm ' + cls;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.title = label;
-        a.setAttribute('aria-label', label);
-        a.innerHTML = html;
+        a.textContent = text;
         wrap.appendChild(a);
       }
-      if (repo) add(repo, 'title-icon', 'GitHub repository', '');
-      if (demo) add(demo, 'title-pill', 'Live demo', '<span class="pill-icon"></span><span class="pill-text">Live Demo</span>');
+      if (repo) add(repo, 'i-github-mark', 'GitHub');
+      if (demo) add(demo, 'pill-accent i-app-window', 'Live Demo');
       h1.appendChild(wrap);
     });
     </script>

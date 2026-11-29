@@ -1955,8 +1955,9 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // A listing's card has a link stretched over the whole of it, so the
     // pointer is heard on the card, never on the image's own link (which
-    // lies under the stretched one and hears nothing); the image answers
-    // only while the pointer is over it.
+    // lies under the stretched one and hears nothing). Anywhere on the card
+    // the image opens and runs; its parts follow the pointer only while the
+    // pointer is over the image itself.
     var card = holder.closest(".quarto-post, .quarto-grid-item, .card") || holder.closest("a") || holder;
     // Three springs (where the pointer is, twice, and how far the image is
     // open to it) and a pendulum: what hangs from a peg swings as the image
@@ -1985,8 +1986,8 @@
       var over = e && b.width && e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
       toWind = over ? (e.clientX - b.left) / b.width * 2 - 1 : 0;
       toLift = over ? (e.clientY - b.top) / b.height * 2 - 1 : 0;
-      toOpen = over ? 1 : 0;
-      bn.root.classList.toggle("on", !!over);
+      toOpen = e ? 1 : 0;
+      bn.root.classList.toggle("on", !!e);
       if (frame === null) frame = requestAnimationFrame(step);
     }
     if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {

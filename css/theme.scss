@@ -1,7 +1,7 @@
 @import "https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900";
 @import "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,600;0,800;0,900&display=swap&text=0123456789";
-// Maple Mono: the face of the chrome (the navbar, chips, the category list)
-// and of the words in the template banners.
+// Maple Mono: the face of the chips and the category list, and of the words
+// in the template banners.
 @import "https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.2.5/index.min.css";
 // emaki.lol's faces for the navbar and the footer: JetBrains Mono for the
 // version, Source Serif 4 for the copyright (the rest is the system's).
@@ -9,54 +9,103 @@
 
 /*-- scss:defaults --*/
 
-// Font families
+// Font families: Raleway for the words, with Roboto for numerals (the
+// page's rules below). Flatly's own Lato is not loaded.
+$web-font-path: false;
 $navbar-font-family: "Raleway";
 $headings-font-family: "Raleway";
 $font-family-base: "Raleway";
 
-// Page layout
-$grid-sidebar-width: 300px !default;
-$grid-margin-width: 300px !default;
+// After emaki.lol (its docs/design.md): 17 px on a line of 1.6, the
+// app's radii.
+$font-size-root: 17px;
+$line-height-base: 1.6;
+$border-radius: 8px;
+$border-radius-lg: 12px;
+$border-radius-sm: 5px;
 
 /*-- scss:rules --*/
 
 // ---- Tokens ----
-// A value for the light appearance (:root) and the dark (body.quarto-dark),
-// after the standard of pingfan.org: the frame (the navbar) is surveydown's
-// slate in both appearances, a step darker in the dark; the accent is
-// surveydown's teal, for what can be done: a link, the entry you are on,
-// a card under the pointer. Hairlines and no shadow at rest; one easing
-// for every motion.
+// A value for the light appearance (:root) and the dark (body.quarto-dark).
+// The page, its panels, hairlines and inks are emaki.lol's; the frame (the
+// navbar and the footer) is surveydown's slate in both appearances, a step
+// darker in the dark; the accent is surveydown's teal, for what can be
+// done: the one pill a page is for, the entry you are on, a card under the
+// pointer, the focus ring. Words in the accent take its deeper shade
+// (`--link`) so they read on the paper. Hairlines and no shadow at rest;
+// one easing for every motion.
 :root {
-  --page: #F4F1EA;             // emaki.lol's page
-  --ink: #2A2920;
+  --page: #F4F1EA;
+  --ink: #1F1E1D;
   --muted: #77746B;            // a line under a name, a caption, an icon at rest
-  --panel: #FFFFFF;            // a card: white, so it lifts off the cream
-  --panel-2: #F1F0E9;          // a shade past the panel
-  --border: #E0DED4;           // every hairline
-  --border-2: #D0CEC3;         // a control's edge
-  --frame: #2C3E50;            // the navbar: surveydown's slate
+  --panel: #ECE8DF;            // a card, a step, a code block
+  --panel-2: #E3DED3;          // a shade past the panel: a hover, a cap
+  --sheet: #FFFFFF;            // a template card, the ground its banner is drawn on
+  --border: #DED8CB;           // every hairline
+  --border-2: #C9C2B3;         // a control's edge, a cap's
+  --frame: #2C3E50;            // the navbar and the footer: surveydown's slate
   --paper: #F3F1EA;            // words on the frame
+
   --accent: #18BC9C;
-  --accent-active: #12A589;
+  --accent-hover: #15A98C;
+  --accent-active: #12977D;
   --accent-on-frame: #8FE3CF;  // the accent's light shade, the name on the frame
-  --wash: rgb(24 188 156 / 0.09);
+  --on-accent: #FFFFFF;
+  --link: #0E7A65;             // the accent's deep shade, for words
+  --link-hover: #0A6352;
+  --wash: rgb(24 188 156 / 0.09);        // the accent as a plate
+  --wash-edge: rgb(24 188 156 / 0.26);
+
+  // What floats over the page (a menu, the search) takes its appearance.
+  --pop-bg: #FFFFFF;
+  --pop-border: #DED8CB;
+  --shadow-float: 0 12px 32px -8px rgb(31 30 29 / 0.12), 0 1px 3px rgb(31 30 29 / 0.06);
+
+  // Inline code: a lavender plate, its edge, and a deep violet for the
+  // letters, so code is told from a link (the accent) at a glance.
+  --code-bg: #ECE6F6;
+  --code-edge: #D9CEEC;
+  --code-ink: #5B4A8A;
+
+  // The code inks, emaki.lol's.
+  --ink-blue: #286983;
+  --ink-violet: #7A6398;
+  --ink-gold: #8A6A1E;
+  --ink-rose: #A3566F;
+  --ink-teal: #357783;
+  --ink-green: #4C7B58;
+  --ink-red: #B0505F;
+  --ink-gray: #85818F;
+  --ink-plain: #1F1F1F;
+
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --font-ui: 'Maple Mono', ui-monospace, Menlo, monospace;
-  --font-wordmark: Optima, 'Avenir Next', Avenir, sans-serif;
-  // The navbar and the footer, as emaki.lol sets them: the system's sans for
-  // the links and the controls, a code face for the version, a serif for
-  // the copyright.
+
+  // The faces: the words in Raleway, with Roboto for numerals (Raleway's
+  // are not aligned: https://stackoverflow.com/a/68779757/1456821); the
+  // navbar and the footer in the system's sans; Maple Mono for the chips
+  // and the category list (and the words in the template banners); a code
+  // face for the version; a serif for the copyright; Optima for the name.
+  --font-words: "Roboto", "Raleway", sans-serif;
   --font-chrome: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ui: 'Maple Mono', ui-monospace, Menlo, monospace;
   --font-version: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-credit: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-wordmark: Optima, 'Avenir Next', Avenir, sans-serif;
+
+  // The landing page's column: 1152 at most, and in a narrower window the
+  // width less a margin that shrinks with it.
+  --w-page: min(1152px, 100% - clamp(1rem, 8vw, 5rem));
+
   // The navbar's controls sit on the frame in both appearances, so their
   // washes are light on dark throughout.
   --w-bg: rgb(255 255 255 / 0.08);
   --w-bg-hover: rgb(255 255 255 / 0.16);
   --w-border: rgb(255 255 255 / 0.18);
   --w-border-hover: rgb(255 255 255 / 0.3);
-  // The template banners' colors, as the hairline engine draws them.
+
+  // The template banners' colors, as the hairline engine draws them; the
+  // callouts take them too.
   --key-slate: #4489AE;
   --key-ochre: #9E793D;
   --key-mauve: #986EA2;
@@ -66,16 +115,43 @@ $grid-margin-width: 300px !default;
 }
 
 body.quarto-dark {
-  --page: #1A1918;             // emaki.lol's page, and its neutrals after it
+  --page: #1A1918;
   --ink: #F3F1EA;
   --muted: #A09D94;
-  --panel: #232220;            // a step up from the page, as white is from the cream
+  --panel: #222120;
   --panel-2: #2F2E2B;
+  --sheet: #232220;
   --border: #32312E;
   --border-2: #4A4945;
   --frame: #212E3B;            // the slate a step darker, to sit with the dark page
-  --accent-on-frame: #8FE3CF;
+
+  --accent: #18BC9C;
+  --accent-hover: #2CCBAB;
+  --accent-active: #14A88B;
+  --on-accent: #10201C;
+  --link: #3FD0B2;
+  --link-hover: #6ADDC5;
   --wash: rgb(24 188 156 / 0.14);
+  --wash-edge: rgb(24 188 156 / 0.32);
+
+  --pop-bg: #343230;
+  --pop-border: #3B3A37;
+  --shadow-float: 0 12px 32px -8px rgb(0 0 0 / 0.45), 0 1px 3px rgb(0 0 0 / 0.3);
+
+  --code-bg: #2C2838;
+  --code-edge: #3E3752;
+  --code-ink: #CBBFF0;
+
+  --ink-blue: #7FB4D0;
+  --ink-violet: #C4A7E7;
+  --ink-gold: #E9C083;
+  --ink-rose: #E8B0AE;
+  --ink-teal: #9CCFD8;
+  --ink-green: #A3CCA4;
+  --ink-red: #EB8FA6;
+  --ink-gray: #8F8BA0;
+  --ink-plain: #D4D4D4;
+
   --key-slate: #95CDEE;
   --key-ochre: #E2C38E;
   --key-mauve: #DDB8E5;
@@ -84,52 +160,163 @@ body.quarto-dark {
   --key-indigo: #AAB9F3;
 }
 
-/* Typography */
-/* Raleway numbers aren't aligned, so use Roboto for numbers only: */
-/* https://stackoverflow.com/a/68779757/1456821 */
-body {
-  font-family: "Roboto", $font-family-base, sans-serif;
+// ---- The page ----
+// emaki.lol's: the words in the serif, 17 px (16 below 600 wide) on a line
+// of 1.6; six sizes of type; bold at 600; no rule under a heading.
+@media (max-width: 599.98px) {
+  :root { font-size: 16px; }
 }
 
-/* Page background — emaki.lol's: cream in light, warm black in dark. Only the body is recolored;
-   the docked sidebar keeps its own `background: light` panel so it stays
-   visually distinct from the content area. */
 body {
   background-color: var(--page);
-  // Grayscale antialiasing, as emaki.lol has it: macOS draws text thinner
-  // with it, light words on the dark frame most of all.
+  color: var(--ink);
+  font-family: var(--font-words);
+  // Grayscale antialiasing: macOS draws text thinner with it, light words
+  // on the dark frame most of all.
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-div.quarto-post .metadata {
-  font-family: "Roboto", $font-family-base, sans-serif;
+::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-h1, .h1, h2, .h2, h3, .h3 {
-  font-family: "Roboto", $font-family-base, sans-serif;
-  font-weight: 800;
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3 {
+  font-family: var(--font-words);
+  color: var(--ink);
+  line-height: 1.2;
+}
+h1, .h1, h2, .h2, h3, .h3 { font-weight: 800; }
+
+h1, .title { font-size: 2.25rem; }
+
+// Quarto lays its own heading margins down after this sheet, so the words'
+// headings are named under `main.content` to keep their air.
+h2 { font-size: 1.5rem; border-bottom: none; padding-bottom: 0; }
+h3 { font-size: 1.125rem; }
+h4 { font-size: 1rem; }
+main.content {
+  h2 { margin: 3rem 0 0.9rem; }
+  h3 { margin: 2rem 0 0.5rem; }
+  h4 { margin: 1.5rem 0 0.4rem; }
 }
 
-p {
-  margin-bottom: 8px;
+p, ul, ol, table { margin-bottom: 1rem; }
+
+// The soft line between sections: the hairline's color, fading out at both
+// ends. A docs page draws it in the air over each h2 after the first, a
+// little nearer the words before it than the heading after; the landing
+// page between its bands (`.rule`).
+$rule-soft: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+
+body.nav-sidebar main.content > section.level2 + section.level2 {
+  &::before {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: 2.5rem;
+    background: $rule-soft;
+  }
+  > h2:first-child { margin-top: 2.75rem; }
 }
 
-/* Sidebar */
-.sidebar-item-section > .sidebar-item-container > .sidebar-item-text {
-  font-weight: bold;
+// Air between a list's items, in the words alone: the breadcrumb, a
+// tabset's tabs and a listing's pages are lists too.
+main.content :is(ul, ol):not(.breadcrumb):not(.nav):not(.pagination):not(.list) > li + li { margin-top: 0.25rem; }
+
+// A bullet is a hairline, not a dot: a short rule in the muted ink at the
+// first line's middle (half the body's 1.6 line). Lists inside a listing
+// or a tabset's tabs are not words and keep none.
+main.content ul:not(.list):not(.nav):not(.pagination):not(.listing-categories) {
+  list-style: none;
+  padding-left: 1.5rem;
+
+  > li { position: relative; }
+  > li::before {
+    content: "";
+    position: absolute;
+    left: -1.15rem;
+    top: 0.8em;
+    width: 0.65rem;
+    height: 1px;
+    background: var(--muted);
+  }
 }
 
-.sidebar-item-container .active {
-  font-weight: bold !important;
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
+  transition: color 160ms var(--ease), text-decoration-color 160ms var(--ease);
+
+  &:hover, &:focus {
+    color: var(--link-hover);
+    text-decoration-color: currentColor;
+  }
 }
 
-/* Form elements */
+hr {
+  border-color: var(--border);
+  opacity: 1;
+  margin: 2.5rem 0;
+}
+
+blockquote {
+  border-left: 1px solid var(--border);
+  padding-left: 1rem;
+  color: var(--muted);
+}
+
+// Quarto's title block: the page's h1 and, where a page has one, the line
+// under it. As specific as Quarto's `body.nav-sidebar #title-block-header`,
+// which zeroes its margin on the sidebar's pages below 992 wide.
+#title-block-header, body #title-block-header.quarto-title-block {
+  margin-block-end: 1.75rem;
+
+  .title { margin: 0 0 0.5rem; }
+  .subtitle, .description {
+    font-size: 1.2rem;
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0;
+  }
+}
+
+// The breadcrumb over a docs page's title: a quiet label in the chrome's
+// face.
+.quarto-page-breadcrumbs {
+  font-size: 0.8rem;
+
+  // darkly lays the trail on a gray band; it stands on the page.
+  .breadcrumb { margin-bottom: 0.5rem; padding: 0; background: none; }
+  .breadcrumb-item, .breadcrumb-item + .breadcrumb-item::before { color: var(--muted); }
+  a { color: var(--muted); text-decoration: none; &:hover { color: var(--ink); } }
+}
+
+// A page with an empty title (the landing page) leaves an empty title
+// block behind. Take its room back.
+#title-block-header.quarto-title-block:empty { display: none; }
+
+// The content comes in over a moment.
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+#quarto-content { animation: page-in 400ms var(--ease) both; }
+
+// ---- Survey inputs ----
+// The pages that show a question draw Shiny's inputs: a group on the panel
+// in a hairline.
 .form-group {
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   padding: 1rem;
-  background-color: #f9f9f9;
+  background-color: var(--panel);
 }
 
 .form-group > label.control-label {
@@ -142,7 +329,6 @@ p {
   margin-bottom: 0.25rem;
 }
 
-/* Button groups */
 .radio-group-buttons,
 .checkbox-group-buttons {
   display: flex;
@@ -162,12 +348,12 @@ p {
 
 /* Navbar */
 // After pingfan.org's navbar: the frame (surveydown's slate) one height at
-// every width, the links in the chrome's face in the paper colour, dimmed
+// every width, the links in the chrome's face in the paper color, dimmed
 // at rest, and nothing but opacity marks the link you are on. The site's
 // name stands first in the wordmark face, and the pages follow it. At the
 // right, one capsule holds the controls.
 
-// An icon drawn from an SVG mask in the current colour, so it takes the
+// An icon drawn from an SVG mask in the current color, so it takes the
 // frame's paper without a second file per appearance. Tabler's outline
 // icons, as on pingfan.org.
 @mixin glyph($size: 1.25rem) {
@@ -201,7 +387,17 @@ $glyphs: (
 $tile: 30px;
 $tile-glyph: 16px;
 $tool-glyph: 20px;
-$navbar-h: 60px;  // emaki.lol's, at every width
+$navbar-h: 56px;  // emaki.lol's (pingfan.org's), at every width
+
+// Every link in the frame, the navbar's and the footer's, rests a little
+// quiet and comes to full under the pointer, as emaki.lol's do. The tiles
+// and the capsule are buttons and keep their fill.
+$frame-dim: 0.88;
+@mixin frame-link {
+  opacity: $frame-dim;
+  transition: opacity 160ms var(--ease);
+  &:hover, &:focus-visible { opacity: 1; }
+}
 
 // A control tile: the frame's soft fill, a hairline and 8 px corners.
 @mixin frame-tile {
@@ -267,7 +463,10 @@ $navbar-h: 60px;  // emaki.lol's, at every width
   align-items: center;
   gap: 0.55rem;
   margin-right: 0.35rem;
+  @include frame-link;
 }
+// The icon and the name are two links home, so they light as one.
+.navbar .navbar-brand-container:hover .navbar-brand { opacity: 1; }
 .navbar .navbar-logo {
   width: auto;
   height: 34px;
@@ -288,12 +487,10 @@ $navbar-h: 60px;  // emaki.lol's, at every width
   font-size: 0.95rem;
   text-decoration: none;
   border-radius: 6px;
-  opacity: 0.78;
-  transition: opacity 160ms var(--ease), background-color 160ms var(--ease);
+  @include frame-link;
 
-  &:hover, &:focus-visible { opacity: 1; text-decoration: none; }
+  &:hover, &:focus-visible { text-decoration: none; }
   &.active { opacity: 1; }
-  &:active { background-color: var(--w-bg); }
 }
 
 // ---- The controls: one capsule ----
@@ -593,11 +790,9 @@ $seg: 32px;
 // logo, the package's icon and name in the middle, the source at the right
 // as a mark. A grid of three whose ends are one width, so the middle is
 // the window's middle at every width.
-// emaki.lol's height: its 2.25rem on its 17px root, and on its 16px root
-// below 600 wide.
-:root { --footer-h: 38.25px; }
-@media (max-width: 599.98px) { :root { --footer-h: 36px; } }
-$footer-h: var(--footer-h);
+// emaki.lol's height (pingfan.org's), 38.25px at every width: given in
+// pixels, so it holds where the root steps from 17 to 16.
+$footer-h: 38.25px;
 
 body { padding-bottom: $footer-h; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
@@ -645,8 +840,7 @@ body { padding-bottom: $footer-h; }
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-credit);
-  opacity: 0.75;
-  transition: opacity 160ms var(--ease);
+  @include frame-link;
 
   &::before {
     content: "";
@@ -656,7 +850,6 @@ body { padding-bottom: $footer-h; }
     border-radius: 4px;
     background: url("/images/logo-lab.png") center / contain no-repeat;
   }
-  &:hover { opacity: 1; }
 }
 
 // The name, as the navbar sets it, with the icon before it.
@@ -668,7 +861,7 @@ body { padding-bottom: $footer-h; }
   font-size: 1rem;
   letter-spacing: 0.01em;
   color: var(--accent-on-frame) !important;
-  transition: opacity 160ms var(--ease);
+  @include frame-link;
 
   &::before {
     content: "";
@@ -677,7 +870,6 @@ body { padding-bottom: $footer-h; }
     height: 1.25rem;
     background: url("/images/icon-surveydown.png") center / contain no-repeat;
   }
-  &:hover { opacity: 0.85; }
 }
 
 // The source, as a mark alone.
@@ -687,20 +879,17 @@ body { padding-bottom: $footer-h; }
   justify-content: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 6px;
-  opacity: 0.75;
-  transition: opacity 160ms var(--ease), background 160ms var(--ease);
+  @include frame-link;
 
   // emaki.lol's mark at emaki.lol's size.
   &::before { @include glyph(1.1rem); --icon: #{glyph-url(github-mark)}; }
-  &:hover { opacity: 1; background: var(--w-bg); }
 }
 
 // A phone, from where emaki.lol steps down (600): the lab's logo and the
 // name in the middle give way to the icon alone, so the copyright keeps
 // its year and the icon its middle.
-// emaki.lol's root steps to 16px there and its footer is sized in rem, so
-// its sizes are given in pixels here, where the root stays 17px.
+// Its sizes are given in pixels, emaki.lol's on its 16px root there, so they
+// hold whatever the root does.
 @media (max-width: 599.98px) {
   .nav-footer { font-size: 12px; padding: 0 12px !important; }
   .foot-org::before { display: none; }
@@ -783,13 +972,64 @@ body { padding-bottom: $footer-h; }
 
 html.menu-in-play, html.menu-in-play body { overflow-anchor: none; }
 
-/* Layout */
-main.content {
-  padding-bottom: 3em;
+// ---- Icons ----
+// Tabler's outline icons, drawn through a mask (`glyph`), so each takes the
+// color of its place: `.i-<name>` on a pill, a card or a step sets the
+// icon. R's and Quarto's marks are files of their own.
+$glyphs: map-merge($glyphs, (
+  "play": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M7 4v16l13 -8z'/></svg>",
+  "arrow-right": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l14 0'/><path d='M13 18l6 -6'/><path d='M13 6l6 6'/></svg>",
+  "note": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0'/><path d='M12 9h.01'/><path d='M11 12h1v4h1'/></svg>",
+  "tip": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7'/><path d='M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3'/><path d='M9.7 17l4.6 0'/></svg>",
+  "warning": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 9v4'/><path d='M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z'/><path d='M12 16h.01'/></svg>",
+  "important": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12.802 2.165l5.575 2.389c.48 .206 .863 .589 1.07 1.07l2.388 5.574c.22 .512 .22 1.092 0 1.604l-2.389 5.575c-.206 .48 -.589 .863 -1.07 1.07l-5.574 2.388c-.512 .22 -1.092 .22 -1.604 0l-5.575 -2.389a2.036 2.036 0 0 1 -1.07 -1.07l-2.388 -5.574a2.036 2.036 0 0 1 0 -1.604l2.389 -5.575c.206 -.48 .589 -.863 1.07 -1.07l5.574 -2.388a2.036 2.036 0 0 1 1.604 0z'/><path d='M12 8v4'/><path d='M12 16h.01'/></svg>",
+  "caution": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235'/></svg>"
+));
+
+@each $name in play {
+  .i-#{$name} { --icon: #{glyph-url($name)}; }
 }
 
-.sidebar {
-  padding-bottom: 3em;
+/* Layout */
+main.content { padding-bottom: 3em; }
+.sidebar { padding-bottom: 3em; }
+
+// ---- Pills ----
+// A button is a pill with an icon before its word: filled with the accent
+// for the one thing the page is for, quiet for the rest, a hairline and the
+// ink.
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-2);
+  background: transparent;
+  color: var(--ink) !important;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+
+  &[class*="i-"]::before { @include glyph(1.1em); }
+
+  &:hover { background: var(--panel); border-color: var(--muted); }
+  &:active { background: var(--panel-2); }
+
+  &.pill-accent {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent) !important;
+    font-weight: 600;
+
+    &:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    &:active { background: var(--accent-active); border-color: var(--accent-active); }
+  }
 }
 
 /* Package site pills — split button: light icon tile (hard stroke) + solid
@@ -941,42 +1181,257 @@ body.quarto-dark .home-pill {
 }
 body.quarto-dark .home-pill-desc { color: #cfd2cf; }
 
-/* ---- Blog list (.quarto-post): a teal glow under the pointer, and a faint
-   inward press. Resting borders use a translucent teal so they read on both
-   the light (flatly) and dark (darkly) themes. */
-.quarto-post {
-  border: 1.5px solid rgba(24, 188, 156, 0.30);
-  border-radius: 14px;
-  transition: border-color 0.25s ease,
-              box-shadow 0.25s ease,
-              transform 0.12s ease;
+// ---- Keys ----
+// A key is drawn as a key, never as code.
+kbd, .kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.55em;
+  padding: 0 0.45em;
+  font-size: 0.82em;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--panel-2);
+  border: 1px solid var(--border-2);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  box-shadow: none;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
 
-  &:hover {
-    border-color: #18bc9c !important;
-    box-shadow: 0 0 16px 1px rgba(24, 188, 156, 0.22),
-                0 6px 16px rgba(24, 188, 156, 0.16);
+// ---- Code ----
+// Inline code: deep violet on a lavender plate, in its hairline, so it is
+// not taken for a link, which has the accent. The selector is
+// long on purpose: Quarto lays its own `code:not(.sourceCode)` rules down
+// after this sheet, so anything shorter loses the background to its gray.
+html body :not(pre) > code:not(.sourceCode) {
+  color: var(--code-ink);
+  background: var(--code-bg);
+  border: 1px solid var(--code-edge);
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+  font-size: 0.875em;
+}
+// Inline code inside a link takes the link's color and underline, so it
+// still reads as a link.
+html body a > code:not(.sourceCode) { color: inherit; text-decoration: inherit; }
+
+div.sourceCode,
+pre:not(.sourceCode) {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin: 1rem 0 1.25rem;
+}
+div.sourceCode pre.sourceCode { background: transparent; border: 0; margin: 0; }
+
+pre {
+  padding: 0.8rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+// A wide code block scrolls sideways rather than wrapping.
+pre code.sourceCode { white-space: pre; }
+
+// The ink for a block's unhighlighted text. A fence with no language has
+// no `.sourceCode` classes at all, so without this it keeps Bootstrap's
+// near-black and goes unreadable in the dark appearance.
+pre, pre code, pre code.sourceCode { color: var(--ink-plain); }
+
+// Token to ink, emaki.lol's.
+.sourceCode {
+  .kw, .tag                { color: var(--ink-blue); }
+  .cf, .pp, .dv, .bn, .fl, .cn, .at { color: var(--ink-violet); }
+  .st, .ch, .vs, .ss       { color: var(--ink-gold); }
+  .fu, .bu, .sc            { color: var(--ink-rose); }
+  .dt, .ot                 { color: var(--ink-teal); }
+  .co, .cm, .do            { color: var(--ink-gray); font-style: italic; }
+  .va, .op                 { color: var(--ink-plain); }
+  .er, .al                 { color: var(--ink-red); }
+  .wa                      { color: var(--ink-gold); }
+}
+
+// downlit's links to a function's reference keep the code's ink; the
+// underline comes under the pointer.
+pre.sourceCode a, code.sourceCode a {
+  color: inherit;
+  text-decoration: none;
+  &:hover { text-decoration: underline; text-decoration-color: currentColor; }
+}
+
+.code-copy-button {
+  color: var(--muted);
+  &:hover { color: var(--ink); }
+}
+
+// ---- Callouts ----
+// Quarto's callouts, calmed as emaki.lol's tiles are: the panel washed
+// faintly in the kind's color, its hairline the color mixed into the
+// border, radius 12, no bar. The title is a label in the chrome's face, its
+// icon in the color.
+div.callout {
+  --k: var(--key-slate);
+  margin: 1.5rem 0;
+  border: 1px solid color-mix(in oklab, var(--k) 26%, var(--border)) !important;
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--k) 6%, var(--panel));
+  box-shadow: none;
+  overflow: hidden;
+
+  .callout-header {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0.85rem 1.1rem 0 !important;
+    align-items: center;
   }
-  &:active {
-    border-color: #12a589 !important;
-    box-shadow: 0 0 9px 0 rgba(24, 188, 156, 0.18),
-                0 3px 8px rgba(24, 188, 156, 0.16);
-    transform: scale(0.992);
+  .callout-title-container {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: color-mix(in oklab, var(--k) 72%, var(--ink));
+  }
+  .callout-icon-container { display: flex; align-items: center; margin-right: 0.5rem; }
+  // A callout with `icon=false` still has the icon's empty box; it takes
+  // no room, so the title lines up with the words under it.
+  &.no-icon .callout-icon-container { display: none; }
+  .callout-icon::before {
+    @include glyph(1.05rem);
+    background-image: none !important;
+    color: var(--k);
+  }
+  .callout-body-container, .callout-body {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  &.callout-titled .callout-body-container { padding: 0.35rem 1.1rem 0.95rem; }
+  &:not(.callout-titled) .callout-body { padding: 0.9rem 1.1rem; }
+  .callout-body-container > :last-child, .callout-body > :last-child { margin-bottom: 0; }
+  pre, div.sourceCode { background: var(--page); }
+}
+// A callout whose words are meant to be copied (`.copyable`, the suggested
+// citation on About) has a copy button at its top right, as a code block
+// has (js/site.js): the clipboard while the pointer is over the callout, a
+// tick once copied.
+div.callout.copyable { position: relative; }
+.callout-copy-button {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 3;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 160ms var(--ease), color 160ms var(--ease);
+
+  &:hover { color: var(--ink); }
+  &:focus-visible { opacity: 1; }
+}
+div.callout.copyable:hover .callout-copy-button { opacity: 1; }
+@media (hover: none) {
+  .callout-copy-button { opacity: 1; }
+}
+
+$callouts: (note: var(--key-slate), tip: var(--accent), warning: var(--key-ochre), important: var(--key-rose), caution: var(--key-mauve));
+@each $kind, $color in $callouts {
+  div.callout-#{$kind} {
+    --k: #{$color};
+    .callout-icon::before { --icon: #{glyph-url($kind)}; }
   }
 }
 
-// Blog list items: turn the default flex row into a padded card and make the
-// whole card follow the post's title link.
+// ---- Tables ----
+// Hairline rows, the head in the muted ink, no vertical lines, no zebra.
+main.content :is(.table, table):not(.matrix-question) {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-color: var(--ink);
+  border-color: var(--border);
+  font-size: 0.95rem;
+
+  th {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.75rem 0.5rem 0;
+  }
+  td {
+    padding: 0.6rem 0.75rem 0.6rem 0;
+    border-color: var(--border);
+    vertical-align: top;
+  }
+  > thead { border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+}
+
+// ---- Tabsets ----
+// The tabs are labels in the chrome's face on a hairline, the one showing
+// in the ink over a rule in the accent; the panel under them is the page.
+.panel-tabset {
+  .nav-tabs {
+    border-bottom: 1px solid var(--border);
+    gap: 0.25rem;
+  }
+  .nav-tabs .nav-link {
+    margin-bottom: -1px;
+    padding: 0.45rem 0.8rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+
+    &:hover { color: var(--ink); }
+  }
+  .nav-tabs .nav-link.active,
+  .nav-tabs .nav-item.show .nav-link {
+    background: none;
+    color: var(--ink);
+    border-color: transparent;
+    border-bottom-color: var(--accent);
+  }
+  .tab-content {
+    border: 0;
+    padding: 1rem 0 0;
+  }
+}
+
+// ---- Blog list ----
+// A post is a card: the hairline and radius 12 on the page, its edge in the
+// accent under the pointer; a press is a small scale. No shadow. The whole
+// card follows the post's title link.
 .quarto-post {
   position: relative;
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
 
+  &:hover { border-color: var(--accent) !important; }
+  &:active { border-color: var(--accent-active) !important; transform: scale(0.992); }
+
+  .listing-title { font-size: 1.25rem; }
+  .listing-title a { color: var(--ink); text-decoration: none; }
   .listing-title a::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
   }
+  .listing-subtitle, .listing-author, .listing-date, .listing-description, .delink { color: var(--muted); }
+  .metadata { font-family: var(--font-words); font-size: 0.85rem; }
 
   .listing-categories { margin-top: 0.4rem; }
 
@@ -991,6 +1446,161 @@ body.quarto-dark .home-pill-desc { color: #cfd2cf; }
   .thumbnail img { border-radius: 10px; overflow: hidden; }
 }
 
+// ---- The docs menu ----
+// emaki.lol's: the pages in the words' serif in the muted ink, the ink
+// under the pointer; the page showing in the accent's deep shade with a
+// short rounded bar in the accent at its row's left; a group's label in
+// small spaced capitals in the chrome's face, a shade lighter than the
+// pages, with a hairline over it. A group still folds from its label or
+// its arrow.
+#quarto-sidebar {
+  background: transparent !important;
+  border: 0 !important;
+
+  .sidebar-item { margin: 0; }
+  .sidebar-item-container { position: relative; align-items: center; }
+  .sidebar-link, .sidebar-item-text {
+    display: block;
+    position: relative;
+    font-family: var(--font-words);
+    font-size: 0.95rem;
+    font-weight: 400 !important;
+    line-height: 1.3;
+    color: var(--muted);
+    padding: 0.35rem 0 0.35rem 0.9rem;
+    text-decoration: none;
+    transition: color 160ms var(--ease);
+
+    &:hover { color: var(--ink); }
+    &.active { color: var(--link); }
+    &.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 56%;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+  }
+  .sidebar-link .menu-text { font-weight: 400 !important; }
+
+  .sidebar-item-section {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+
+    > .sidebar-item-container > .sidebar-item-text {
+      font-size: 0.66rem;
+      font-weight: 500 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: color-mix(in oklab, var(--muted) 72%, var(--page));
+      padding: 0.35rem 0 0.25rem 0.9rem;
+      user-select: none;
+
+      .menu-text { font-weight: 500 !important; }
+      &:hover { color: var(--muted); }
+    }
+    > .sidebar-item-container > .sidebar-item-toggle {
+      color: color-mix(in oklab, var(--muted) 72%, var(--page));
+      padding: 0 0.25rem;
+      font-size: 0.7rem;
+      &:hover { color: var(--muted); }
+    }
+    > ul.sidebar-section { padding-left: 0; margin: 0; }
+  }
+}
+
+// ---- Table of contents ----
+.sidebar nav[role="doc-toc"] {
+  font-family: var(--font-words);
+  font-size: 0.9rem;
+
+  > h2#toc-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+    display: block;
+  }
+
+  // From the id: Quarto's own colors for these are as specific as a class
+  // chain can be, and come after this sheet; the entry showing is marked
+  // `!important` there, so here too.
+  &#TOC ul a {
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 1px solid var(--border);
+    padding: 0.2rem 0 0.2rem 0.85rem;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease);
+
+    &:hover { color: var(--ink); }
+    &.active {
+      color: var(--ink) !important;
+      border-left-color: var(--accent);
+    }
+  }
+}
+
+.anchorjs-link {
+  color: var(--muted) !important;
+  text-decoration: none !important;
+  &:hover { color: var(--link) !important; }
+}
+
+// ---- Page navigation ----
+// The way on at a docs page's foot: the page before at the left, the one
+// after at the right, under a hairline, each a quiet word with an arrow.
+.page-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+
+  .nav-page { margin: 0; }
+  .nav-page-next { margin-left: auto; text-align: right; }
+  .bi { display: none; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 160ms var(--ease);
+
+    &:hover { color: var(--ink); }
+    &::before, &::after {
+      @include glyph(1rem);
+      --icon: #{glyph-url(arrow-right)};
+    }
+    &::before { transform: rotate(180deg); }
+  }
+  .nav-page-previous a::after, .nav-page-next a::before { display: none; }
+}
+
+// Back to top sits on the page, so it takes the page's own ink.
+#quarto-back-to-top {
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+  &:hover { color: var(--ink); border-color: var(--muted); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quarto-content { animation: none; }
+}
+
 // ---- The template grid ----
 // After the research grid of pingfan.org: a card is the panel's ground in
 // a hairline, radius 12, its banner on top edge to edge. The banner carries
@@ -1001,7 +1611,7 @@ body.quarto-dark .home-pill-desc { color: #cfd2cf; }
 .quarto-grid-item.card {
   --bs-card-spacer-y: 0.6rem;
   --bs-card-spacer-x: 0.8rem;
-  --bs-card-bg: var(--panel);
+  --bs-card-bg: var(--sheet);
   --bs-card-border-color: var(--border);
   --bs-card-border-radius: 12px;
   --bs-card-inner-border-radius: 11px;
@@ -1178,37 +1788,12 @@ $template-banners: (
   mask: url(/images/icon-window.svg) center / contain no-repeat;
 }
 
-/* Images */
+// ---- Images ----
 .image-with-border {
-  border: 2px solid #ddd;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   width: 100%;
   display: block;
   margin-top: 1em;
   margin-bottom: 1em;
 }
-
-/* Panel tabsets — the active tab defaults to pure white (light) / pure black
-   (dark), which clashes with the cream or warm black page background. Recolor the active
-   tab and its border so it blends into the themed background instead of
-   standing out as a stark white or black block. */
-.panel-tabset .nav-tabs .nav-link.active,
-.panel-tabset .nav-tabs .nav-item.show .nav-link {
-  background-color: var(--page);
-  border-color: var(--border) var(--border) var(--page);
-}
-
-body.quarto-dark .panel-tabset .nav-tabs .nav-link.active,
-body.quarto-dark .panel-tabset .nav-tabs .nav-item.show .nav-link {
-  background-color: var(--page);
-  border-color: var(--border) var(--border) var(--page);
-}
-
-/* Code blocks — the default light-gray fill reads cool and washed-out against
-   the warm cream page background. Recolor to a warm off-cream tint so code
-   blocks harmonize with the beige body. Light theme only; dark is unchanged. */
-body:not(.quarto-dark) div.sourceCode,
-body:not(.quarto-dark) pre.sourceCode,
-body:not(.quarto-dark) pre:not(.sourceCode) {
-  background-color: #F0EEE2;
-}
-

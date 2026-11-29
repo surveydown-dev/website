@@ -15,25 +15,32 @@ project:
 
 website:
   title: surveydown.org
+  # The fallback description for a page that has none of its own, in its
+  # search result and its link preview.
+  description: "surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL."
   llms-txt: true
+  # The link preview's picture for a page with none of its own (a post or a
+  # template has its banner), for Open Graph and the Twitter card alike;
+  # Quarto reads its size from the file.
   image: images/banner.png
   favicon: images/logo-surveydown.ico
-  site-url: https://www.surveydown.org
-  repo-url: https://github.com/surveydown/website
+  # The host the site is served from: www redirects to it, and a preview's
+  # image URL must not be a redirect.
+  site-url: https://surveydown.org
+  repo-url: https://github.com/surveydown-dev/website
   back-to-top-navigation: true
+  # The way to the page before and the page after, at the foot of each
+  # docs and template page, in the sidebar's order.
+  page-navigation: true
   open-graph:
-    locale: es_ES
-    image: images/banner.png
-    site-name: https://surveydown.org
+    locale: en_US
+    site-name: surveydown
   google-analytics:
     tracking-id: "G-69VF2EDH9X"
   twitter-card:
     creator: "@johnhelveston"
     site: "@johnhelveston"
-    image: images/banner.png
     card-style: summary_large_image
-    image-width: 1376
-    image-height: 768
   # One line, fixed at the window's foot, after emaki.lol: the lab at the
   # left with its logo (js/site.js writes the current year), the icon and
   # the name in the middle, the source at the right as a mark. The icons
@@ -86,8 +93,7 @@ website:
 
   sidebar:
     - title: "Docs"
-      style: "docked"
-      background: light
+      style: "floating"
       contents:
         - text: "Docs"
           href: docs.qmd
@@ -159,8 +165,7 @@ website:
               href: docs/tips.qmd
 
     - title: "Templates"
-      style: "docked"
-      background: light
+      style: "floating"
       contents:
         - text: "Templates"
           href: templates.qmd
@@ -224,6 +229,14 @@ format:
       dark: [darkly, css/theme.scss]
     # The appearance follows the system; the toggle in the navbar pins one.
     respect-user-color-scheme: true
+    # After emaki.lol's page: the docs menu at the left, the words in the
+    # middle, and 28 between them; the table of contents a little wider
+    # (240), so short entries in Raleway stay on one line.
+    grid:
+      sidebar-width: 220px
+      body-width: 804px
+      margin-width: 240px
+      gutter-width: 28px
     anchor-sections: true
     smooth-scroll: true
     link-external-newwindow: true
@@ -245,3 +258,4 @@ knitr:
 fig-retina: 3
 toc-location: right
 toc: true
+toc-title: "On this page"

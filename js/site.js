@@ -55,6 +55,50 @@
   }
 })();
 
+// ---- Copyable callouts ----
+// A callout marked `.copyable` (the suggested citation on About) gets a copy
+// button at its top right, as a code block has: it copies the callout's
+// words, flashes a tick and says "Copied!" as Quarto's own button does.
+// Quarto's script answers every `.code-copy-button` and looks for code
+// beside it, so this button has a class of its own.
+(function () {
+  document.querySelectorAll('.callout.copyable').forEach(function (callout) {
+    var body = callout.querySelector('.callout-body-container') || callout.querySelector('.callout-body');
+    if (!body) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'callout-copy-button';
+    button.title = 'Copy to Clipboard';
+    button.setAttribute('aria-label', 'Copy to Clipboard');
+    button.innerHTML = '<i class="bi bi-clipboard"></i>';
+    button.addEventListener('click', function () {
+      var text = body.innerText.trim();
+      var done = function () {
+        button.blur();
+        button.innerHTML = '<i class="bi bi-check2"></i>';
+        var tip = window.bootstrap ? new bootstrap.Tooltip(button, { title: 'Copied!', trigger: 'manual', placement: 'left', customClass: 'code-copy-button-tooltip', offset: [0, -8] }) : null;
+        if (tip) tip.show();
+        setTimeout(function () {
+          if (tip) tip.dispose();
+          button.innerHTML = '<i class="bi bi-clipboard"></i>';
+        }, 1000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+        done();
+      }
+    });
+    callout.appendChild(button);
+  });
+})();
+
 // ---- Navbar Section Highlighting ----
 // Quarto marks the navbar link active only for its own page. On a page under
 // /<section>/ (a template, a doc, a post), the link to <section>.html is

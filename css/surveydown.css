@@ -1,5 +1,6 @@
-/* Import Raleway font */
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,800;1,400;1,800&display=swap');
+/* The question widgets as a survey draws them, for the docs pages that
+   show live questions. Scoped to the widgets: the page around them keeps
+   the site's own layout and type. */
 
 /* Root variables */
 :root {
@@ -9,22 +10,8 @@
   --progress-color: color-mix(in srgb, var(--theme-color) 80%, transparent);
 }
 
-/* Layout */
-
-.container-fluid .content {
-  max-width: 800px;
-  margin: 0 auto !important;
-  padding: 0 0 5px !important;
-}
-
 /* Typography */
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6 {
-  margin-top: 0.5rem !important;
-  margin-bottom: 0.5rem !important;
-}
-
-p, .form-group, .control-label {
+.form-group, .control-label {
   margin-bottom: 0.5rem;
 }
 
@@ -186,13 +173,8 @@ p, .form-group, .control-label {
   background-color: var(--theme-color);
 }
 
-/* Links */
-a:hover {
-  color: color-mix(in srgb, var(--theme-color) 80%, black);
-}
-
 /* Utility classes */
-p:last-child,
+.form-group p:last-child,
 .form-group:last-child {
   margin-bottom: 0;
 }
@@ -231,7 +213,7 @@ p:last-child,
     vertical-align: middle;
 }
 
-.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+.matrix-question>tbody>tr>td, .matrix-question>tbody>tr>th, .matrix-question>tfoot>tr>td, .matrix-question>tfoot>tr>th, .matrix-question>thead>tr>td, .matrix-question>thead>tr>th {
   vertical-align: middle;
   padding: 4px;
 }
@@ -242,7 +224,7 @@ p:last-child,
     font-size: 18px;
 }
 
-.table {
+.matrix-question {
   --bs-table-striped-bg: #f9f9f9;
 }
 

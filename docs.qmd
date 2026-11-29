@@ -39,7 +39,8 @@ sidebar <- yaml::yaml.load(yml)$website$sidebar
 docs <- Filter(function(s) identical(s$title, "Docs"), sidebar)[[1]]
 
 cards <- lapply(Filter(function(x) !is.null(x$section), docs$contents), function(s) {
-  info <- sections[[s$section]] %||% c("journal-text", "")
+  info <- sections[[s$section]]
+  if (is.null(info)) info <- c("journal-text", "")
   tags$a(
     class = "docs-card", href = sub("\\.qmd$", ".html", s$contents[[1]]$href),
     tags$span(class = "docs-card-title", tags$i(class = paste0("bi bi-", info[1])), s$section),

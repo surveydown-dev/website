@@ -66,6 +66,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../docs/reactivity.html" rel="next">
+<link href="../docs/accessing-values.html" rel="prev">
 <link href="../images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -79,11 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-248646eeb3885ec7ad95b1750a920e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -117,15 +117,15 @@ gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
 <meta property="og:title" content="Conditional Logic – surveydown.org">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://www.surveydown.org/images/banner.png">
-<meta property="og:site_name" content="https://surveydown.org">
-<meta property="og:locale" content="es_ES">
+<meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:site_name" content="surveydown">
+<meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Conditional Logic – surveydown.org">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://www.surveydown.org/images/banner.png">
+<meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -710,8 +710,7 @@ Note
 </center>
 <p><br></p>
 <p>To implement this, you first need to define each of the pages in your <strong>survey.qmd</strong> file, like this (on page 1 I’m using <code>sd_output</code> to display the randomly chosen value, A or B, which we’ll define in the <code>server</code> function below):</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>--- page1</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>--- page1</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>This is page 1</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -744,7 +743,6 @@ Note
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="fu">sd_close</span>()</span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <p>Then in the server function in the <strong>app.R</strong> file, you can randomly generate a value to determine which of the page 2 version you’ll use (A or B), then condition on that value to display <code>page2a</code> or <code>page2b</code> using the <code>sd_show_if()</code> function, like this:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
@@ -1571,7 +1569,17 @@ Note
   });
   </script><script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
-  </script>
+  </script><nav class="page-navigation" aria-label="Page"><div class="nav-page nav-page-previous">
+      <a href="../docs/accessing-values.html" class="pagination-link" aria-label="Accessing Question Values">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Accessing Question Values</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../docs/reactivity.html" class="pagination-link" aria-label="Reactivity">
+        <span class="nav-page-text">Reactivity</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer">
     <div class="nav-footer-left">

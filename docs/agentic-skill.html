@@ -71,6 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../docs/sdstudio.html" rel="next">
+<link href="../docs/security.html" rel="prev">
 <link href="../images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -84,11 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-248646eeb3885ec7ad95b1750a920e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -129,15 +129,15 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="Agentic Skill – surveydown.org">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://www.surveydown.org/images/banner.png">
-<meta property="og:site_name" content="https://surveydown.org">
-<meta property="og:locale" content="es_ES">
+<meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:site_name" content="surveydown">
+<meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Agentic Skill – surveydown.org">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://www.surveydown.org/images/banner.png">
+<meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -649,7 +649,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </header>
 
 
-<p>The <a href="https://github.com/surveydown-dev/surveydown-skill"><strong>surveydown-skill</strong></a> is an agentic skill that teaches an AI coding agent (like <a href="https://www.anthropic.com/claude-code">Claude Code</a>) how to work with surveydown surveys end to end. Instead of explaining surveydown’s syntax, hosts, and settings to your agent every time, you install the skill once and it knows how to author, host, and demo a survey on its own.</p>
+<p>The <a href="https://github.com/surveydown-dev/surveydown-skill"><strong>surveydown-skill</strong></a> is an agentic skill that teaches an AI coding agent (like <a href="https://www.anthropic.com/claude-code" class="tool"><span class="glyph glyph-claude" aria-hidden="true"></span>Claude Code</a>) how to work with surveydown surveys end to end. Instead of explaining surveydown’s syntax, hosts, and settings to your agent every time, you install the skill once and it knows how to author, host, and demo a survey on its own.</p>
 <p>We have implemented the skill to become compatible with Claude Code. If you use Claude Code, you can follow the installation instructions and use it right away. If you use other agents, such as CodeX or Gemini, it is also not hard to convert the skill to make it compatible with those agents.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -668,7 +668,7 @@ Note
 <h2 class="anchored" data-anchor-id="installation">Installation</h2>
 <section id="claude-code" class="level3">
 <h3 class="anchored" data-anchor-id="claude-code">Claude Code</h3>
-<p>The skill installs into <a href="https://www.anthropic.com/claude-code">Claude Code</a> with a single command:</p>
+<p>The skill installs into <a href="https://www.anthropic.com/claude-code" class="tool"><span class="glyph glyph-claude" aria-hidden="true"></span>Claude Code</a> with a single command:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> skills add surveydown-dev/surveydown-skill <span class="at">-a</span> claude-code <span class="at">-g</span> <span class="at">-y</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>This installs the skill globally to <code>~/.claude/skills/</code>, which can be used in any of your new Claude Code sessions. Re-running the same command pulls the latest version.</p>
 <p>To uninstall, run this command:</p>
@@ -919,7 +919,7 @@ body.quarto-dark .skp-text code { background: rgba(24, 188, 156, 0.18); color: #
 </section>
 <section id="connect-a-database" class="level2">
 <h2 class="anchored" data-anchor-id="connect-a-database">Connect a database</h2>
-<p>By default a new survey writes responses to a local CSV, which is fine for testing but lost when the app restarts. This section switches the survey to a durable <strong>PostgreSQL</strong> database (the docs recommend <a href="https://supabase.com">Supabase</a> as a free option) so responses are collected for real.</p>
+<p>By default a new survey writes responses to a local CSV, which is fine for testing but lost when the app restarts. This section switches the survey to a durable <strong>PostgreSQL</strong> database (the docs recommend <a href="https://supabase.com" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> as a free option) so responses are collected for real.</p>
 <p>The agent locates your survey, asks whether you already have database credentials, and if not, walks you through creating a free Supabase project. It then writes the six <code>SD_*</code> credentials into a git-ignored <code>.env</code> file (via <code>sd_db_config()</code>), confirms <code>app.R</code> calls <code>sd_db_connect()</code>, flips the survey’s setting to <code>mode: database</code>, and verifies the connection. Credentials stay in the local <code>.env</code> and are never committed or pasted into the chat.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1603,6 +1603,18 @@ Tip
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../docs/security.html" class="pagination-link" aria-label="Security">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Security</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../docs/sdstudio.html" class="pagination-link" aria-label="sdstudio package">
+        <span class="nav-page-text">sdstudio package</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

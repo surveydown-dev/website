@@ -1823,6 +1823,8 @@
   // scene, the block stands in the corner `words` names ("nw", "ne", "sw",
   // "se"), `inset` in from it, and reads from the right in an east corner.
   var TOP_SIZES = [112, 96, 84], SCENE_SIZES = [136, 120, 108, 96];
+  // A title with small words (a lead over it, a sub after it) is set at 0.9 of its sizes, and the lead at 0.66 of its size and the sub at 0.7, so the two sizes read as one name without a jump between them.
+  var PAIR = 0.9, LEAD = 0.66, SUB = 0.7;
   function words(spec, g, G) {
     var top = G.words === "top", scene = G.words === "scene", corner = scene ? spec.words || "nw" : "", east = corner.charAt(1) === "e", inset = spec.inset || [0, 0];
     var s = "", lines = top ? [spec.title.join(" ")] : spec.title, mark = spec.mark, end = east ? ' text-anchor="end"' : "";
@@ -1849,7 +1851,9 @@
       s += '<g class="t-lang">' + FIG[spec.lang]({ w: LG, h: LG }, { key: true }, tone({ key: true }), {}) + "</g>";
     }
     g.innerHTML = s;
-    var titles = g.querySelectorAll(".t-title"), sizes = top ? TOP_SIZES : scene ? SCENE_SIZES : SIZES, size = sizes[sizes.length - 1];
+    var titles = g.querySelectorAll(".t-title"), sizes = top ? TOP_SIZES : scene ? SCENE_SIZES : SIZES;
+    if (spec.lead || spec.sub) sizes = sizes.map(function (z) { return Math.round(z * PAIR); });
+    var size = sizes[sizes.length - 1];
     var tx = top ? COL_X + (mark ? 150 : 0) : G.words === "right" ? 736 : east ? G.W - COL_X - inset[0] : COL_X + inset[0];
     var room = top ? G.W - COL_X - tx : spec.room || (scene ? 600 : COL_W);
     // On top, the chip stands after the title, in the same line's room.
@@ -1862,19 +1866,17 @@
     var sub = g.querySelector(".t-sub");
     for (var i = 0; i < sizes.length; i++) {
       var fits = true, sw = 0;
-      if (top && sub) { sub.style.fontSize = Math.round(sizes[i] * 0.6) + "px"; sw = sub.getComputedTextLength() + Math.round(sizes[i] * 0.22); }
+      if (top && sub) { sub.style.fontSize = Math.round(sizes[i] * SUB) + "px"; sw = sub.getComputedTextLength() + Math.round(sizes[i] * 0.22); }
       [].forEach.call(titles, function (t) { t.setAttribute("font-size", sizes[i]); if (t.getComputedTextLength() + sw > room) fits = false; });
       if (fits) { size = sizes[i]; break; }
     }
     [].forEach.call(titles, function (t) { t.setAttribute("font-size", size); t.setAttribute("x", tx + (east ? 5 : -5)); });
     var lead = g.querySelector(".t-lead"), tt = g.querySelector(".t-tag"), r = g.querySelector(".tag"), w = g.querySelector(".t-what"), tw = tt ? tt.getComputedTextLength() : 0;
     if (lead) lead.setAttribute("x", tx);
-    // Beside a stage or in a scene the lead is half the title's size, so the
-    // two read as one name, and less only where it would not fit its room;
-    // never under 52.
+    // Beside a stage or in a scene the lead takes its share of the title's size, and less only where it would not fit its room; never under 52.
     var ls = 52;
     if (lead && !top) {
-      ls = Math.max(52, Math.round(size * 0.5));
+      ls = Math.max(52, Math.round(size * LEAD));
       lead.style.fontSize = ls + "px";
       var ll = lead.getComputedTextLength();
       if (ll > room) { ls = Math.max(52, Math.floor(ls * room / ll)); lead.style.fontSize = ls + "px"; }
@@ -1882,10 +1884,15 @@
     if (top) {
       // One line, its middle on the mark's.
       var base = spec.lead ? 190 : 120 + Math.round(size * 0.34);
-      if (lead) lead.setAttribute("y", 96);
+      if (lead) {
+        // The lead's foot a little over the title's capitals.
+        ls = Math.max(52, Math.round(size * LEAD));
+        lead.style.fontSize = ls + "px";
+        lead.setAttribute("y", base - Math.round(size * 0.74) - Math.round(ls * 0.24));
+      }
       titles[0].setAttribute("y", base);
       if (sub) {
-        sub.style.fontSize = Math.round(size * 0.6) + "px";
+        sub.style.fontSize = Math.round(size * SUB) + "px";
         sub.setAttribute("x", tx + titles[0].getComputedTextLength() + Math.round(size * 0.22)); sub.setAttribute("y", base);
       }
       var cx = tx + titles[0].getComputedTextLength() + (TAG > 28 ? 36 : 30), cy = base - Math.round(size * 0.3);
@@ -1898,7 +1905,7 @@
     }
     var ss = 0;
     if (sub) {
-      ss = Math.max(52, Math.round(size * 0.6));
+      ss = Math.max(52, Math.round(size * SUB));
       sub.style.fontSize = ss + "px";
       var sl = sub.getComputedTextLength();
       if (sl > room) { ss = Math.max(52, Math.floor(ss * room / sl)); sub.style.fontSize = ss + "px"; }
@@ -1955,8 +1962,9 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // A listing's card has a link stretched over the whole of it, so the
     // pointer is heard on the card, never on the image's own link (which
-    // lies under the stretched one and hears nothing); the image answers
-    // only while the pointer is over it.
+    // lies under the stretched one and hears nothing). Anywhere on the card
+    // the image opens and runs; its parts follow the pointer only while the
+    // pointer is over the image itself.
     var card = holder.closest(".quarto-post, .quarto-grid-item, .card") || holder.closest("a") || holder;
     // Three springs (where the pointer is, twice, and how far the image is
     // open to it) and a pendulum: what hangs from a peg swings as the image
@@ -1985,8 +1993,8 @@
       var over = e && b.width && e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
       toWind = over ? (e.clientX - b.left) / b.width * 2 - 1 : 0;
       toLift = over ? (e.clientY - b.top) / b.height * 2 - 1 : 0;
-      toOpen = over ? 1 : 0;
-      bn.root.classList.toggle("on", !!over);
+      toOpen = e ? 1 : 0;
+      bn.root.classList.toggle("on", !!e);
       if (frame === null) frame = requestAnimationFrame(step);
     }
     if (window.matchMedia("(hover: none), (pointer: coarse)").matches) {

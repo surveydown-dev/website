@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../docs/security.html" rel="next">
+<link href="../docs/deployment.html" rel="prev">
 <link href="../images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -49,11 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-248646eeb3885ec7ad95b1750a920e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,15 +94,15 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="Performance – surveydown.org">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://www.surveydown.org/images/banner.png">
-<meta property="og:site_name" content="https://surveydown.org">
-<meta property="og:locale" content="es_ES">
+<meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:site_name" content="surveydown">
+<meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Performance – surveydown.org">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://www.surveydown.org/images/banner.png">
+<meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -618,7 +618,7 @@ Warning
 </div>
 <section id="hosting" class="level2">
 <h2 class="anchored" data-anchor-id="hosting">Hosting</h2>
-<p>We recommend using <a href="https://shinyapps.io/">shinyapps.io</a> to host your survey as it is designed to work with Shiny Apps. The platform offers a free tier that should work well for most simple surveys. However, more complex surveys may require paid plans to achieve better performance.</p>
+<p>We recommend using <a href="https://shinyapps.io/" class="tool"><span class="glyph glyph-posit" aria-hidden="true"></span>shinyapps.io</a> to host your survey as it is designed to work with Shiny Apps. The platform offers a free tier that should work well for most simple surveys. However, more complex surveys may require paid plans to achieve better performance.</p>
 <p>One thing you can do to improve the performance is to <strong>max out the memory</strong> settings for your app in the “settings” tab in your app dashboard. It should look something like this:</p>
 <center>
 <img src="../images/shinyapps-ram.png" width="100%">
@@ -630,7 +630,7 @@ Warning
 </section>
 <section id="database" class="level2">
 <h2 class="anchored" data-anchor-id="database">Database</h2>
-<p>The surveydown package is designed to work with any PostgreSQL database, but we recommend using <a href="https://supabase.com/">Supabase</a> to store your survey responses as it is a fast, reliable, and scalable PostgreSQL database. Like <a href="https://shinyapps.io/">shinyapps.io</a>, <a href="https://supabase.com/">Supabase</a> offers a free tier that should work well for most simple surveys, but a paid plan may be needed if you expect to have a large number of concurrent respondents.</p>
+<p>The surveydown package is designed to work with any PostgreSQL database, but we recommend using <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> to store your survey responses as it is a fast, reliable, and scalable PostgreSQL database. Like <a href="https://shinyapps.io/" class="tool"><span class="glyph glyph-posit" aria-hidden="true"></span>shinyapps.io</a>, <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> offers a free tier that should work well for most simple surveys, but a paid plan may be needed if you expect to have a large number of concurrent respondents.</p>
 <p>The free tier allows for 20 concurrent database connections, but since surveydown uses a pooled connection to the database, this limit not directly translate to a hard limit of 20 concurrent respondents.</p>
 </section>
 <section id="fielding-options" class="level2">
@@ -1199,6 +1199,18 @@ Warning
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../docs/deployment.html" class="pagination-link" aria-label="Deployment">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Deployment</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../docs/security.html" class="pagination-link" aria-label="Security">
+        <span class="nav-page-text">Security</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

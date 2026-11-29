@@ -66,7 +66,11 @@ The 3 options below support markdown:
 
 \
 
-*Option A* **Option B** ***Option C***
+*Option A*
+
+**Option B**
+
+***Option C***
 
 \*
 
@@ -124,11 +128,15 @@ A sample survey question using `mc_buttons`
 ![](https://raw.githubusercontent.com/surveydown-dev/template_conjoint_buttons/main/images/fuji.jpg)\
 **Type**: Fuji\
 **Price**: \$ 2 / lb\
-**Freshness**: Average **Option 2**\
+**Freshness**: Average
+
+**Option 2**\
 ![](https://raw.githubusercontent.com/surveydown-dev/template_conjoint_buttons/main/images/pinkLady.jpg)\
 **Type**: Pink Lady\
 **Price**: \$ 1.5 / lb\
-**Freshness**: Excellent **Option 3**\
+**Freshness**: Excellent
+
+**Option 3**\
 ![](https://raw.githubusercontent.com/surveydown-dev/template_conjoint_buttons/main/images/honeycrisp.jpg)\
 **Type**: Honeycrisp\
 **Price**: \$ 2 / lb\

@@ -82,11 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="../../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-248646eeb3885ec7ad95b1750a920e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -119,17 +117,17 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
-<script src="../../site_libs/sw-buttons-group-0.9.1/buttons-group.js"></script><link rel="stylesheet" href="../../css/surveydown.css">
+<script src="../../site_libs/sw-buttons-group-0.9.1/buttons-group.js"></script>
 <meta property="og:title" content="Choice-based conjoint surveys in R with surveydown – surveydown.org">
 <meta property="og:description" content="A how-to guide for using R to design and implement choice-based conjoint surveys using the surveydown R package">
-<meta property="og:image" content="https://www.surveydown.org/blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png">
-<meta property="og:site_name" content="https://surveydown.org">
-<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://surveydown.org/blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png">
+<meta property="og:site_name" content="surveydown">
+<meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="427">
 <meta property="og:image:width" content="640">
 <meta name="twitter:title" content="Choice-based conjoint surveys in R with surveydown – surveydown.org">
 <meta name="twitter:description" content="A how-to guide for using R to design and implement choice-based conjoint surveys using the surveydown R package">
-<meta name="twitter:image" content="https://www.surveydown.org/blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png">
+<meta name="twitter:image" content="https://surveydown.org/blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -448,7 +446,7 @@ Important
 <p><strong>This post was updated on 2026-10-07 to match the latest package version</strong></p>
 </div>
 </div>
-<p>Because <a href="https://surveydown.org/">surveydown</a> surveys run as a shiny app, you can include custom logic in the background by writing some <i class="fa-brands fa-r-project" aria-label="r-project"></i> code in your server. In this post, I’m going to show you one approach for using surveydown to create a particular type of complex survey: a <strong>choice-based conjoint survey</strong>.</p>
+<p>Because <a href="https://surveydown.org/">surveydown</a> surveys run as a shiny app, you can include custom logic in the background by writing some <span class="glyph glyph-r" role="img" aria-label="R">R</span> code in your server. In this post, I’m going to show you one approach for using surveydown to create a particular type of complex survey: a <strong>choice-based conjoint survey</strong>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -468,9 +466,9 @@ Note
 <p>If you’ve never used surveydown before, take a look at the <a href="https://surveydown.org/docs/getting-started.html">Getting Started</a> page to get a quick introduction to the package and how to use it to make a survey.</p>
 <p>The basic concept is this:</p>
 <ol type="1">
-<li>Design your survey as a <a href="https://quarto.org/">Quarto</a> document using markdown and R code.</li>
-<li>Convert your survey into a <a href="https://shiny.posit.co/">Shiny</a> app that can be hosted online and sent to respondents.</li>
-<li>Store your survey responses in a <a href="https://supabase.com/">Supabase</a> database.</li>
+<li>Design your survey as a <a href="https://quarto.org/" class="tool"><span class="glyph glyph-quarto" aria-hidden="true"></span>Quarto</a> document using markdown and R code.</li>
+<li>Convert your survey into a <a href="https://shiny.posit.co/" class="tool"><span class="glyph glyph-shiny" aria-hidden="true"></span>Shiny</a> app that can be hosted online and sent to respondents.</li>
+<li>Store your survey responses in a <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> database.</li>
 </ol></section><section id="getting-started" class="level2"><h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
 <p>For this post, we recommend starting from the demo survey available <a href="https://surveydown.org/templates/conjoint_buttons.html">here</a>. It provides an already working survey that you can modify to the needs of your conjoint survey.</p>
 <p>The demo repo has a lot of files in it, but the main files defining the survey itself are:</p>
@@ -608,9 +606,21 @@ Note
 </label>
 <br><div id="cbc_q1" class="radio-group-buttons">
 <div aria-labelledby="cbc_q1-label" class="btn-group btn-group-container-sw" data-toggle="buttons" role="group">
-<input type="radio" autocomplete="off" id="cbc_q11" name="cbc_q1" value="option_1" class="btn-check"><label class="btn radiobtn btn-outline-primary" for="cbc_q11"><strong>Option 1</strong><br><img src="images/honeycrisp.jpg" width="100"><br><strong>Type</strong>: Honeycrisp<br><strong>Price</strong>: $ 1 / lb<br><strong>Freshness</strong>: Average</label>
-<input type="radio" autocomplete="off" id="cbc_q12" name="cbc_q1" value="option_2" class="btn-check"><label class="btn radiobtn btn-outline-primary" for="cbc_q12"><strong>Option 2</strong><br><img src="images/fuji.jpg" width="100"><br><strong>Type</strong>: Fuji<br><strong>Price</strong>: $ 3 / lb<br><strong>Freshness</strong>: Excellent</label>
-<input type="radio" autocomplete="off" id="cbc_q13" name="cbc_q1" value="option_3" class="btn-check"><label class="btn radiobtn btn-outline-primary" for="cbc_q13"><strong>Option 3</strong><br><img src="images/redDelicious.jpg" width="100"><br><strong>Type</strong>: Red Delicious<br><strong>Price</strong>: $ 2.5 / lb<br><strong>Freshness</strong>: Average</label>
+<div class="btn-group btn-group-toggle" role="group">
+<button class="btn radiobtn btn-default">
+<input type="radio" autocomplete="off" name="cbc_q1" value="option_1"><strong>Option 1</strong><br><img src="images/honeycrisp.jpg" width="100"><br><strong>Type</strong>: Honeycrisp<br><strong>Price</strong>: $ 1 / lb<br><strong>Freshness</strong>: Average
+</button>
+</div>
+<div class="btn-group btn-group-toggle" role="group">
+<button class="btn radiobtn btn-default">
+<input type="radio" autocomplete="off" name="cbc_q1" value="option_2"><strong>Option 2</strong><br><img src="images/fuji.jpg" width="100"><br><strong>Type</strong>: Fuji<br><strong>Price</strong>: $ 3 / lb<br><strong>Freshness</strong>: Excellent
+</button>
+</div>
+<div class="btn-group btn-group-toggle" role="group">
+<button class="btn radiobtn btn-default">
+<input type="radio" autocomplete="off" name="cbc_q1" value="option_3"><strong>Option 3</strong><br><img src="images/redDelicious.jpg" width="100"><br><strong>Type</strong>: Red Delicious<br><strong>Price</strong>: $ 2.5 / lb<br><strong>Freshness</strong>: Average
+</button>
+</div>
 </div>
 </div>
 </div>
@@ -674,9 +684,24 @@ Note
 </label>
 <br><div id="cbc_q1" class="radio-group-buttons">
 <div aria-labelledby="cbc_q1-label" class="btn-group btn-group-container-sw" data-toggle="buttons" role="group">
-<input type="radio" autocomplete="off" id="cbc_q11" name="cbc_q1" value="option_1" class="btn-check"><label class="btn radiobtn btn-outline-primary" for="cbc_q11">Option 1</label>
-<input type="radio" autocomplete="off" id="cbc_q12" name="cbc_q1" value="option_2" class="btn-check"><label class="btn radiobtn btn-outline-primary" for="cbc_q12">Option 2</label>
-<input type="radio" autocomplete="off" id="cbc_q13" name="cbc_q1" value="option_3" class="btn-check"><label class="btn radiobtn btn-outline-primary" for="cbc_q13">Option 3</label>
+<div class="btn-group btn-group-toggle" role="group">
+<button class="btn radiobtn btn-default">
+<input type="radio" autocomplete="off" name="cbc_q1" value="option_1">
+Option 1
+</button>
+</div>
+<div class="btn-group btn-group-toggle" role="group">
+<button class="btn radiobtn btn-default">
+<input type="radio" autocomplete="off" name="cbc_q1" value="option_2">
+Option 2
+</button>
+</div>
+<div class="btn-group btn-group-toggle" role="group">
+<button class="btn radiobtn btn-default">
+<input type="radio" autocomplete="off" name="cbc_q1" value="option_3">
+Option 3
+</button>
+</div>
 </div>
 </div>
 </div>

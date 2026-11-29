@@ -20,7 +20,7 @@ Published
 >
 > **This post was updated on 2026-10-07 to match the latest package version**
 
-Because [surveydown](https://surveydown.org/) surveys run as a shiny app, you can include custom logic in the background by writing some code in your server. In this post, I’m going to show you one approach for using surveydown to create a particular type of complex survey: a **choice-based conjoint survey**.
+Because [surveydown](https://surveydown.org/) surveys run as a shiny app, you can include custom logic in the background by writing some R code in your server. In this post, I’m going to show you one approach for using surveydown to create a particular type of complex survey: a **choice-based conjoint survey**.
 
 > **NOTE:**
 >
@@ -203,11 +203,15 @@ When rendered, a choice question will look like this, with the values matching w
 ![](images/honeycrisp.jpg)\
 **Type**: Honeycrisp\
 **Price**: \$ 1 / lb\
-**Freshness**: Average **Option 2**\
+**Freshness**: Average
+
+**Option 2**\
 ![](images/fuji.jpg)\
 **Type**: Fuji\
 **Price**: \$ 3 / lb\
-**Freshness**: Excellent **Option 3**\
+**Freshness**: Excellent
+
+**Option 3**\
 ![](images/redDelicious.jpg)\
 **Type**: Red Delicious\
 **Price**: \$ 2.5 / lb\
@@ -278,7 +282,11 @@ sd_question(
 
 \
 
-Option 1 Option 2 Option 3
+Option 1
+
+Option 2
+
+Option 3
 
 \*
 

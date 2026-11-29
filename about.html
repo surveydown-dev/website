@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>about – surveydown.org</title>
+<title>About – surveydown.org</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -21,6 +21,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -44,11 +79,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+<link href="site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-248646eeb3885ec7ad95b1750a920e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -81,16 +114,16 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
-<meta property="og:title" content="surveydown.org">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://www.surveydown.org/images/banner.png">
-<meta property="og:site_name" content="https://surveydown.org">
-<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="About">
+<meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:site_name" content="surveydown">
+<meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
-<meta name="twitter:title" content="surveydown.org">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://www.surveydown.org/images/banner.png">
+<meta name="twitter:title" content="About">
+<meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -349,44 +382,41 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header><section id="overview" class="level2"><h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<center>
-<div style="width:80%; text-align:center;">
-<p></p>
-<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/VwoeFKNvN5k" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div> <strong><em>Intro to surveydown by JP Helveston</em></strong>
+<div class="video-card">
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/VwoeFKNvN5k" title="Intro to surveydown by JP Helveston" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<p><span class="video-title">Intro to surveydown</span> <span class="video-by">by JP Helveston</span></p>
 </div>
-</center>
 </section><section id="what-is-surveydown" class="level2"><h2 class="anchored" data-anchor-id="what-is-surveydown">What is surveydown?</h2>
 <center>
 <img src="images/technologies.svg" style="width: 100%; max-width: 550px;" alt="image showing the three technologies used in the surveydown platform along with their logos: quarto (for designing surveys), shiny (for rendering the survey), and supabase (for storing data)">
 </center>
 <p><br></p>
-<p><strong>surveydown</strong> is a flexible, open-source platform for making programmable, markdown-based surveys with <a href="https://CRAN.R-project.org/"><i class="fa-brands fa-r-project" aria-label="r-project"></i></a>, <a href="https://quarto.org/">Quarto</a>, <a href="https://shiny.posit.co/">Shiny</a>, and <a href="https://www.postgresql.org/">PostgreSQL</a>.</p>
+<p><strong>surveydown</strong> is a flexible, open-source platform for making programmable, markdown-based surveys with <a href="https://CRAN.R-project.org/" class="tool tool-r"><span class="glyph glyph-r" role="img" aria-label="R">R</span></a>, <a href="https://quarto.org/" class="tool"><span class="glyph glyph-quarto" aria-hidden="true"></span>Quarto</a>, <a href="https://shiny.posit.co/" class="tool"><span class="glyph glyph-shiny" aria-hidden="true"></span>Shiny</a>, and <a href="https://www.postgresql.org/" class="tool"><span class="glyph glyph-postgresql" aria-hidden="true"></span>PostgreSQL</a>.</p>
 <span class="pkg-sites">
   <strong>Packages sites:</strong>
-  <span class="pkg-sites-pills"><a class="pkg-pill pkg-pill-surveydown" href="https://pkg.surveydown.org/" target="_blank" rel="noopener" aria-label="surveydown package site"><span class="pill-icon"></span><span class="pill-text">surveydown</span></a><a class="pkg-pill pkg-pill-sdstudio" href="https://sdstudio.surveydown.org/" target="_blank" rel="noopener" aria-label="sdstudio package site"><span class="pill-icon"></span><span class="pill-text">sdstudio</span></a></span>
+  <span class="pkg-sites-pills"><a class="pill pill-sm" href="https://pkg.surveydown.org/" target="_blank" rel="noopener" aria-label="surveydown package site"><img class="pill-mark" src="./images/mark-surveydown.png" alt="">surveydown</a><a class="pill pill-sm" href="https://sdstudio.surveydown.org/" target="_blank" rel="noopener" aria-label="sdstudio package site"><img class="pill-mark" src="./images/mark-sdstudio.png" alt="">sdstudio</a></span>
 </span>
 <hr>
 <p>Here’s how it works:</p>
 <ol type="1">
-<li>Design your survey as a <a href="https://quarto.org/">Quarto</a> document using markdown and R code.</li>
-<li>Render your survey into a <a href="https://shiny.posit.co/">Shiny</a> app that can be hosted online and sent to respondents.</li>
-<li>Store survey response data in a <a href="https://www.postgresql.org/">PostgreSQL</a> database. We recommend <a href="https://supabase.com/">Supabase</a> as a free, secure, and easy to use option.</li>
+<li>Design your survey as a <a href="https://quarto.org/" class="tool"><span class="glyph glyph-quarto" aria-hidden="true"></span>Quarto</a> document using markdown and R code.</li>
+<li>Render your survey into a <a href="https://shiny.posit.co/" class="tool"><span class="glyph glyph-shiny" aria-hidden="true"></span>Shiny</a> app that can be hosted online and sent to respondents.</li>
+<li>Store survey response data in a <a href="https://www.postgresql.org/" class="tool"><span class="glyph glyph-postgresql" aria-hidden="true"></span>PostgreSQL</a> database. We recommend <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> as a free, secure, and easy to use option.</li>
 </ol>
-<p>The <strong>surveydown</strong> <a href="https://CRAN.R-project.org/"><i class="fa-brands fa-r-project" aria-label="r-project"></i></a> package provides functions to bring this all together.</p>
-<p><br></p>
+<p>The <strong>surveydown</strong> <a href="https://CRAN.R-project.org/" class="tool tool-r"><span class="glyph glyph-r" role="img" aria-label="R">R</span></a> package provides functions to bring this all together.</p>
 <p>We recommend reading the <a href="./docs/getting-started.html">Getting Started</a> page to get a sense of how to use surveydown and perform your basic setups. The rest of the documentation covers more details on how to use surveydown.</p>
 <div class="text-center">
-<p><a href="./docs/getting-started.html"><button type="button" class="btn btn-primary btn-lg">Click here to get started!</button></a></p>
+<p><a href="./docs/getting-started.html" class="pill pill-accent i-play">Click here to get started!</a></p>
 </div>
 </section><section id="why-surveydown" class="level2"><h2 class="anchored" data-anchor-id="why-surveydown">Why surveydown?</h2>
 <p>Most survey platforms use graphic interfaces or spreadsheets to define survey content, making version control, collaboration, and reproducibility difficult or impossible. Surveydown was designed to address these problems. As an open-source, markdown-based platform, all survey content is defined using <strong>plain text</strong> (markdown and R code) in two files:</p>
 <ul>
 <li>
-<code>survey.qmd</code>: A <a href="https://quarto.org/">Quarto</a> document that contains the survey content (pages, questions, etc).</li>
+<code>survey.qmd</code>: A <a href="https://quarto.org/" class="tool"><span class="glyph glyph-quarto" aria-hidden="true"></span>Quarto</a> document that contains the survey content (pages, questions, etc).</li>
 <li>
 <code>app.R</code>: An R script defining a shiny app that contains global settings (libraries, database configuration, etc.) and server configuration options (e.g., conditional page skipping / conditional display, etc.).</li>
 </ul>
-<p>This approach makes it easy to reproduce, share, and version control your surveys with common tools like Git. And since all survey data is stored in a <a href="https://www.postgresql.org/">PostgreSQL</a> database, you have total control over where your survey data lives. We recommend <a href="https://supabase.com/">Supabase</a> as a free, secure, and easy to use option.</p>
+<p>This approach makes it easy to reproduce, share, and version control your surveys with common tools like Git. And since all survey data is stored in a <a href="https://www.postgresql.org/" class="tool"><span class="glyph glyph-postgresql" aria-hidden="true"></span>PostgreSQL</a> database, you have total control over where your survey data lives. We recommend <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> as a free, secure, and easy to use option.</p>
 <p>In case you’re interested in the background behind the project, this <a href="https://www.jhelvy.com/blog/2023-04-06-markdown-surveys/">blog post</a> provides something of an origin story. Note that the design discussed in the post is now quite outdated with what ultimately became surveydown.</p>
 </section><section id="authors" class="level2"><h2 class="anchored" data-anchor-id="authors">Authors</h2>
 <p>The surveydown project is led by professor <a href="https://www.jhelvy.com/">John Paul Helveston</a> at George Washington University and was originally developed in collaboration with his students <a href="https://pingfanhu.com">Pingfan Hu</a> and <a href="https://www.linkedin.com/in/bogdanbt/">Bogdan Bunea</a>.</p>
@@ -425,7 +455,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <p>An associated paper in <em>PLOS One</em> about surveydown is available at <a href="https://doi.org/10.1371/journal.pone.0331002">https://doi.org/10.1371/journal.pone.0331002</a></p>
 </section><section id="citation" class="level2"><h2 class="anchored" data-anchor-id="citation">Citation</h2>
 <p>If you use this package in a publication, please cite the <em>PLOS One</em> article associated with it! You can get the citation information by typing <code>citation("surveydown")</code> into R, or copying below.</p>
-<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="copyable callout callout-style-default callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
@@ -439,15 +469,15 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </div>
 </div>
 <p>A BibTeX entry for LaTeX users is</p>
-<pre><code>@Article{,
-    title = {surveydown: An open-source, markdown-based platform for programmable and reproducible surveys},
-    author = {Pingfan Hu and Bogdan Bunea and John Paul Helveston},
-    journal = {PLOS One},
-    year = {2025},
-    volume = {20},
-    number = {8},
-    doi = {10.1371/journal.pone.0331002},
-}</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@Article</span>{,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">title</span> = {surveydown: An open-source, markdown-based platform for programmable and reproducible surveys},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">author</span> = {Pingfan Hu and Bogdan Bunea and John Paul Helveston},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">journal</span> = {PLOS One},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">year</span> = {2025},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">volume</span> = {20},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">number</span> = {8},</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">doi</span> = {10.1371/journal.pone.0331002},</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section><section id="funding" class="level2"><h2 class="anchored" data-anchor-id="funding">Funding</h2>
 <p>This project was partially supported by a grant from the <a href="https://sloan.org/">Alfred P. Sloan Foundation</a>, Grant Number G-2023-20976 awarded to PI John Paul Helveston.</p>
 

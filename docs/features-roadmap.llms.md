@@ -1,8 +1,6 @@
 # Features & Roadmap
 
-## `surveydown` package
-
-### Features
+## Features
 
 | Feature | Docs | Version | Discussion |
 |----|----|----|----|
@@ -35,7 +33,7 @@
 | `mode` key in survey.qmd YAML controls survey operating mode: `database` (default) / `preview` (saves to preview_data.csv) / `local` (saves to local_data.csv) |  | v1.2.0 |  |
 | Visual status banner shown at bottom of survey when in `preview` mode (yellow) or when database is not connected in `database` mode (red) |  | v1.2.0 |  |
 
-### To Do
+## To Do
 
 | Feature | Docs | Version | Discussion |
 |----|----|----|----|
@@ -45,28 +43,5 @@
 | Question type of select menu - Dropdown select type with multiple selections | [shinyWidgets - Select Menu](https://github.com/dreamRs/shinyWidgets?tab=readme-ov-file#select-menu) |  |  |
 | `sd_store_data()` function - store any values generated *after* survey launches in the `db` |  |  | [178](https://github.com/surveydown-dev/surveydown/issues/178) |
 | Trigger print to pdf mode, e.g., `sd_server(print_mode = TRUE)` |  |  | [Look at {renderthis}](https://github.com/jhelvy/renderthis/blob/main/R/pdf.R) |
-
-## `sdstudio` package
-
-### Features
-
-| Feature | Docs | Version | Discussion |
-|----|----|----|----|
-| GUI support for survey construction with pre-defined templates |  | v0.0.1 |  |
-| Drag-n-drop for pages and contents |  | v0.0.1 |  |
-| Deleting and modifying for existing elements |  | v0.0.1 |  |
-| Live-preview of the working survey |  | v0.0.1 |  |
-| Package renamed to `sdstudio` (used to be `sdApps`). |  | v0.1.0 |  |
-| Launch the studio with `sdstudio::launch()`. |  | v0.1.0 |  |
-| 3 tabs: Build, Preview, and Responses. |  | v0.1.0 |  |
-| All tabs support local and DB modes. |  | v0.1.0 |  |
-
-### To Do
-
-| Feature                                      | Docs | Version | Discussion |
-|----------------------------------------------|------|---------|------------|
-| Support for martix type                      |      |         |            |
-| Support for reactive questions               |      |         |            |
-| Support for conditional skipping and showing |      |         |            |
 
 Back to top

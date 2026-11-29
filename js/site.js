@@ -55,6 +55,120 @@
   }
 })();
 
+// ---- Copyable callouts ----
+// A callout marked `.copyable` (the suggested citation on About) gets a copy
+// button at its top right, as a code block has: it copies the callout's
+// words, flashes a tick and says "Copied!" as Quarto's own button does.
+// Quarto's script answers every `.code-copy-button` and looks for code
+// beside it, so this button has a class of its own.
+(function () {
+  document.querySelectorAll('.callout.copyable').forEach(function (callout) {
+    var body = callout.querySelector('.callout-body-container') || callout.querySelector('.callout-body');
+    if (!body) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'callout-copy-button';
+    button.title = 'Copy to Clipboard';
+    button.setAttribute('aria-label', 'Copy to Clipboard');
+    button.innerHTML = '<i class="bi bi-clipboard"></i>';
+    button.addEventListener('click', function () {
+      var text = body.innerText.trim();
+      var done = function () {
+        button.blur();
+        button.innerHTML = '<i class="bi bi-check2"></i>';
+        var tip = window.bootstrap ? new bootstrap.Tooltip(button, { title: 'Copied!', trigger: 'manual', placement: 'left', customClass: 'code-copy-button-tooltip', offset: [0, -8] }) : null;
+        if (tip) tip.show();
+        setTimeout(function () {
+          if (tip) tip.dispose();
+          button.innerHTML = '<i class="bi bi-clipboard"></i>';
+        }, 1000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+        done();
+      }
+    });
+    callout.appendChild(button);
+  });
+})();
+
+// ---- Switching the appearance ----
+// Quarto switches light and dark by turning the other appearance's stylesheets on, and the body's class with them. A stylesheet that was off has not been fetched, so for a moment the page has the dark class over the light stylesheet's colors; and whatever has a transition eases from the old color to the new. So the other appearance's stylesheets are fetched once the page is in, into the cache, and while the appearance switches (the toggle, or the system's setting), transitions are off.
+(function () {
+  window.addEventListener('load', function () {
+    document.querySelectorAll('link.quarto-color-scheme[rel="disabled-stylesheet"]').forEach(function (l) {
+      fetch(l.href).catch(function () {});
+    });
+  });
+  var root = document.documentElement, timer;
+  var still = function () {
+    root.classList.add('theme-switching');
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      requestAnimationFrame(function () { root.classList.remove('theme-switching'); });
+    }, 300);
+  };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.quarto-color-scheme-toggle')) still();
+  }, true);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', still);
+  }
+})();
+
+// ---- Live questions ----
+// A page that shows live questions (sd_question() output, or an sd_redirect() button) draws them as a survey does, with the surveydown package's own stylesheet and its layout.js (which spreads choice buttons that need more than one line evenly over the lines), both fetched from its repository. The sheet also styles a whole survey page (body, headings, links), so it is wrapped in @scope: it reaches only the chunks' output, and its :root tokens are set there. Its paper, ink and accent are the site's. Without Shiny and a survey's Bootstrap 3, three things are done here: a choice button is marked pressed when clicked (shinyWidgets' part), its radio or checkbox is hidden (Bootstrap 3's rule), and a select takes the field's classes (Shiny would make it a selectize box). The questions are hidden until the sheet is in, to spare a flash.
+(function () {
+  var PKG = 'https://cdn.jsdelivr.net/gh/surveydown-dev/surveydown@main/inst/';
+  var SCOPE = '.cell-output-display';
+  if (!document.querySelector(SCOPE + ' :is(.question-container, .sd-wrapper)')) return;
+  var root = document.documentElement;
+  root.classList.add('sd-css-loading');
+  document.querySelectorAll(SCOPE + ' select.shiny-input-select').forEach(function (s) {
+    s.classList.add('form-control', 'form-select');
+  });
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest(SCOPE + ' .btn-group-container-sw .btn');
+    var input = btn && btn.querySelector('input');
+    if (!input) return;
+    if (input.type === 'radio') {
+      btn.closest('.btn-group-container-sw').querySelectorAll('.btn').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+      });
+      input.checked = true;
+    } else {
+      input.checked = btn.classList.toggle('active');
+    }
+  });
+  var done = function () { root.classList.remove('sd-css-loading'); };
+  fetch(PKG + 'css/surveydown.css')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (css) {
+      var style = document.createElement('style');
+      style.id = 'surveydown-css';
+      style.textContent = '@scope (' + SCOPE + ') {\n' +
+        css.replace(/:root\b/g, ':scope') +
+        '\n:scope { --theme-color: var(--accent); --sd-paper: var(--sheet);' +
+        ' --sd-ink: var(--ink); --sd-on-accent: var(--on-accent); }\n' +
+        '[data-toggle="buttons"] .btn input { position: absolute; clip: rect(0 0 0 0); pointer-events: none; }\n}';
+      document.head.appendChild(style);
+      var layout = document.createElement('script');
+      layout.src = PKG + 'js/layout.js';
+      document.head.appendChild(layout);
+    })
+    .catch(function () {})
+    .then(done);
+  setTimeout(done, 3000);
+})();
+
 // ---- Navbar Section Highlighting ----
 // Quarto marks the navbar link active only for its own page. On a page under
 // /<section>/ (a template, a doc, a post), the link to <section>.html is

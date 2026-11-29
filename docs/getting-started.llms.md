@@ -28,7 +28,7 @@ The remaining steps on this page will guide you through the process of creating 
 
 You need both:
 
-- Install [](https://CRAN.R-project.org/)
+- Install [R](https://CRAN.R-project.org/)
 - Install [Quarto](https://quarto.org/)
 
 We also recommend working with an IDE that has good support for R, Quarto, and Shiny.

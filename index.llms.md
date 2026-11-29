@@ -1,8 +1,8 @@
 # Welcome to surveydown.org!
 
-**surveydown** is a flexible, open-source platform for making programmable, markdown-based surveys with [](https://CRAN.R-project.org/), [Quarto](https://quarto.org/), [Shiny](https://shiny.posit.co/), and [PostgreSQL](https://www.postgresql.org/).
+**surveydown** is a flexible, open-source platform for making programmable, markdown-based surveys with [R](https://CRAN.R-project.org/), [Quarto](https://quarto.org/), [Shiny](https://shiny.posit.co/), and [PostgreSQL](https://www.postgresql.org/).
 
-**Packages sites:** [surveydown](https://pkg.surveydown.org/)[sdstudio](https://sdstudio.surveydown.org/)
+**Packages sites:** [![](./images/mark-surveydown.png)surveydown](https://pkg.surveydown.org/)[![](./images/mark-sdstudio.png)sdstudio](https://sdstudio.surveydown.org/)
 
 \
 

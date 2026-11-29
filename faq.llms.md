@@ -11,7 +11,7 @@
 
 surveydown might be a good fit for you today if…
 
-- you are comfortable using [Quarto](https://quarto.org/) for rendering markdown into html outputs and [](https://CRAN.R-project.org/) for basic coding (you certainly don’t need to be an R / coding “expert” to use surveydown!)
+- you are comfortable using [Quarto](https://quarto.org/) for rendering markdown into html outputs and [R](https://CRAN.R-project.org/) for basic coding (you certainly don’t need to be an R / coding “expert” to use surveydown!)
 - you are frustrated with alternative survey platforms that require expensive licenses or have limited features.
 - you want to collaborate on surveys with others using reproducible tools like Git.
 - you don’t mind using a project that is not fully polished or finished (but certainly good enough for proper research projects).

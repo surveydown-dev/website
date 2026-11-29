@@ -1,6 +1,6 @@
 # Blog
 
-[![](./blog/2025-11-21-announcing-surveydown-version-1/banner.png)](blog/2025-11-21-announcing-surveydown-version-1/index.llms.md)
+[![](./blog/2025-11-21-announcing-surveydown-version-1/banner.jpg)](blog/2025-11-21-announcing-surveydown-version-1/index.llms.md)
 
 ### [Announcing surveydown v1.0.0!](blog/2025-11-21-announcing-surveydown-version-1/index.llms.md)
 

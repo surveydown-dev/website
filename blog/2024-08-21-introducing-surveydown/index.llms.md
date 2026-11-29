@@ -38,7 +38,7 @@ In this post, I’m going to show you a quick overview of the {surveydown} R pac
 
 # A new way to design surveys
 
-[surveydown](https://surveydown.org/) is a flexible platform for making surveys in using three open source technologies: [Quarto](https://quarto.org/), [shiny](https://shiny.posit.co/), and [supabase](https://supabase.com/). The package is still in development, but you can already use it to create surveys.
+[surveydown](https://surveydown.org/) is a flexible platform for making surveys in R using three open source technologies: [Quarto](https://quarto.org/), [Shiny](https://shiny.posit.co/), and [supabase](https://supabase.com/). The package is still in development, but you can already use it to create surveys.
 
 \
 
@@ -49,7 +49,7 @@ In this post, I’m going to show you a quick overview of the {surveydown} R pac
 The basic concept is this:
 
 1.  Design your survey as a [Quarto shiny document](https://quarto.org/docs/dashboards/interactivity/shiny-r.html) using markdown and R code.
-2.  Render your doc into a [shiny](https://shiny.posit.co/) app that can be hosted online and sent to respondents.
+2.  Render your doc into a [Shiny](https://shiny.posit.co/) app that can be hosted online and sent to respondents.
 3.  Store your survey responses in a [supabase](https://supabase.com/) database.
 
 In surveydown, your entire survey is designed using markdown and R code in a single Quarto document. There is no GUI or drag-and-drop interface - simply write plain text (markdown and R code) and boom - you have a survey!
@@ -398,12 +398,12 @@ write_csv(design, "design.csv")
 This would make a design file that looks like this:
 
     #>   respondent_id     brand
-    #> 1             1    Nissan
-    #> 2             1     Tesla
-    #> 3             1 Chevrolet
-    #> 4             2 Chevrolet
-    #> 5             2    Nissan
-    #> 6             2     Honda
+    #> 1             1     Tesla
+    #> 2             1 Chevrolet
+    #> 3             1     Honda
+    #> 4             2      Ford
+    #> 5             2     Honda
+    #> 6             2     Tesla
 
 Note that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).
 

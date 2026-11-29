@@ -187,7 +187,19 @@ Which fruit do you prefer most from this list?
 
 \
 
-Apple Banana Pear Strawberry Grape Mango Watermelon
+Apple
+
+Banana
+
+Pear
+
+Strawberry
+
+Grape
+
+Mango
+
+Watermelon
 
 \*
 
@@ -220,7 +232,19 @@ Which fruit do you prefer most from this list?
 
 \
 
-Apple Banana Pear Strawberry Grape Mango Watermelon
+Apple
+
+Banana
+
+Pear
+
+Strawberry
+
+Grape
+
+Mango
+
+Watermelon
 
 \*
 

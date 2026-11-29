@@ -4,7 +4,7 @@
 
 Unable to execute JavaScript.
 
-***Intro to surveydown by JP Helveston***
+Intro to surveydown by JP Helveston
 
 ## What is surveydown?
 
@@ -12,9 +12,9 @@ Unable to execute JavaScript.
 
 \
 
-**surveydown** is a flexible, open-source platform for making programmable, markdown-based surveys with [](https://CRAN.R-project.org/), [Quarto](https://quarto.org/), [Shiny](https://shiny.posit.co/), and [PostgreSQL](https://www.postgresql.org/).
+**surveydown** is a flexible, open-source platform for making programmable, markdown-based surveys with [R](https://CRAN.R-project.org/), [Quarto](https://quarto.org/), [Shiny](https://shiny.posit.co/), and [PostgreSQL](https://www.postgresql.org/).
 
-**Packages sites:** [surveydown](https://pkg.surveydown.org/)[sdstudio](https://sdstudio.surveydown.org/)
+**Packages sites:** [![](./images/mark-surveydown.png)surveydown](https://pkg.surveydown.org/)[![](./images/mark-sdstudio.png)sdstudio](https://sdstudio.surveydown.org/)
 
 ------------------------------------------------------------------------
 
@@ -24,9 +24,7 @@ Here’s how it works:
 2.  Render your survey into a [Shiny](https://shiny.posit.co/) app that can be hosted online and sent to respondents.
 3.  Store survey response data in a [PostgreSQL](https://www.postgresql.org/) database. We recommend [Supabase](https://supabase.com/) as a free, secure, and easy to use option.
 
-The **surveydown** [](https://CRAN.R-project.org/) package provides functions to bring this all together.
-
-\
+The **surveydown** [R](https://CRAN.R-project.org/) package provides functions to bring this all together.
 
 We recommend reading the [Getting Started](docs/getting-started.llms.md) page to get a sense of how to use surveydown and perform your basic setups. The rest of the documentation covers more details on how to use surveydown.
 
@@ -87,15 +85,17 @@ If you use this package in a publication, please cite the *PLOS One* article ass
 
 A BibTeX entry for LaTeX users is
 
-    @Article{,
-        title = {surveydown: An open-source, markdown-based platform for programmable and reproducible surveys},
-        author = {Pingfan Hu and Bogdan Bunea and John Paul Helveston},
-        journal = {PLOS One},
-        year = {2025},
-        volume = {20},
-        number = {8},
-        doi = {10.1371/journal.pone.0331002},
-    }
+``` bibtex
+@Article{,
+    title = {surveydown: An open-source, markdown-based platform for programmable and reproducible surveys},
+    author = {Pingfan Hu and Bogdan Bunea and John Paul Helveston},
+    journal = {PLOS One},
+    year = {2025},
+    volume = {20},
+    number = {8},
+    doi = {10.1371/journal.pone.0331002},
+}
+```
 
 ## Funding
 

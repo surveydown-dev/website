@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../docs/performance.html" rel="next">
+<link href="../docs/fetching-data.html" rel="prev">
 <link href="../images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -49,11 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e6aa5807a9bfafad1bb98fba908c4e85.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-2f42ab79c5a9eeef41a7555f9001cf9d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-248646eeb3885ec7ad95b1750a920e9a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-202d41af56dff7f0b9a3bebb1190ba28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,15 +94,15 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 
 
 <meta property="og:title" content="Deploying Your Survey – surveydown.org">
-<meta property="og:description" content="">
-<meta property="og:image" content="https://www.surveydown.org/images/banner.png">
-<meta property="og:site_name" content="https://surveydown.org">
-<meta property="og:locale" content="es_ES">
+<meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:site_name" content="surveydown">
+<meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Deploying Your Survey – surveydown.org">
-<meta name="twitter:description" content="">
-<meta name="twitter:image" content="https://www.surveydown.org/images/banner.png">
+<meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
+<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -607,7 +607,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <p>Before deploying your survey, make sure everything is working locally. You should have done the following:</p>
 <ol type="1">
 <li>You have locally previewed your <strong>app.R</strong> file by clicking the “Run App” button in RStudio or in your R console running the code <code>shiny::runApp('app.R')</code>.</li>
-<li>You have set up a database connection to store survey responses (e.g.&nbsp;using <a href="https://supabase.com/">Supabase</a>) and have already stored the database credentials using the <code>sd_db_config()</code> function (see the <a href="storing-data.html">Storing Data</a> page for details).</li>
+<li>You have set up a database connection to store survey responses (e.g.&nbsp;using <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a>) and have already stored the database credentials using the <code>sd_db_config()</code> function (see the <a href="storing-data.html">Storing Data</a> page for details).</li>
 </ol>
 <p>With these steps completed, you are ready to deploy your survey online.</p>
 </section>
@@ -617,7 +617,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </section>
 <section id="deploy-by-hand" class="level2">
 <h2 class="anchored" data-anchor-id="deploy-by-hand">Deploy by hand</h2>
-<p>A surveydown survey is a live <a href="https://shiny.posit.co/">Shiny</a> application, not a static website, so it must be hosted on a service that can run R.</p>
+<p>A surveydown survey is a live <a href="https://shiny.posit.co/" class="tool"><span class="glyph glyph-shiny" aria-hidden="true"></span>Shiny</a> application, not a static website, so it must be hosted on a service that can run R.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -628,16 +628,16 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You may have deployed other Quarto documents on <a href="https://quartopub.com">Quarto Pub</a> before, but this service is only for static websites, so you <strong>SHOULD NOT</strong> use Quarto Pub (or other static hosts like GitHub Pages or Netlify) for your survey deployment.</p>
+<p>You may have deployed other Quarto documents on <a href="https://quartopub.com" class="tool"><span class="glyph glyph-quarto" aria-hidden="true"></span>Quarto Pub</a> before, but this service is only for static websites, so you <strong>SHOULD NOT</strong> use Quarto Pub (or other static hosts like GitHub Pages or Netlify) for your survey deployment.</p>
 </div>
 </div>
 <p>We recommend three hosting platforms, all of which the agentic skill can deploy to automatically:</p>
 <ul>
-<li><strong><a href="https://connect.posit.cloud/">Posit Connect Cloud</a></strong> — Posit’s managed home for R/Shiny apps and the recommended successor to the retiring shinyapps.io. The free plan allows <strong>5 applications</strong>, and you publish straight from the <a href="https://rstudio.github.io/rsconnect/">rsconnect</a> package.</li>
-<li><strong><a href="https://huggingface.co/">Hugging Face Spaces</a></strong> — runs your survey as a Docker Space on a clean URL. The free tier can run roughly <strong>3 surveys</strong> at once.</li>
-<li><strong><a href="https://cloud.google.com/run">Google Cloud Run</a></strong> — runs each survey as its own container with <strong>no limit</strong> on the number of surveys. Idle services scale to zero (≈ $0 when unused), but a billing card is required on the project.</li>
+<li><strong><a href="https://connect.posit.cloud/" class="tool"><span class="glyph glyph-posit" aria-hidden="true"></span>Posit Connect Cloud</a></strong> — Posit’s managed home for R/Shiny apps and the recommended successor to the retiring shinyapps.io. The free plan allows <strong>5 applications</strong>, and you publish straight from the <a href="https://rstudio.github.io/rsconnect/">rsconnect</a> package.</li>
+<li><strong><a href="https://huggingface.co/" class="tool"><span class="glyph glyph-huggingface" aria-hidden="true"></span>Hugging Face Spaces</a></strong> — runs your survey as a Docker Space on a clean URL. The free tier can run roughly <strong>3 surveys</strong> at once.</li>
+<li><strong><a href="https://cloud.google.com/run" class="tool"><span class="glyph glyph-google-cloud" aria-hidden="true"></span>Google Cloud Run</a></strong> — runs each survey as its own container with <strong>no limit</strong> on the number of surveys. Idle services scale to zero (≈ $0 when unused), but a billing card is required on the project.</li>
 </ul>
-<p>You can also install <a href="https://posit.co/products/enterprise/connect/">Posit Connect</a> on your own server, which is the recommended approach for remaining compliant with any security protocols your organization requires.</p>
+<p>You can also install <a href="https://posit.co/products/enterprise/connect/" class="tool"><span class="glyph glyph-posit" aria-hidden="true"></span>Posit Connect</a> on your own server, which is the recommended approach for remaining compliant with any security protocols your organization requires.</p>
 
 
 </section>
@@ -1191,6 +1191,18 @@ Note
   <script type="application/javascript">
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../docs/fetching-data.html" class="pagination-link" aria-label="Fetching Data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Fetching Data</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../docs/performance.html" class="pagination-link" aria-label="Performance">
+        <span class="nav-page-text">Performance</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">

@@ -883,6 +883,13 @@ body { padding-bottom: $footer-h; }
     .nav-item { flex-shrink: 1; }
     &:not(.ms-auto) { gap: 0.35rem; }
   }
+  // The name is never cut: the brand keeps its width.
+  .navbar .navbar-brand-container { flex-shrink: 0; }
+}
+// Just past the break the row is a little short for the brand, the links and the capsule, so the links close up.
+@media (min-width: 992px) and (max-width: 1079.98px) {
+  .navbar-nav:not(.ms-auto) { gap: 0.1rem; }
+  .navbar-nav .nav-link { padding-inline: 0.4rem !important; }
 }
 
 // ---- Collapsed navbar: one stable layout across the whole < 992px range ----

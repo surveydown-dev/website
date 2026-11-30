@@ -4,4 +4,4 @@
 
 **Package sites:** [![](./images/mark-surveydown.png)surveydown](https://pkg.surveydown.org/)[![](./images/mark-sdstudio.png)sdstudio](https://sdstudio.surveydown.org/)
 
-[AboutAbout the package and the open-source technologies behind it.](about.llms.md) [TemplatesTemplates for an easy start.](templates.llms.md) [DocumentationComprehensive documentation for building surveys with surveydown.](docs.llms.md) [FAQFrequently asked questions.](faq.llms.md)
+[About](about.llms.md) [Templates](templates.llms.md) [Docs](docs.llms.md) [FAQ](faq.llms.md)

@@ -770,6 +770,8 @@ $seg: 32px;
 $footer-h: 38.25px;
 
 body { padding-bottom: $footer-h; }
+// Quarto holds the page at least a window tall to push an in-flow footer to the foot (quarto-nav.js writes the height inline); this footer is fixed, so a short page would only scroll by the footer's room and hide the navbar.
+.quarto-container { min-height: 0 !important; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
 
 .nav-footer {
@@ -1042,51 +1044,32 @@ main.content { padding-bottom: 3em; }
   object-fit: contain;
 }
 
-// The landing page's description wraps at a reading measure at every width.
-div.quarto-about-solana .about-entity h1 + p { max-width: 38em; text-wrap: pretty; }
+// The landing page's hero (index.qmd, drawn by _hero.ejs.html), one layout at every width, after pingfan.org's masthead, so the page changes smoothly as the window does. The logo comes first and floats at the right, and the words flow around it: on a wide screen the title, the description and the package sites stand beside it; as the window narrows the logo shrinks and the description runs on under it. The logo, the title, the room above them and the gaps all scale with the window; the logo stands a little above the title on a wide screen. The cards start below the logo.
+#quarto-content > .home-hero {
+  grid-column: page-start / page-end;
+  padding: clamp(1.75rem, 6.4vw, 5rem) 0 1rem;
 
-// The landing page's hero below 992 wide, after pingfan.org's masthead. The blocks between the hero and its words dissolve (`display: contents`), so the title, the description, the package sites, the logo and the cards sit in one grid; the empty title block goes. On a tablet the logo stands at the right of the title, the description and the package sites, as on the desktop, and the cards run the full width below; an empty flexible row under the words takes up the logo's extra height, so the words keep their spacing.
-@media (max-width: 991.98px) {
-  div.quarto-about-solana {
-    padding-top: 1.5em !important;
+  // Quarto aligns the page's main block as a grid item; here it sits in the hero, where that alignment would make it a box of its own that the words could not flow around the logo in.
+  main.content { align-content: normal; margin-top: 0; }
 
-    .about-entity {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1fr) clamp(120px, 18vw, 160px);
-      grid-template-rows: auto auto auto 1fr auto;
-      column-gap: 24px;
-      align-items: start;
-      text-align: left;
-
-      .entity-contents, .about-contents, #quarto-document-content, section.level1 { display: contents; }
-      #title-block-header { display: none; }
-      section.level1 > * { grid-column: 1; }
-      section.level1 > h1 {
-        margin: 0 0 1rem;
-        font-size: clamp(1.6rem, 6.4vw, 2.4rem);
-        line-height: 1.15;
-        text-wrap: balance;
-      }
-      section.level1 > .home-pills { grid-column: 1 / -1; grid-row: 5; }
-      .about-image { grid-column: 2; grid-row: 1 / 5; width: 100% !important; height: auto; margin: 0; }
-      .pkg-sites, .pkg-sites-pills { justify-content: flex-start; }
-    }
+  .home-hero-logo {
+    float: right;
+    width: clamp(64px, 30vw - 25px, 240px);
+    height: auto;
+    margin: calc(-1 * clamp(0px, 4vw - 1rem, 2rem)) 0 0.75rem clamp(1.25rem, 4vw, 4rem);
   }
-}
 
-// On a phone the words would be too narrow beside the logo, so the title and a small logo share the first row, and the description, the package sites and the cards follow at full width.
-@media (max-width: 639.98px) {
-  div.quarto-about-solana .about-entity {
-    grid-template-columns: minmax(0, 1fr) clamp(80px, 24vw, 112px);
-    grid-template-rows: none;
-    column-gap: 20px;
-
-    section.level1 > * { grid-column: 1 / -1; }
-    section.level1 > h1 { grid-column: 1; grid-row: 1; align-self: center; margin: 0; }
-    section.level1 > .home-pills { grid-row: auto; }
-    .about-image { grid-row: 1; }
-    h1 + p { margin-top: 0.5rem; }
+  section.level1 > h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.3rem, min(6.4vw, 1.05rem + 2.4vw), 2.25rem); // on the narrowest phones it follows the window, so "surveydown.org!" always fits beside the logo
+    line-height: 1.15;
+    text-wrap: balance;
   }
+  // The description wraps at a reading measure at every width.
+  h1 + p { max-width: 38em; text-wrap: pretty; }
+
+  .home-pills { clear: right; }
+  .pkg-sites, .pkg-sites-pills { justify-content: flex-start; }
 }
 
 /* "Package sites:" label + the two pills, set left in the hero at every width. The two pills stay together as one wrapping unit, so on a narrow screen the label sits on its own line with both pills below it. */
@@ -1101,74 +1084,94 @@ div.quarto-about-solana .about-entity h1 + p { max-width: 38em; text-wrap: prett
 
 .pkg-sites-pills {
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
 }
 
-/* Home page navigation pills — the whole tile is one link to its page. As the template cards: the border turns to the accent under the pointer and the tile gives a little when pressed.
-   A CSS grid makes pills in the same row stretch to equal height. */
+/* Home page navigation: the four sections as capsules, in the shape of the package-site pills, each one link to its page. Each takes a key of the template banners (About slate, Templates mauve, Docs sage, FAQ ochre): the panel washed faintly in the key, its hairline the key mixed into the border, the icon in the key on a deeper wash of it in a circle, then the name in the chrome's face. Under the pointer the border turns full key and the wash deepens; pressed, the capsule gives a little. Four to a row, two on a phone, the row no wider than a reading line. */
 .home-pills {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
   margin: 2.5rem 0 1.5rem;
+  max-width: 52rem;
 }
 
-@media (max-width: 767.98px) {
-  // Single column, compact: tighter padding, text hugs the left, each pill sized to its own content.
-  // grid-auto-rows: 1fr stretches every row to the tallest, so all four
-  // single-column pills share one height.
-  .home-pills { grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: 0.75rem; }
-
-  .home-pill {
-    padding: 0.9rem 1.1rem;
-    text-align: left;
-    align-items: flex-start;
-  }
-
-  .home-pill-label { font-size: 1.1rem; margin-bottom: 0.2rem; }
+$home-keys: (1: slate, 2: mauve, 3: sage, 4: ochre);
+@each $n, $key in $home-keys {
+  .home-pill:nth-child(#{$n}) { --k: var(--key-#{$key}); }
 }
 
 .home-pill {
+  --k: var(--accent);
   display: flex;
-  flex-direction: column;
-  padding: 1.15rem 1.35rem;
-  --pill-edge: rgba(24, 188, 156, 0.30);
-  border: 1.5px solid var(--pill-edge);
-  border-radius: 14px;
-  // The sheet, with a soft resting lift so the pill separates smoothly from the page.
-  background: var(--sheet);
-  box-shadow: 0 2px 10px rgb(30 37 43 / 0.05);
+  align-items: center;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 1rem 0 7px;
+  border: 1px solid color-mix(in oklab, var(--k) 28%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--k) 6%, var(--sheet));
   text-decoration: none !important;
   color: inherit;
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 120ms var(--ease);
 
-  &:hover { border-color: var(--accent); color: inherit; }
-  &:active { border-color: var(--accent); transform: scale(0.992); }
+  &:hover, &:active { border-color: var(--k); background: color-mix(in oklab, var(--k) 11%, var(--sheet)); color: inherit; }
+  &:active { transform: scale(0.97); }
+}
+body.quarto-dark .home-pill {
+  background: color-mix(in oklab, var(--k) 8%, var(--panel));
+  &:hover, &:active { background: color-mix(in oklab, var(--k) 14%, var(--panel)); }
 }
 
 .home-pill-label {
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: #18bc9c;
-  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  font-family: var(--font-chrome);
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--ink);
 
-  i { margin-right: 0.5rem; }
+  i {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--k) 15%, var(--sheet));
+    font-size: 1.15rem;
+    line-height: 1;
+    color: var(--k);
+  }
 }
+body.quarto-dark .home-pill-label i { background: color-mix(in oklab, var(--k) 18%, var(--panel)); }
 
-.home-pill-desc {
-  color: #4a4a4a;
-  line-height: 1.5;
+// Below 700 wide, where four no longer fit, two to a row, a little smaller, the row held to a phone's width.
+@media (max-width: 699.98px) {
+  .home-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    max-width: 32rem;
+  }
+  .home-pill { height: 50px; padding: 0 0.9rem 0 6px; }
+  .home-pill-label {
+    gap: 0.6rem;
+    font-size: 0.94rem;
+    i { width: 36px; height: 36px; font-size: 1.1rem; }
+  }
 }
-
-// Dark theme: dark card surface, lighter description text.
-body.quarto-dark .home-pill {
-  background: var(--panel);
-  --pill-edge: rgba(24, 188, 156, 0.35);
+// On the narrowest phones the capsules close up so every name fits.
+@media (max-width: 359.98px) {
+  .home-pill { padding-right: 0.7rem; }
+  .home-pill-label { gap: 0.5rem; font-size: 0.86rem; }
+  .home-pill-label i { width: 32px; height: 32px; font-size: 1rem; }
 }
-body.quarto-dark .home-pill-desc { color: #cfd2cf; }
 
 // ---- The docs page ----
 // Its two pills in a row, then one card per section of the docs menu (docs.qmd), each a link to the section's first page, two to a row. A card is the template card's sheet and hairline, and answers the pointer as a template card does: the border turns to the accent and it gives a little when pressed.

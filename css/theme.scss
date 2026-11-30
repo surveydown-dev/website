@@ -1159,7 +1159,10 @@ main.content { padding-bottom: 3em; }
     float: right;
     width: clamp(64px, 30vw - 25px, 240px);
     height: auto;
-    margin: calc(-1 * clamp(0px, 4vw - 1rem, 2rem)) 0 0.75rem clamp(1.25rem, 4vw, 4rem);
+    margin: calc(-1 * clamp(0px, 4vw - 1rem, 2rem)) 0 0.25rem clamp(1.25rem, 4vw, 4rem);
+    // The words follow the hexagon, not the square picture it sits in, so they come close along its slanted sides.
+    shape-outside: polygon(50% 0, 93.4% 25.6%, 93.4% 74.4%, 50% 100%, 6.6% 74.4%, 6.6% 25.6%) content-box;
+    shape-margin: 0.6rem;
   }
 
   section.level1 > h1 {
@@ -1173,7 +1176,7 @@ main.content { padding-bottom: 3em; }
 
 }
 
-// The package sites, under the description (chunks/description.qmd, on the landing page and About): their label, a short hairline, then the two sites, each its hex before its name in the ink, with no line under it until the pointer comes. In a narrow column the label takes a line of its own and the hairline goes.
+// The package sites, under the description (chunks/description.qmd, on the landing page and About): their label, a short hairline, then the two sites, each its hex before its name in the ink, with no line under it until the pointer comes. They keep to one line down to a 393-wide phone (a little closer and smaller below 22rem, where the line needs about 318px); in a narrower column the label takes a line of its own and the hairline goes.
 .pkg-sites {
   container: pkg-sites / inline-size;
   margin: 1.1rem 0 0;
@@ -1182,7 +1185,7 @@ main.content { padding-bottom: 3em; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.85rem;
+  gap: 0.35rem 0.7rem;
 }
 .pkg-sites-label { color: var(--muted); }
 .pkg-sites-divider {
@@ -1194,7 +1197,7 @@ main.content { padding-bottom: 3em; }
 .pkg-sites-links {
   display: flex;
   flex-wrap: nowrap;
-  gap: 1.1rem;
+  gap: 0.95rem;
 }
 main.content a.pkg-site {
   display: inline-flex;
@@ -1208,13 +1211,18 @@ main.content a.pkg-site {
   img { flex: none; width: 1.15em; height: 1.15em; object-fit: contain; }
   &:hover, &:focus-visible { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 }
-@container pkg-sites (max-width: 23rem) {
+@container pkg-sites (max-width: 22rem) {
+  .pkg-sites-row { font-size: 0.94em; column-gap: 0.55rem; }
+  .pkg-sites-links { gap: 0.8rem; }
+}
+@container pkg-sites (max-width: 20.25rem) {
   .pkg-sites-label { flex-basis: 100%; }
   .pkg-sites-divider { display: none; }
 }
 
 // The one thing the landing page is for, under the package sites: Get started, in the accent.
 .home-actions > p { margin: 1.6rem 0 0; }
+@media (max-width: 599.98px) { .home-actions > p { margin-top: 1.25rem; } }
 
 // The four sections, two by two at every width, each a card in its banner color: its icon on a round of that color, then its name over a line on what it holds. The whole card is one link; under the pointer its edge takes the color and its wash deepens, and a press is a small give.
 .home-pills {
@@ -1288,7 +1296,7 @@ body.quarto-dark .home-pill {
 
 // Below 700 wide the cards are a little smaller.
 @media (max-width: 699.98px) {
-  .home-pills { gap: 0.6rem; }
+  .home-pills { gap: 0.6rem; margin-top: 1.5rem; }
   .home-pill {
     grid-template-columns: 36px minmax(0, 1fr);
     column-gap: 0.7rem;

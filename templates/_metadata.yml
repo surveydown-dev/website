@@ -15,9 +15,7 @@ include-after-body:
          project-level one in _quarto.yml, so the site's script is repeated here. -->
     <script src="/js/site.js"></script>
     <script>
-    // The page title is followed by its pills (css/theme.scss): GitHub, and
-    // "Live Demo" in the accent where the template has one, each a glyph
-    // before its word.
+    // A template's title is followed by a short hairline and its pills on its line (css/theme.scss): "Live Demo" in the accent where the template has one, a glyph before its word, then GitHub, its glyph alone.
     document.addEventListener('DOMContentLoaded', function () {
       var data = document.getElementById('template-links');
       var h1 = document.querySelector('#title-block-header h1.title');
@@ -25,19 +23,31 @@ include-after-body:
       var repo = data.getAttribute('data-repo');
       var demo = data.getAttribute('data-demo');
       if (!repo && !demo) return;
-      var wrap = document.createElement('span');
+      var wrap = document.createElement('div');
       wrap.className = 'title-actions';
-      function add(href, cls, text) {
+      function add(href, cls, text, label) {
         var a = document.createElement('a');
         a.href = href;
         a.className = 'pill pill-sm ' + cls;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.textContent = text;
+        if (text) {
+          var word = document.createElement('span');
+          word.className = 'pill-word';
+          word.textContent = text;
+          a.appendChild(word);
+        }
+        if (label) { a.setAttribute('aria-label', label); a.title = label; }
         wrap.appendChild(a);
       }
-      if (repo) add(repo, 'i-github-mark', 'GitHub');
       if (demo) add(demo, 'pill-accent i-app-window', 'Live Demo');
-      h1.appendChild(wrap);
+      if (repo) add(repo, 'pill-icon i-github-mark', '', 'GitHub');
+      var row = document.createElement('div');
+      row.className = 'title-row';
+      h1.before(row);
+      var bar = document.createElement('span');
+      bar.className = 'title-divider';
+      bar.setAttribute('aria-hidden', 'true');
+      row.append(h1, bar, wrap);
     });
     </script>

@@ -9,11 +9,10 @@
 
 /*-- scss:defaults --*/
 
-// Font families: Raleway for the words, with Roboto for numerals (the
-// page's rules below). Flatly's own Lato is not loaded.
+// Font families: Raleway for the words, with Roboto for numerals (the page's rules below), and Optima for the headings. Flatly's own Lato is not loaded.
 $web-font-path: false;
 $navbar-font-family: "Raleway";
-$headings-font-family: "Raleway";
+$headings-font-family: Optima, Candara, "Segoe UI", sans-serif;
 $font-family-base: "Raleway";
 
 // After emaki.lol (its docs/design.md): 17 px on a line of 1.6, the
@@ -82,17 +81,14 @@ $border-radius-sm: 5px;
 
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
-  // The faces: the words in Raleway, with Roboto for numerals (Raleway's
-  // are not aligned: https://stackoverflow.com/a/68779757/1456821); the
-  // navbar and the footer in the system's sans; Maple Mono for the chips
-  // and the category list (and the words in the template banners); a code
-  // face for the version; a serif for the copyright; Optima for the name.
+  // The faces: the words in Raleway, with Roboto for numerals (Raleway's are not aligned: https://stackoverflow.com/a/68779757/1456821); the titles and headings in Optima's bold, the name's face (Apple's systems have it; Windows takes Candara, the nearest humanist face); the navbar and the footer in the system's sans; Maple Mono for the chips and the category list (and the words in the template banners); a code face for the version; a serif for the copyright; Optima for the name.
   --font-words: "Roboto", "Raleway", sans-serif;
   --font-chrome: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-ui: 'Maple Mono', ui-monospace, Menlo, monospace;
   --font-version: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-credit: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-wordmark: Optima, 'Avenir Next', Avenir, sans-serif;
+  --font-heading: Optima, Candara, "Segoe UI", sans-serif;
 
   // The landing page's column: 1152 at most, and in a narrower window the
   // width less a margin that shrinks with it.
@@ -186,11 +182,11 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6, .h1, .h2, .h3 {
-  font-family: var(--font-words);
+  font-family: var(--font-heading);
   color: var(--ink);
   line-height: 1.2;
 }
-h1, .h1, h2, .h2, h3, .h3 { font-weight: 800; }
+h1, .h1, h2, .h2, h3, .h3 { font-weight: 700; } // Optima's bold; at 800 it takes its ExtraBlack
 
 h1, .title { font-size: 2.25rem; }
 
@@ -275,28 +271,113 @@ blockquote {
   color: var(--muted);
 }
 
-// Quarto's title block: the page's h1 and, where a page has one, the line
-// under it. As specific as Quarto's `body.nav-sidebar #title-block-header`,
-// which zeroes its margin on the sidebar's pages below 992 wide.
-#title-block-header, body #title-block-header.quarto-title-block {
-  margin-block-end: 1.75rem;
+// Quarto's title block, one layout at every width: a page's categories over its title as a quiet kicker (words, not chips, so they never stack against the pills), the title, the line under it held to a reading measure, then a template's pills (templates/_metadata.yml) or a post's authors and date. The title and the line under it scale with the window. As specific as Quarto's `body.nav-sidebar #title-block-header`, which zeroes its margin on the sidebar's pages below 992 wide. Its last name matches Quarto's own, which takes the room off the line under the title.
+#title-block-header, body #title-block-header.quarto-title-block, #title-block-header.quarto-title-block.default {
+  margin-block-end: 2rem;
 
-  .title { margin: 0 0 0.5rem; }
-  .subtitle, .description {
-    font-size: 1.2rem;
-    line-height: 1.45;
-    color: var(--muted);
+  .quarto-title { display: flex; flex-direction: column; }
+  .title {
     margin: 0;
+    font-size: clamp(1.75rem, 1.15rem + 2.4vw, 2.4rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .quarto-categories {
+    order: -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0;
+    margin: 0 0 0.7rem;
+    padding: 0;
+  }
+  .quarto-categories .quarto-category {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--link);
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 1;
+
+    &:hover { background: none !important; border-color: transparent !important; color: var(--ink) !important; }
+    & + .quarto-category::before { content: "·"; margin: 0 0.6em; color: var(--muted); }
+  }
+
+  .subtitle, .description {
+    max-width: 40em;
+    margin: 0.7rem 0 0;
+    font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.2rem);
+    line-height: 1.5;
+    color: var(--muted);
+    text-wrap: pretty;
+
+    p { margin: 0; }
+  }
+
+  // A template's title, then a short hairline and its pills (templates/_metadata.yml) on the same line: the title wraps in its own room and the pills stand by its middle.
+  .title-row {
+    container: title-row / inline-size;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .title { flex: 0 1 auto; min-width: 0; text-wrap: wrap; } // balanced lines would leave the box wider than its words, and a gap before the hairline
+  }
+  .title-divider {
+    flex: none;
+    width: 1px;
+    height: 1.75rem;
+    background: var(--border-2);
+  }
+  .title-actions {
+    flex: none;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  // A post's authors and date: a row of short columns under the line, each named in the kicker's face.
+  .quarto-title-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin-top: 1.4rem;
+  }
+  .quarto-title-meta-heading {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 1;
+  }
+  .quarto-title-meta-contents p { margin: 0; line-height: 1.5; }
+}
+
+// In a narrow title block (a phone) Live Demo keeps its glyph alone, as GitHub does, so the title keeps its room beside them; its word stays for a screen reader.
+@container title-row (max-width: 32rem) {
+  #title-block-header .title-actions .pill-accent {
+    width: 2rem;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+
+    .pill-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 }
 
-// The breadcrumb over a docs page's title: a quiet label in the chrome's
-// face.
+// The breadcrumb over a docs page's title: a quiet label in the chrome's face.
 .quarto-page-breadcrumbs {
   font-size: 0.8rem;
 
   // darkly lays the trail on a gray band; it stands on the page.
-  .breadcrumb { margin-bottom: 0.5rem; padding: 0; background: none; }
+  .breadcrumb { margin-bottom: 1rem; padding: 0; background: none; }
   .breadcrumb-item, .breadcrumb-item + .breadcrumb-item::before { color: var(--muted); }
   a { color: var(--muted); text-decoration: none; &:hover { color: var(--ink); } }
 }
@@ -1028,25 +1109,27 @@ main.content { padding-bottom: 3em; }
   }
 }
 
-// A pill set in a line of words or beside a title is a size smaller. A product's own mark (its hex) stands before its word as a picture, the size of a glyph.
+// A pill set in a line of words or beside a title is a size smaller.
 .pill.pill-sm {
   height: 2rem;
   padding: 0 0.9rem;
   gap: 0.45rem;
   font-size: 0.875rem;
 }
-.pill > .pill-mark {
-  display: block;
-  flex: none;
-  width: 1.15em;
-  height: 1.15em;
-  margin: 0;
-  object-fit: contain;
+
+// A pill that is its glyph alone (a template title's GitHub) is a round, as tall as it is wide; its name is its tooltip.
+.pill.pill-icon {
+  width: 2.5rem;
+  padding: 0;
+  justify-content: center;
+  &.pill-sm { width: 2rem; }
 }
 
-// The landing page's hero (index.qmd, drawn by _hero.ejs.html), one layout at every width, after pingfan.org's masthead, so the page changes smoothly as the window does. The logo comes first and floats at the right, and the words flow around it: on a wide screen the title, the description and the package sites stand beside it; as the window narrows the logo shrinks and the description runs on under it. The logo, the title, the room above them and the gaps all scale with the window; the logo stands a little above the title on a wide screen. The cards start below the logo.
+// The landing page's hero (index.qmd, drawn by _hero.ejs.html), one layout at every width, after pingfan.org's masthead, so the page changes smoothly as the window does. The logo comes first and floats at the right, and the words flow around it: on a wide screen the title, the description, the package sites and the capsules stand beside it; as the window narrows the logo shrinks and the description runs on under it, and the capsules go under it once they no longer fit beside it. The logo, the title, the room above them and the gaps all scale with the window; the logo stands a little above the title on a wide screen.
 #quarto-content > .home-hero {
   grid-column: page-start / page-end;
+  justify-self: center;
+  width: min(58rem, 100%); // the words and the logo close enough to read as one
   padding: clamp(1.75rem, 6.4vw, 5rem) 0 1rem;
 
   // Quarto aligns the page's main block as a grid item; here it sits in the hero, where that alignment would make it a box of its own that the words could not flow around the logo in.
@@ -1068,35 +1151,55 @@ main.content { padding-bottom: 3em; }
   // The description wraps at a reading measure at every width.
   h1 + p { max-width: 38em; text-wrap: pretty; }
 
-  .home-pills { clear: right; }
-  .pkg-sites, .pkg-sites-pills { justify-content: flex-start; }
 }
 
-/* "Package sites:" label + the two pills, set left in the hero at every width. The two pills stay together as one wrapping unit, so on a narrow screen the label sits on its own line with both pills below it. */
+// The package sites, under the description (chunks/description.qmd, on the landing page and About): their label, a short hairline, then the two sites, each its hex before its name in the ink, with no line under it until the pointer comes. In a narrow column the label takes a line of its own and the hairline goes.
 .pkg-sites {
-  display: inline-flex;
+  container: pkg-sites / inline-size;
+  margin: 1.1rem 0 0;
+}
+.pkg-sites-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem 0.6rem;
-  max-width: 100%; // cap to the line so items wrap instead of overflowing
+  gap: 0.35rem 0.85rem;
 }
-
-.pkg-sites-pills {
-  display: inline-flex;
+.pkg-sites-label { color: var(--muted); }
+.pkg-sites-divider {
+  flex: none;
+  width: 1px;
+  height: 1.1em;
+  background: var(--border-2);
+}
+.pkg-sites-links {
+  display: flex;
   flex-wrap: nowrap;
+  gap: 1.1rem;
+}
+main.content a.pkg-site {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+  gap: 0.4em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 160ms var(--ease);
+
+  img { flex: none; width: 1.15em; height: 1.15em; object-fit: contain; }
+  &:hover, &:focus-visible { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+}
+@container pkg-sites (max-width: 23rem) {
+  .pkg-sites-label { flex-basis: 100%; }
+  .pkg-sites-divider { display: none; }
 }
 
-/* Home page navigation: the four sections as capsules, in the shape of the package-site pills, each one link to its page. Each takes a key of the template banners (About slate, Templates mauve, Docs sage, FAQ ochre): the panel washed faintly in the key, its hairline the key mixed into the border, the icon in the key on a deeper wash of it in a circle, then the name in the chrome's face. Under the pointer the border turns full key and the wash deepens; pressed, the capsule gives a little. Four to a row, two on a phone, the row no wider than a reading line. */
 .home-pills {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 2.5rem 0 1.5rem;
-  max-width: 52rem;
+  margin: 2rem 0 1.5rem;
+  min-width: min(19rem, 100%);
+  max-width: 34rem;
 }
 
 $home-keys: (1: slate, 2: mauve, 3: sage, 4: ochre);
@@ -1152,13 +1255,9 @@ body.quarto-dark .home-pill {
 }
 body.quarto-dark .home-pill-label i { background: color-mix(in oklab, var(--k) 18%, var(--panel)); }
 
-// Below 700 wide, where four no longer fit, two to a row, a little smaller, the row held to a phone's width.
+// Below 700 wide the capsules are a little smaller.
 @media (max-width: 699.98px) {
-  .home-pills {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-    max-width: 32rem;
-  }
+  .home-pills { gap: 0.6rem; }
   .home-pill { height: 50px; padding: 0 0.9rem 0 6px; }
   .home-pill-label {
     gap: 0.6rem;
@@ -1210,7 +1309,7 @@ body.quarto-dark .home-pill-label i { background: color-mix(in oklab, var(--k) 1
   align-items: center;
   gap: 0.55rem;
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 700;
 
   .bi { color: var(--accent); font-size: 1.05em; }
 }
@@ -1792,8 +1891,7 @@ $card-keys: (
 // A chip: the chrome's face, a hairline, the muted ink; the accent under the
 // pointer.
 .quarto-category,
-.listing-category,
-.quarto-title .quarto-categories .quarto-category {
+.listing-category {
   display: inline-flex;
   align-items: center;
   padding: 0.1em 0.6em;
@@ -1879,19 +1977,6 @@ $template-banners: (
       transform: translateY(0);
     }
   }
-}
-
-// A template's title is followed by its pills (templates/_metadata.yml): GitHub, and a live demo where there is one, the one thing the page is for. They stand on the title's line, by their middles.
-#title-block-header h1.title .title-actions {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-left: 0.75rem;
-  vertical-align: middle;
-  position: relative;
-  top: -0.1em;
-  line-height: 1;
 }
 
 // ---- Images ----

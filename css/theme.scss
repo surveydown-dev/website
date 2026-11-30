@@ -1431,9 +1431,10 @@ main.content .tool {
   }
   > .glyph::before { width: 1.15em; height: 1.15em; flex: none; }
   > .glyph-quarto::before { @include glyph-in-color(map-get($glyphs, "quarto-color")); }
-  // Shiny and PostgreSQL in their official logos, as files: Shiny's hex sticker (Posit's hex-stickers) and PostgreSQL's Slonik (its press kit). Each fills its whole picture where a Tabler mark leaves a margin on its grid, so each is drawn smaller in its box to stand as tall as Quarto's disc: the narrow hex at 86%, Slonik at 80%.
+  // Shiny, PostgreSQL and Positron in their official logos, as files: Shiny's hex sticker (Posit's hex-stickers), PostgreSQL's Slonik (its press kit) and Positron's icon (its repository). Each fills its whole picture where a Tabler mark leaves a margin on its grid, so each is drawn smaller in its box to stand as tall as Quarto's disc: the narrow hex at 86%, Slonik at 80%, Positron's square at 80%.
   > .glyph-shiny::before { -webkit-mask: none; mask: none; background: url("/images/logo-shiny.svg") center / auto 86% no-repeat; }
   > .glyph-postgresql::before { -webkit-mask: none; mask: none; background: url("/images/logo-postgresql.svg") center / auto 80% no-repeat; }
+  > .glyph-positron::before { -webkit-mask: none; mask: none; background: url("/images/logo-positron.svg") center / auto 80% no-repeat; }
   @each $name, $color in $tool-tints {
     > .glyph-#{$name}::before { @include glyph-in-color(str-replace(map-get($glyphs, $name), "'black'", "'#{$color}'")); }
   }

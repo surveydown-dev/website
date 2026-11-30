@@ -1213,13 +1213,17 @@ main.content a.pkg-site {
   .pkg-sites-divider { display: none; }
 }
 
+// The one thing the landing page is for, under the package sites: Get started, in the accent.
+.home-actions > p { margin: 1.6rem 0 0; }
+
+// The four sections, two by two at every width, each a card in its banner color: its icon on a round of that color, then its name over a line on what it holds. The whole card is one link; under the pointer its edge takes the color and its wash deepens, and a press is a small give.
 .home-pills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr; // every row as tall as the tallest, so the four cards are one size
   gap: 0.75rem;
   margin: 2rem 0 1.5rem;
-  min-width: min(19rem, 100%);
-  max-width: 34rem;
+  max-width: 38em;
 }
 
 $home-keys: (1: slate, 2: mauve, 3: sage, 4: ochre);
@@ -1229,38 +1233,25 @@ $home-keys: (1: slate, 2: mauve, 3: sage, 4: ochre);
 
 .home-pill {
   --k: var(--accent);
-  display: flex;
-  align-items: center;
-  height: 56px;
-  box-sizing: border-box;
-  padding: 0 1rem 0 7px;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 0.8rem;
+  row-gap: 0.15rem;
+  padding: 0.85rem 1rem 0.9rem 0.85rem;
   border: 1px solid color-mix(in oklab, var(--k) 28%, var(--border));
-  border-radius: 999px;
+  border-radius: 16px;
   background: color-mix(in oklab, var(--k) 6%, var(--sheet));
   text-decoration: none !important;
   color: inherit;
+  font-family: var(--font-chrome);
   transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 120ms var(--ease);
 
   &:hover, &:active { border-color: var(--k); background: color-mix(in oklab, var(--k) 11%, var(--sheet)); color: inherit; }
-  &:active { transform: scale(0.97); }
-}
-body.quarto-dark .home-pill {
-  background: color-mix(in oklab, var(--k) 8%, var(--panel));
-  &:hover, &:active { background: color-mix(in oklab, var(--k) 14%, var(--panel)); }
-}
+  &:active { transform: scale(0.98); }
 
-.home-pill-label {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-width: 0;
-  font-family: var(--font-chrome);
-  font-size: 0.97rem;
-  font-weight: 600;
-  color: var(--ink);
-
-  i {
-    flex-shrink: 0;
+  > i {
+    grid-row: 1 / span 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1273,23 +1264,59 @@ body.quarto-dark .home-pill {
     color: var(--k);
   }
 }
-body.quarto-dark .home-pill-label i { background: color-mix(in oklab, var(--k) 18%, var(--panel)); }
+body.quarto-dark .home-pill {
+  background: color-mix(in oklab, var(--k) 8%, var(--panel));
+  &:hover, &:active { background: color-mix(in oklab, var(--k) 14%, var(--panel)); }
+  > i { background: color-mix(in oklab, var(--k) 18%, var(--panel)); }
+}
 
-// Below 700 wide the capsules are a little smaller.
+.home-pill-label {
+  align-self: center;
+  min-height: 1.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.home-pill-desc {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+// Below 700 wide the cards are a little smaller.
 @media (max-width: 699.98px) {
   .home-pills { gap: 0.6rem; }
-  .home-pill { height: 50px; padding: 0 0.9rem 0 6px; }
-  .home-pill-label {
-    gap: 0.6rem;
-    font-size: 0.94rem;
-    i { width: 36px; height: 36px; font-size: 1.1rem; }
+  .home-pill {
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 0.7rem;
+    padding: 0.75rem 0.9rem 0.8rem 0.75rem;
+    > i { width: 36px; height: 36px; font-size: 1.1rem; }
   }
+  .home-pill-label { font-size: 0.94rem; }
 }
-// On the narrowest phones the capsules close up so every name fits.
+// On a phone the icon stands beside the name and the line runs under both, across the card.
+@media (max-width: 479.98px) {
+  .home-pill {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 0.55rem;
+    row-gap: 0.45rem;
+    padding: 0.7rem 0.8rem 0.8rem 0.7rem;
+    > i { grid-row: 1; width: 32px; height: 32px; font-size: 1rem; }
+  }
+  .home-pill-desc { grid-column: 1 / -1; }
+}
+// On the narrowest phones the icon and the name close up so every name fits.
 @media (max-width: 359.98px) {
-  .home-pill { padding-right: 0.7rem; }
-  .home-pill-label { gap: 0.5rem; font-size: 0.86rem; }
-  .home-pill-label i { width: 32px; height: 32px; font-size: 1rem; }
+  .home-pill {
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 0.4rem;
+    padding: 0.65rem 0.65rem 0.75rem 0.6rem;
+    > i { width: 26px; height: 26px; font-size: 0.9rem; }
+  }
+  .home-pill-label { font-size: 0.86rem; }
 }
 
 // ---- The docs page ----

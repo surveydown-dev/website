@@ -1209,68 +1209,68 @@
     "href": "blog/2024-08-21-introducing-surveydown/index.html#reactivity",
     "title": "Introducing surveydown: A markdown-based framework for generating surveys with Quarto and shiny",
     "section": "Reactivity",
-    "text": "Reactivity\nOne other feature that is particularly powerful is the ability to use R code in your survey via Shiny’s reactive programming. This allows you to make your survey more interactive and to use the full power of R to create custom functionality.\nDemo 1: Displaying content based on previous responses\nLet’s say you wanted to create a survey that asked the respondent’s name, and then displayed a personalized message based on their name. You could do this by first asking their name:\n\nsd_question(\n  type  = \"text\",\n  id    = \"name\",\n  label = \"What is your name?\"\n)\n\nThen you can use the sd_display_value(\"name\") function to display the value of the name question in other parts of your survey. For example:\n\nWelcome, `r sd_display_value(\"name\")`!\n\nWhich would render as something like “Welcome, Dave!” (assuming the respondent entered “Dave” in the name question). This works because the sd_display_value() function is reactive, meaning it will update the display based on the respondent’s responses.\nDemo 2: Displaying randomized question labels\nLet’s say you wanted to show a series of questions, but you wanted to randomize the labels shown for each question. You could do this by first defining a list of labels, and then using the sd_question_reactive() function to create a question that will display a random label from the list.\nFor example, let’s ask the respondent to rate different car brands from a random set of brands. You could first pre-define the randomized sets of brands for each respondent and store it as a csv file, like this:\n\nbrands &lt;- c(\"Toyota\", \"Ford\", \"Chevrolet\", \"Honda\", \"Nissan\", \"Tesla\")\ndesign &lt;- data.frame(\n  respondent_id = rep(1:10, each = 3),\n  brand = unlist(lapply(1:10, function(x) sample(brands, 3, replace = FALSE)))\n)\nwrite_csv(design, \"design.csv\")\n\nThis would make a design file that looks like this:\n\n\n#&gt;   respondent_id  brand\n#&gt; 1             1  Honda\n#&gt; 2             1   Ford\n#&gt; 3             1  Tesla\n#&gt; 4             2  Honda\n#&gt; 5             2  Tesla\n#&gt; 6             2 Toyota\n\n\nNote that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).\nThen in your server code chunk, you could read in the design file and use it to randomize the labels for each question based on a randomly chosen respondent:\n\ndesign &lt;- read_csv(\"design.csv\")\nresp_id &lt;- sample(design$respondent_id, 1)\ndf_resp &lt;- design %&gt;% filter(respondent_id == resp_id)\n\noptions &lt;- c(1, 2, 3)\nnames(options) &lt;- df_resp$brand\n\nsd_question_reactive(\n  type  = \"mc\",\n  id    = \"brands\",\n  label = \"Which of these brands do you like best?\",\n  option = options\n)\n\nHere the sd_question_reactive() function is used because the labels depend on the randomly chosen respondent. This means the labels will be different for each respondent.\nSince this is a reactive question, this code must be placed inside the server code chunk, not where you want it to appear in the survey. To define where in the survey the question should appear, you use the sd_display_question() function with the id set to the same value as the id in the sd_question_reactive() function, like this:\n\nsd_display_question(id = \"brands\")\n\nNow the brands question will be displayed in the survey where you put this code chunk.\nNote that all question responses are automatically saved to the database, but if you wanted to store some other value (e.g. the randomly chosen respondent_id), you could do that with the sd_store_value() function, like this:\n\nsd_store_value(resp_id)"
+    "text": "Reactivity\nOne other feature that is particularly powerful is the ability to use R code in your survey via Shiny’s reactive programming. This allows you to make your survey more interactive and to use the full power of R to create custom functionality.\nDemo 1: Displaying content based on previous responses\nLet’s say you wanted to create a survey that asked the respondent’s name, and then displayed a personalized message based on their name. You could do this by first asking their name:\n\nsd_question(\n  type  = \"text\",\n  id    = \"name\",\n  label = \"What is your name?\"\n)\n\nThen you can use the sd_display_value(\"name\") function to display the value of the name question in other parts of your survey. For example:\n\nWelcome, `r sd_display_value(\"name\")`!\n\nWhich would render as something like “Welcome, Dave!” (assuming the respondent entered “Dave” in the name question). This works because the sd_display_value() function is reactive, meaning it will update the display based on the respondent’s responses.\nDemo 2: Displaying randomized question labels\nLet’s say you wanted to show a series of questions, but you wanted to randomize the labels shown for each question. You could do this by first defining a list of labels, and then using the sd_question_reactive() function to create a question that will display a random label from the list.\nFor example, let’s ask the respondent to rate different car brands from a random set of brands. You could first pre-define the randomized sets of brands for each respondent and store it as a csv file, like this:\n\nbrands &lt;- c(\"Toyota\", \"Ford\", \"Chevrolet\", \"Honda\", \"Nissan\", \"Tesla\")\ndesign &lt;- data.frame(\n  respondent_id = rep(1:10, each = 3),\n  brand = unlist(lapply(1:10, function(x) sample(brands, 3, replace = FALSE)))\n)\nwrite_csv(design, \"design.csv\")\n\nThis would make a design file that looks like this:\n\n\n#&gt;   respondent_id     brand\n#&gt; 1             1     Tesla\n#&gt; 2             1    Nissan\n#&gt; 3             1     Honda\n#&gt; 4             2     Honda\n#&gt; 5             2 Chevrolet\n#&gt; 6             2      Ford\n\n\nNote that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).\nThen in your server code chunk, you could read in the design file and use it to randomize the labels for each question based on a randomly chosen respondent:\n\ndesign &lt;- read_csv(\"design.csv\")\nresp_id &lt;- sample(design$respondent_id, 1)\ndf_resp &lt;- design %&gt;% filter(respondent_id == resp_id)\n\noptions &lt;- c(1, 2, 3)\nnames(options) &lt;- df_resp$brand\n\nsd_question_reactive(\n  type  = \"mc\",\n  id    = \"brands\",\n  label = \"Which of these brands do you like best?\",\n  option = options\n)\n\nHere the sd_question_reactive() function is used because the labels depend on the randomly chosen respondent. This means the labels will be different for each respondent.\nSince this is a reactive question, this code must be placed inside the server code chunk, not where you want it to appear in the survey. To define where in the survey the question should appear, you use the sd_display_question() function with the id set to the same value as the id in the sd_question_reactive() function, like this:\n\nsd_display_question(id = \"brands\")\n\nNow the brands question will be displayed in the survey where you put this code chunk.\nNote that all question responses are automatically saved to the database, but if you wanted to store some other value (e.g. the randomly chosen respondent_id), you could do that with the sd_store_value() function, like this:\n\nsd_store_value(resp_id)"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "",
     "text": "Intro to surveydown by JP Helveston"
   },
   {
     "objectID": "about.html#overview",
     "href": "about.html#overview",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "",
     "text": "Intro to surveydown by JP Helveston"
   },
   {
     "objectID": "about.html#what-is-surveydown",
     "href": "about.html#what-is-surveydown",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "What is surveydown?",
     "text": "What is surveydown?\n\n\n\n\nsurveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.\n\n  \n    Package sites\n    \n    surveydownsdstudio\n  \n\n\nHere’s how it works:\n\nDesign your survey as a Quarto document using markdown and R code.\nRender your survey into a Shiny app that can be hosted online and sent to respondents.\nStore survey response data in a PostgreSQL database. We recommend Supabase as a free, secure, and easy to use option.\n\nThe surveydown R package provides functions to bring this all together.\nWe recommend reading the Getting Started page to get a sense of how to use surveydown and perform your basic setups. The rest of the documentation covers more details on how to use surveydown.\n\nClick here to get started!"
   },
   {
     "objectID": "about.html#why-surveydown",
     "href": "about.html#why-surveydown",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "Why surveydown?",
     "text": "Why surveydown?\nMost survey platforms use graphic interfaces or spreadsheets to define survey content, making version control, collaboration, and reproducibility difficult or impossible. Surveydown was designed to address these problems. As an open-source, markdown-based platform, all survey content is defined using plain text (markdown and R code) in two files:\n\n\nsurvey.qmd: A Quarto document that contains the survey content (pages, questions, etc).\n\napp.R: An R script defining a shiny app that contains global settings (libraries, database configuration, etc.) and server configuration options (e.g., conditional page skipping / conditional display, etc.).\n\nThis approach makes it easy to reproduce, share, and version control your surveys with common tools like Git. And since all survey data is stored in a PostgreSQL database, you have total control over where your survey data lives. We recommend Supabase as a free, secure, and easy to use option.\nIn case you’re interested in the background behind the project, this blog post provides something of an origin story. Note that the design discussed in the post is now quite outdated with what ultimately became surveydown."
   },
   {
     "objectID": "about.html#authors",
     "href": "about.html#authors",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "Authors",
     "text": "Authors\nThe surveydown project is led by professor John Paul Helveston at George Washington University and was originally developed in collaboration with his students Pingfan Hu and Bogdan Bunea.\nAs an open-source package, surveydown now has many more contributors who have added features and improved the project over time. See the Contributors’ Page for details.\n\n\n\n\n\n\nJohn Paul Helveston, Ph.D.\nJohn Paul Helveston is an Associate Professor in the Department of Engineering Management and Systems Engineering at George Washington University. Professor Helveston is the core designer and developer, and maintainer of both the surveydown project and this documentation website.\n\n\n\n\n\n\n\nPingfan Hu\nPingfan Hu is a Ph.D. student in Systems Engineering at George Washington University, supervised by professor Helveston. Pingfan is mainly responsible for UI design, user interactions, and website maintenance.\n\n\n\n\n\n\n\nBogdan Bunea\nBogdan Bunea is an undergraduate student majoring in Systems Engineering and minoring in Computer Science at George Washington University. Bogdan is mainly responsible for database connection and data management."
   },
   {
     "objectID": "about.html#license",
     "href": "about.html#license",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "License",
     "text": "License\nSee the License page on the source code repository."
   },
   {
     "objectID": "about.html#publication",
     "href": "about.html#publication",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "Publication",
     "text": "Publication\nAn associated paper in PLOS One about surveydown is available at https://doi.org/10.1371/journal.pone.0331002"
   },
   {
     "objectID": "about.html#citation",
     "href": "about.html#citation",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "Citation",
     "text": "Citation\nIf you use this package in a publication, please cite the PLOS One article associated with it! You can get the citation information by typing citation(\"surveydown\") into R, or copying below.\n\n\n\n\n\n\nNoteSuggested citation\n\n\n\nHu P, Bunea B, Helveston J (2025). “surveydown: An open-source, markdown-based platform for programmable and reproducible surveys.” PLOS One, 20(8). doi:10.1371/journal.pone.0331002\n\n\nA BibTeX entry for LaTeX users is\n@Article{,\n    title = {surveydown: An open-source, markdown-based platform for programmable and reproducible surveys},\n    author = {Pingfan Hu and Bogdan Bunea and John Paul Helveston},\n    journal = {PLOS One},\n    year = {2025},\n    volume = {20},\n    number = {8},\n    doi = {10.1371/journal.pone.0331002},\n}"
   },
   {
     "objectID": "about.html#funding",
     "href": "about.html#funding",
-    "title": "surveydown.org",
+    "title": "About",
     "section": "Funding",
     "text": "Funding\nThis project was partially supported by a grant from the Alfred P. Sloan Foundation, Grant Number G-2023-20976 awarded to PI John Paul Helveston."
   },

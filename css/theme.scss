@@ -624,14 +624,12 @@ $seg: 32px;
   padding-left: 2px !important;
   border-left: 1px solid var(--w-border) !important;
   border-radius: 8px 0 0 8px !important;
-  &::after { left: 4px; }
 }
 @mixin capsule-last {
   width: $seg + 2 !important;
   padding-right: 2px !important;
   border-right: 1px solid var(--w-border) !important;
   border-radius: 0 8px 8px 0 !important;
-  &::after { right: 4px; }
 }
 
 // The tools take Bootstrap icon names in Quarto; each is drawn as the
@@ -685,6 +683,8 @@ $seg: 32px;
 }
 
 // The search closes the capsule, its glass the set's.
+// Its wrappers are flex boxes, so the button sits on no line of text and lines up with the other segments.
+.navbar #quarto-search, .navbar #quarto-search .aa-Autocomplete { display: flex; }
 .navbar #quarto-search { margin: 0 !important; }
 .navbar .aa-DetachedSearchButton {
   @include capsule-seg;
@@ -772,7 +772,7 @@ $seg: 32px;
   &::after {
     content: "";
     position: absolute;
-    inset: 2px 2px 2px 4px;
+    inset: 2px;
     border-radius: 6px;
     background: var(--w-bg-hover);
     opacity: 0;

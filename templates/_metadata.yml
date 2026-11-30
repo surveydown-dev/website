@@ -15,7 +15,7 @@ include-after-body:
          project-level one in _quarto.yml, so the site's script is repeated here. -->
     <script src="/js/site.js"></script>
     <script>
-    // A template's title is followed by a short hairline and its pills on its line (css/theme.scss): "Live Demo" in the accent where the template has one, a glyph before its word, then GitHub, its glyph alone.
+    // A template's title is followed by a short hairline and its pills on its line (css/theme.scss): GitHub, its glyph alone, then "Live Demo" in the accent where the template has one, a glyph before its word.
     document.addEventListener('DOMContentLoaded', function () {
       var data = document.getElementById('template-links');
       var h1 = document.querySelector('#title-block-header h1.title');
@@ -40,8 +40,8 @@ include-after-body:
         if (label) { a.setAttribute('aria-label', label); a.title = label; }
         wrap.appendChild(a);
       }
-      if (demo) add(demo, 'pill-accent i-app-window', 'Live Demo');
       if (repo) add(repo, 'pill-icon i-github-mark', '', 'GitHub');
+      if (demo) add(demo, 'pill-accent i-app-window', 'Live Demo');
       var row = document.createElement('div');
       row.className = 'title-row';
       h1.before(row);

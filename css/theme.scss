@@ -200,13 +200,12 @@ main.content {
   h3 { margin: 2rem 0 0.5rem; }
   h4 { margin: 1.5rem 0 0.4rem; }
 }
+// Quarto takes the top margin off a page's first section heading; under the title block's short gap it keeps a little, so a heading right under the title stands apart from it.
+body main.content > section:first-of-type > h2:first-child { margin-top: 2rem; } // more specific than Quarto's, which comes later; it collapses into the title block's gap, so the larger counts
 
 p, ul, ol, table { margin-bottom: 1rem; }
 
-// The soft line between sections: the hairline's color, fading out at both
-// ends. A docs page draws it in the air over each h2 after the first, a
-// little nearer the words before it than the heading after; the landing
-// page between its bands (`.rule`).
+// The soft line between sections: the hairline's color, fading out at both ends. A docs page draws it in the air over each h2 after the first, as far from the words before it as from the heading's capitals after (the heading's own room over its capitals, about 6px, is taken off its margin); the landing page between its bands (`.rule`).
 $rule-soft: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
 
 body.nav-sidebar main.content > section.level2 + section.level2 {
@@ -214,10 +213,10 @@ body.nav-sidebar main.content > section.level2 + section.level2 {
     content: "";
     display: block;
     height: 1px;
-    margin-top: 2.5rem;
+    margin-top: 2.1rem;
     background: $rule-soft;
   }
-  > h2:first-child { margin-top: 2.75rem; }
+  > h2:first-child { margin-top: 1.7rem; }
 }
 
 // Air between a list's items, in the words alone: the breadcrumb, a
@@ -271,9 +270,9 @@ blockquote {
   color: var(--muted);
 }
 
-// Quarto's title block, one layout at every width: a page's categories over its title as a quiet kicker (words, not chips, so they never stack against the pills), the title, the line under it held to a reading measure, then a template's pills (templates/_metadata.yml) or a post's authors and date. The title and the line under it scale with the window. As specific as Quarto's `body.nav-sidebar #title-block-header`, which zeroes its margin on the sidebar's pages below 992 wide. Its last name matches Quarto's own, which takes the room off the line under the title.
+// Quarto's title block, one layout at every width: the title (a page's category chips stand on its breadcrumb's line, below), the line under it held to a reading measure, then a template's pills (templates/_metadata.yml) or a post's authors and date. The title and the line under it scale with the window. As specific as Quarto's `body.nav-sidebar #title-block-header`, which zeroes its margin on the sidebar's pages below 992 wide. Its last name matches Quarto's own, which takes the room off the line under the title.
 #title-block-header, body #title-block-header.quarto-title-block, #title-block-header.quarto-title-block.default {
-  margin-block-end: 2rem;
+  margin-block-end: 1.1rem;
 
   .quarto-title { display: flex; flex-direction: column; }
   .title {
@@ -283,31 +282,16 @@ blockquote {
     text-wrap: balance;
   }
 
-  .quarto-categories {
+  // A page with no breadcrumb (a blog post) keeps its category chips over its title.
+  .quarto-title > .quarto-categories {
     order: -1;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.3rem 0;
-    margin: 0 0 0.7rem;
+    gap: 0.35rem;
+    margin: 0 0 0.8rem;
     padding: 0;
   }
-  .quarto-categories .quarto-category {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    color: var(--link);
-    font-family: var(--font-ui);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    opacity: 1;
-
-    &:hover { background: none !important; border-color: transparent !important; color: var(--ink) !important; }
-    & + .quarto-category::before { content: "·"; margin: 0 0.6em; color: var(--muted); }
-  }
+  .quarto-categories .quarto-category { margin: 0; } // Quarto spaces them with a margin; the gap does
 
   .subtitle, .description {
     max-width: 40em;
@@ -341,13 +325,15 @@ blockquote {
     gap: 0.5rem;
   }
 
-  // A post's authors and date: a row of short columns under the line, each named in the kicker's face.
+  // A post's authors and date: a row of short columns under the line, each named in Maple Mono.
   .quarto-title-meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 2.5rem;
     margin-top: 1.4rem;
   }
+  // Quarto writes the block on every page, empty where a page has no authors or date; empty, it takes no room.
+  .quarto-title-meta:not(:has(*)) { display: none; }
   .quarto-title-meta-heading {
     margin: 0 0 0.25rem;
     font-family: var(--font-ui);
@@ -380,6 +366,40 @@ blockquote {
   .breadcrumb { margin-bottom: 1rem; padding: 0; background: none; }
   .breadcrumb-item, .breadcrumb-item + .breadcrumb-item::before { color: var(--muted); }
   a { color: var(--muted); text-decoration: none; &:hover { color: var(--ink); } }
+}
+
+// A page's category chips stand at the right end of its breadcrumb's line (js/site.js): over the title on a wide screen, in the bar under the navbar on a narrow one.
+.crumb-categories {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+}
+@media (min-width: 992px) {
+  #title-block-header .quarto-title-breadcrumbs:has(> .crumb-categories) {
+    display: flex !important;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    .breadcrumb { margin-bottom: 0; }
+  }
+}
+// In the phone's bar the trail keeps to one line beside the chips, a long page name cut short at its end, and the chips are a size smaller.
+.quarto-secondary-nav {
+  .quarto-page-breadcrumbs { min-width: 0; }
+  .breadcrumb { flex-wrap: nowrap; }
+  .breadcrumb-item { white-space: nowrap; }
+  .breadcrumb-item:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  .crumb-categories {
+    gap: 0.3rem;
+    padding-left: 0.6rem;
+
+    .quarto-category { padding: 0.1em 0.45em; font-size: 0.64rem; }
+  }
 }
 
 // A page with an empty title (the landing page) leaves an empty title
@@ -1478,6 +1498,18 @@ html body p > code:not(.sourceCode):first-child { margin-left: 0; }
 // Inline code inside a link takes the link's color and underline, so it
 // still reads as a link.
 html body a > code:not(.sourceCode) { color: inherit; text-decoration: inherit; }
+// Code in a heading or in the table of contents (a name the reader sees in the words, as each heading on Question Types is a type's name) keeps its face alone: no plate, no hairline, the heading's or the entry's own ink.
+html body :is(h1, h2, h3, h4, h5, h6) > code:not(.sourceCode),
+html body nav[role="doc-toc"] code:not(.sourceCode) {
+  color: inherit;
+  font-weight: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font-size: 0.92em;
+}
 
 div.sourceCode,
 pre:not(.sourceCode) {
@@ -1888,15 +1920,14 @@ $card-keys: (
 }
 
 // ---- Categories ----
-// A chip: the chrome's face, a hairline, the muted ink; the accent under the
-// pointer.
+// A chip: a rectangle with round corners in Maple Mono, a hairline, the muted ink; the accent under the pointer. Quarto makes a title's chips links to their listing; the link takes the chip's ink.
 .quarto-category,
 .listing-category {
   display: inline-flex;
   align-items: center;
-  padding: 0.1em 0.6em;
+  padding: 0.15em 0.55em;
   border: 1px solid var(--border-2);
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted);
   font-family: var(--font-ui);
@@ -1906,6 +1937,8 @@ $card-keys: (
   opacity: 1;
   cursor: pointer;
   transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+
+  a { color: inherit; text-decoration: none; }
 
   &:hover {
     background: var(--wash) !important;

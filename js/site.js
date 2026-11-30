@@ -19,6 +19,32 @@
   }
 })();
 
+// ---- Categories on the breadcrumb's line ----
+// A page's category chips stand at the right end of its breadcrumb's line (css/theme.scss): the chips themselves on the wide screen's line over the title, a copy in the phone's bar under the navbar. Quarto turns each chip into a link to its listing once it has found the listing, after the page has loaded, so the copy follows the chips. A page with no breadcrumb (a blog post) keeps them over its title.
+(function () {
+  function place() {
+    var cats = document.querySelector('#title-block-header .quarto-categories');
+    var wide = document.querySelector('#title-block-header .quarto-title-breadcrumbs');
+    var bar = document.querySelector('.quarto-secondary-nav .container-fluid');
+    if (!cats || (!wide && !bar)) return;
+    cats.classList.add('crumb-categories');
+    if (bar) {
+      var copy = cats.cloneNode(true);
+      bar.appendChild(copy);
+      new MutationObserver(function () {
+        copy.replaceChildren.apply(copy, Array.prototype.map.call(cats.childNodes, function (n) { return n.cloneNode(true); }));
+      }).observe(cats, { childList: true, subtree: true });
+    }
+    if (wide) wide.appendChild(cats);
+    else cats.hidden = true;
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', place);
+  } else {
+    place();
+  }
+})();
+
 // ---- Scroll Animations ----
 // A template card rises and fades in as it comes into view, once. When its
 // fade has ended, the classes are dropped so they stop owning the card's

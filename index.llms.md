@@ -4,4 +4,6 @@
 
 Package sites [![](./images/mark-surveydown.png)surveydown](https://pkg.surveydown.org/)[![](./images/mark-sdstudio.png)sdstudio](https://sdstudio.surveydown.org/)
 
-[About](about.llms.md) [Templates](templates.llms.md) [Docs](docs.llms.md) [FAQ](faq.llms.md)
+[Get started](docs/getting-started.llms.md)
+
+[AboutWhy surveydown exists, its technology, and who made it.](about.llms.md) [Templates17 survey templates to start from or hand to your AI agent.](templates.llms.md) [DocsEverything about surveydown, to read or hand to your AI agent.](docs.llms.md) [FAQHelp with startup, installation, customization, and databases.](faq.llms.md)

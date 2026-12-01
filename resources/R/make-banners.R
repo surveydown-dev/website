@@ -3,7 +3,7 @@
 # by the hairline engine of the ph-image skill (styles/hairline.js is a verbatim
 # copy of it), which the Templates page also runs live.
 #
-# Run from the website repo root: Rscript make-banners.R [id ...]
+# Run from the website repo root: Rscript resources/R/make-banners.R [id ...]
 # With no ids, every banner. Requires the ph-image skill (its hairline
 # shooter, hairline/shoot.R), Google Chrome, and the fonts Optima and
 # Maple Mono installed.

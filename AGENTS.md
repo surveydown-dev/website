@@ -32,13 +32,13 @@ This is the source code for the [surveydown.org](https://surveydown.org/) websit
 - **templates/*.qmd** - Live examples and templates for different survey types
 - **blog/*.qmd** - Blog posts and announcements  
 - **styles/** - Custom styling (templates.css, theme.scss), the landing page's hero template (`_hero.ejs.html`) and the site's scripts (`site.js`, `hairline.js`)
-- **resources/** - What the pages draw on: `chunks/` (reusable content snippets included across pages), `files/` (data read by the docs' live examples) and `images/` (logos, screenshots and diagrams)
+- **resources/** - What the pages draw on: `chunks/` (reusable content snippets included across pages), `files/` (data read by the docs' live examples), `images/` (logos, screenshots and diagrams) and `R/` (the scripts that redraw the template banners and the question screenshots, run from the repo root)
 - **_site/** - Generated website output (git-ignored)
 
 ### Key Architecture Concepts
 - **Documentation structure**: Organized into logical sections (Survey Basics, Question Development, Survey Design Concepts, etc.) as defined in the sidebar navigation
 - **Template system**: one page per template in `templates/`, with its GitHub repo, a live demo on Posit Connect Cloud where there is one, and its walkthrough video (served by jsDelivr from the template's repo)
-- **Template banners**: drawn in code by the ph-image skill's hairline engine (`styles/hairline.js`, a verbatim copy of the skill's `hairline/engine.js`; `make-banners.R` refuses to shoot when they differ, so a change to one is copied to the other). from `templates/banners/specs.js`. `Rscript make-banners.R [id ...]` shoots `templates/banners/{id}.png` and `{id}-dark.png`; the Templates page draws them live, moving under the pointer and following the appearance. A banner carries its template's title, whole (the listing card shows only the description and the categories), and the template's own questions and options where they fit. A new template needs a spec, a shot, and its name in the dark-twin list in `styles/theme.scss`; a new category needs its banner color in that file's `$card-keys` too.
+- **Template banners**: drawn in code by the ph-image skill's hairline engine (`styles/hairline.js`, a verbatim copy of the skill's `hairline/engine.js`; `resources/R/make-banners.R` refuses to shoot when they differ, so a change to one is copied to the other). from `templates/banners/specs.js`. `Rscript resources/R/make-banners.R [id ...]` shoots `templates/banners/{id}.png` and `{id}-dark.png`; the Templates page draws them live, moving under the pointer and following the appearance. A banner carries its template's title, whole (the listing card shows only the description and the categories), and the template's own questions and options where they fit. A new template needs a spec, a shot, and its name in the dark-twin list in `styles/theme.scss`; a new category needs its banner color in that file's `$card-keys` too.
 - **Content reuse**: Common content stored in `resources/chunks/` and included via Quarto's include directive
 - **R dependencies**: Listed in DESCRIPTION file, includes core packages like surveydown, dplyr, leaflet, plotly
 
@@ -75,5 +75,4 @@ The site uses a two-sidebar approach:
 ### R Code Integration
 - R code blocks are set to `eval: false` by default (see _quarto.yml execute settings)
 - Use `#| eval: true` for blocks that should execute
-- Common R setup in `_common.R` for shared functions
 - Knitr options configured for clean output formatting

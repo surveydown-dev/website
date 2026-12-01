@@ -3,7 +3,7 @@
 # (see resources/chunks/question-screenshot-note.qmd).
 #
 # Run from the website repo root, with the current surveydown version
-# installed: Rscript make-screenshots.R
+# installed: Rscript resources/R/make-screenshots.R
 # Requires: surveydown, shiny, chromote, and Google Chrome.
 
 library(chromote)

@@ -873,6 +873,8 @@ $footer-h: 38.25px;
 body { padding-bottom: $footer-h; }
 // Quarto holds the page at least a window tall to push an in-flow footer to the foot (quarto-nav.js writes the height inline); this footer is fixed, so a short page would only scroll by the footer's room and hide the navbar.
 .quarto-container { min-height: 0 !important; }
+// For the same reason, Quarto's last page row, at least 60px for an in-flow footer, takes only the height of what is in it: the page navigation on a docs or template page, nothing on the landing page.
+.page-rows-contents { grid-template-rows: [content-top] minmax(max-content, 1fr) [content-bottom] max-content [page-bottom]; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
 
 .nav-footer {
@@ -1150,10 +1152,11 @@ main.content { padding-bottom: 3em; }
   grid-column: page-start / page-end;
   justify-self: center;
   width: min(58rem, 100%); // the words and the logo close enough to read as one
-  padding: clamp(1.75rem, 6.4vw, 5rem) 0 1rem;
+  padding: clamp(1.75rem, 6.4vw, 5rem) 0 2rem; // the room under the cards is this alone, so a page that fits the window does not scroll
 
   // Quarto aligns the page's main block as a grid item; here it sits in the hero, where that alignment would make it a box of its own that the words could not flow around the logo in.
-  main.content { align-content: normal; margin-top: 0; }
+  main.content { align-content: normal; margin: 0; padding-bottom: 0; }
+  .home-pills { margin-bottom: 0; }
 
   .home-hero-logo {
     float: right;

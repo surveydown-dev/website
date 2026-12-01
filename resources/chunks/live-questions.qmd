@@ -1,0 +1,10 @@
+```{r}
+#| eval: true
+#| include: false
+
+# Live questions are drawn without Shiny: the package's stylesheet and styles/site.js stand in for their widgets' scripts (shinyWidgets' button groups, selectize), which need jQuery and Shiny and would only throw errors here. So a question's HTML is written as it is, without its scripts.
+knitr::opts_chunk$set(render = function(x, ...) {
+  if (inherits(x, c("shiny.tag", "shiny.tag.list"))) x <- htmltools::HTML(as.character(x))
+  knitr::knit_print(x, ...)
+})
+```

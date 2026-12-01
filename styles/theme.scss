@@ -264,10 +264,15 @@ hr {
   margin: 2.5rem 0;
 }
 
-blockquote {
-  border-left: 1px solid var(--border);
-  padding-left: 1rem;
-  color: var(--muted);
+// A quote, or what a survey shows (a docs page's "this would render as"): a plate washed in the accent with the accent's bar at its left, the words in the ink. Told from a code block (the panel) and a callout (a hairline all round) at a glance.
+blockquote, .blockquote { // the class too: Quarto gives it to every blockquote, and Bootstrap's rule for it would take the color and the side room
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--wash);
+  color: var(--ink);
+  > :last-child { margin-bottom: 0; }
 }
 
 // Quarto's title block, one layout at every width: the title (a page's category chips stand on its breadcrumb's line, below), the line under it held to a reading measure, then a template's pills (templates/_metadata.yml) or a post's authors and date. The title and the line under it scale with the window. As specific as Quarto's `body.nav-sidebar #title-block-header`, which zeroes its margin on the sidebar's pages below 992 wide. Its last name matches Quarto's own, which takes the room off the line under the title.
@@ -368,7 +373,7 @@ blockquote {
   a { color: var(--muted); text-decoration: none; &:hover { color: var(--ink); } }
 }
 
-// A page's category chips stand at the right end of its breadcrumb's line (js/site.js): over the title on a wide screen, in the bar under the navbar on a narrow one.
+// A page's category chips stand at the right end of its breadcrumb's line (styles/site.js): over the title on a wide screen, in the bar under the navbar on a narrow one.
 .crumb-categories {
   display: flex;
   flex: none;
@@ -532,7 +537,7 @@ $frame-dim: 0.88;
 
 // The package's icon and name, the way home, as emaki.lol has its own;
 // after them the package's latest version in the chrome's face, a step
-// smaller (js/site.js writes it). On the desktop the version stands as a
+// smaller (styles/site.js writes it). On the desktop the version stands as a
 // word beside the name; in the folded menu it is a link with its box.
 .navbar .navbar-brand {
   display: flex;
@@ -743,7 +748,7 @@ $seg: 32px;
 
 // ---- The GitHub pill ----
 // The capsule's first segment, after emaki.lol: GitHub's mark, the
-// repository's stars and forks, and an arrow for its menu (js/site.js
+// repository's stars and forks, and an arrow for its menu (styles/site.js
 // builds it from the GitHub link). Until the counts are known it is the
 // mark alone. On the collapsed bar it folds to the mark, and its menu
 // takes the feed, whose own segment is hidden there.
@@ -928,7 +933,7 @@ body { padding-bottom: $footer-h; }
     width: 1.3rem;
     height: 1.3rem;
     border-radius: 4px;
-    background: url("/images/logo-lab.png") center / contain no-repeat;
+    background: url("/resources/images/logo-lab.png") center / contain no-repeat;
   }
 }
 
@@ -948,7 +953,7 @@ body { padding-bottom: $footer-h; }
     flex: none;
     width: 1.25rem;
     height: 1.25rem;
-    background: url("/images/icon-surveydown.png") center / contain no-repeat;
+    background: url("/resources/images/icon-surveydown.png") center / contain no-repeat;
   }
 }
 
@@ -1032,7 +1037,7 @@ body { padding-bottom: $footer-h; }
 
   // The open menu slides out from under the bar by `transform`, hung from
   // the bar's foot in the frame's color while it moves, so the header keeps
-  // its height; js/site.js moves the page with it.
+  // its height; styles/site.js moves the page with it.
   .navbar-container > .navbar-collapse.collapsing {
     position: absolute;
     z-index: -1;
@@ -1147,7 +1152,7 @@ main.content { padding-bottom: 3em; }
   &.pill-sm { width: 2rem; }
 }
 
-// The landing page's hero (index.qmd, drawn by _hero.ejs.html), one layout at every width, after pingfan.org's masthead, so the page changes smoothly as the window does. The logo comes first and floats at the right, and the words flow around it: on a wide screen the title, the description, the package sites and the capsules stand beside it; as the window narrows the logo shrinks and the description runs on under it, and the capsules go under it once they no longer fit beside it. The logo, the title, the room above them and the gaps all scale with the window; the logo stands a little above the title on a wide screen.
+// The landing page's hero (index.qmd, drawn by styles/_hero.ejs.html), one layout at every width, after pingfan.org's masthead, so the page changes smoothly as the window does. The logo comes first and floats at the right, and the words flow around it: on a wide screen the title, the description, the package sites and the capsules stand beside it; as the window narrows the logo shrinks and the description runs on under it, and the capsules go under it once they no longer fit beside it. The logo, the title, the room above them and the gaps all scale with the window; the logo stands a little above the title on a wide screen.
 #quarto-content > .home-hero {
   grid-column: page-start / page-end;
   justify-self: center;
@@ -1179,7 +1184,7 @@ main.content { padding-bottom: 3em; }
 
 }
 
-// The package sites, under the description (chunks/description.qmd, on the landing page and About): their label, a short hairline, then the two sites, each its hex before its name in the ink, with no line under it until the pointer comes. They keep to one line down to a 393-wide phone (a little closer and smaller below 22rem, where the line needs about 318px); in a narrower column the label takes a line of its own and the hairline goes.
+// The package sites, under the description (resources/chunks/description.qmd, on the landing page and About): their label, a short hairline, then the two sites, each its hex before its name in the ink, with no line under it until the pointer comes. They keep to one line down to a 393-wide phone (a little closer and smaller below 22rem, where the line needs about 318px); in a narrower column the label takes a line of its own and the hairline goes.
 .pkg-sites {
   container: pkg-sites / inline-size;
   margin: 1.1rem 0 0;
@@ -1378,10 +1383,10 @@ body.quarto-dark .home-pill {
   line-height: 1.5;
 }
 
-// While the appearance switches (js/site.js), nothing eases from the old colors to the new.
+// While the appearance switches (styles/site.js), nothing eases from the old colors to the new.
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 
-// A page's live questions wait, hidden, for the package's stylesheet (js/site.js, Live questions).
+// A page's live questions wait, hidden, for the package's stylesheet (styles/site.js, Live questions).
 .sd-css-loading .cell-output-display :is(.question-container, .sd-wrapper) { visibility: hidden; }
 
 // ---- Tool links ----
@@ -1435,9 +1440,9 @@ main.content .tool {
   > .glyph::before { width: 1.15em; height: 1.15em; flex: none; }
   > .glyph-quarto::before { @include glyph-in-color(map-get($glyphs, "quarto-color")); }
   // Shiny, PostgreSQL and Positron in their official logos, as files: Shiny's hex sticker (Posit's hex-stickers), PostgreSQL's Slonik (its press kit) and Positron's icon (its repository). Each fills its whole picture where a Tabler mark leaves a margin on its grid, so each is drawn smaller in its box to stand as tall as Quarto's disc: the narrow hex at 86%, Slonik at 80%, Positron's square at 80%.
-  > .glyph-shiny::before { -webkit-mask: none; mask: none; background: url("/images/logo-shiny.svg") center / auto 86% no-repeat; }
-  > .glyph-postgresql::before { -webkit-mask: none; mask: none; background: url("/images/logo-postgresql.svg") center / auto 80% no-repeat; }
-  > .glyph-positron::before { -webkit-mask: none; mask: none; background: url("/images/logo-positron.svg") center / auto 80% no-repeat; }
+  > .glyph-shiny::before { -webkit-mask: none; mask: none; background: url("/resources/images/logo-shiny.svg") center / auto 86% no-repeat; }
+  > .glyph-postgresql::before { -webkit-mask: none; mask: none; background: url("/resources/images/logo-postgresql.svg") center / auto 80% no-repeat; }
+  > .glyph-positron::before { -webkit-mask: none; mask: none; background: url("/resources/images/logo-positron.svg") center / auto 80% no-repeat; }
   @each $name, $color in $tool-tints {
     > .glyph-#{$name}::before { @include glyph-in-color(str-replace(map-get($glyphs, $name), "'black'", "'#{$color}'")); }
   }
@@ -1645,7 +1650,7 @@ div.callout {
 }
 // A callout whose words are meant to be copied (`.copyable`, the suggested
 // citation on About) has a copy button at its top right, as a code block
-// has (js/site.js): the clipboard while the pointer is over the callout, a
+// has (styles/site.js): the clipboard while the pointer is over the callout, a
 // tick once copied.
 div.callout.copyable { position: relative; }
 .callout-copy-button {
@@ -1934,7 +1939,7 @@ body.quarto-dark {
 }
 
 // A banner's color is its template's category, the hairline engine's keys
-// (js/hairline.js): Basic slate, Conditions ochre, Randomization mauve,
+// (styles/hairline.js): Basic slate, Conditions ochre, Randomization mauve,
 // Reactivity sage, Conjoint rose, Custom the engine's accent. Quarto writes
 // a card's categories into `data-categories` as the base64 of the
 // URL-encoded list, so its first six characters name the first category.
@@ -2015,7 +2020,7 @@ $card-keys: (
 }
 
 // ---- Template banners ----
-// Drawn in code (the ph-image skill's hairline engine, js/hairline.js) from
+// Drawn in code (the ph-image skill's hairline engine, styles/hairline.js) from
 // their specs (templates/banners/specs.js), in both appearances:
 // `{name}.png` and `{name}-dark.png` side by side. The listing draws them
 // live, so they move under the pointer and follow the appearance; where the
@@ -2035,7 +2040,7 @@ $template-banners: (
 }
 
 // A card rises 12px and fades as it comes into view, once, cards a beat
-// apart (js/site.js sets --anim-delay). Not for someone who asked the
+// apart (styles/site.js sets --anim-delay). Not for someone who asked the
 // system for less motion.
 @media (prefers-reduced-motion: no-preference) {
   .animate-on-scroll {

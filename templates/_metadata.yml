@@ -1,9 +1,12 @@
 toc: false
 eval: false
 page-layout: full
-css: ../css/templates.css
+css: ../styles/templates.css
 include-in-header:
   text: |
+    <!-- A directory-level include-in-header overrides (not merges with) the
+         project-level one in _quarto.yml, so the site's touch icon is repeated here. -->
+    <link rel="apple-touch-icon" href="/resources/images/apple-touch-icon.png">
     <style>
     #title-block-header.quarto-title-block.default .quarto-title-meta {
       display: none;
@@ -13,9 +16,9 @@ include-after-body:
   text: |
     <!-- A directory-level include-after-body overrides (not merges with) the
          project-level one in _quarto.yml, so the site's script is repeated here. -->
-    <script src="/js/site.js"></script>
+    <script src="/styles/site.js"></script>
     <script>
-    // A template's title is followed by a short hairline and its pills on its line (css/theme.scss): GitHub, its glyph alone, then "Live Demo" in the accent where the template has one, a glyph before its word.
+    // A template's title is followed by a short hairline and its pills on its line (styles/theme.scss): GitHub, its glyph alone, then "Live Demo" in the accent where the template has one, a glyph before its word.
     document.addEventListener('DOMContentLoaded', function () {
       var data = document.getElementById('template-links');
       var h1 = document.querySelector('#title-block-header h1.title');

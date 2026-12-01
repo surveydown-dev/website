@@ -1,6 +1,6 @@
-# Regenerate the question screenshots in images/screenshots/ that the docs
+# Regenerate the question screenshots in resources/images/screenshots/ that the docs
 # embed for widgets that only render well in a live Shiny environment
-# (see chunks/question-screenshot-note.qmd).
+# (see resources/chunks/question-screenshot-note.qmd).
 #
 # Run from the website repo root, with the current surveydown version
 # installed: Rscript make-screenshots.R
@@ -11,12 +11,12 @@ library(chromote)
 port <- 8121
 shots <- list(
   # selector = output file (relative to website root)
-  "#container-experience" = "images/screenshots/slider.png",
-  "#container-slider_single_val" = "images/screenshots/slider-numeric-single.png",
-  "#container-slider_range" = "images/screenshots/slider-numeric-range.png",
-  "#container-pet" = "images/screenshots/mc-image.png",
-  "#container-pet_no_caption" = "images/screenshots/mc-image-no-caption.png",
-  "#container-pets_owned" = "images/screenshots/mc-multiple-image.png"
+  "#container-experience" = "resources/images/screenshots/slider.png",
+  "#container-slider_single_val" = "resources/images/screenshots/slider-numeric-single.png",
+  "#container-slider_range" = "resources/images/screenshots/slider-numeric-range.png",
+  "#container-pet" = "resources/images/screenshots/mc-image.png",
+  "#container-pet_no_caption" = "resources/images/screenshots/mc-image-no-caption.png",
+  "#container-pets_owned" = "resources/images/screenshots/mc-multiple-image.png"
 )
 
 # Image-choice cards whose inputs to click (to show the selected state)
@@ -39,7 +39,7 @@ dir.create(app_dir, showWarnings = FALSE)
 # Image-choice examples need their images on Shiny's resource path
 dir.create(file.path(app_dir, "images"), showWarnings = FALSE)
 file.copy(
-  c("images/cat.png", "images/dog.png"),
+  c("resources/images/cat.png", "resources/images/dog.png"),
   file.path(app_dir, "images"),
   overwrite = TRUE
 )

@@ -5,12 +5,12 @@ project:
     port: 5678
     browser: true
   render:
-    - "!chunks/"
+    - "!resources/chunks/"
     - "!docs/resources/"
     - "**/*.qmd"
   resources:
-    - js/
-    - images/
+    - styles/*.js
+    - resources/images/
     - templates/banners/
 
 website:
@@ -22,8 +22,8 @@ website:
   # The link preview's picture for a page with none of its own (a post or a
   # template has its banner), for Open Graph and the Twitter card alike;
   # Quarto reads its size from the file.
-  image: images/banner.png
-  favicon: images/logo-surveydown.ico
+  image: resources/images/banner.png
+  favicon: resources/images/logo-surveydown.ico
   # The host the site is served from: www redirects to it, and a preview's
   # image URL must not be a redirect.
   site-url: https://surveydown.org
@@ -42,20 +42,20 @@ website:
     site: "@johnhelveston"
     card-style: summary_large_image
   # One line, fixed at the window's foot, after emaki.lol: the lab at the
-  # left with its logo (js/site.js writes the current year), the icon and
+  # left with its logo (styles/site.js writes the current year), the icon and
   # the name in the middle, the source at the right as a mark. The icons
-  # are drawn by css/theme.scss, which Quarto leaves alone at every depth.
+  # are drawn by styles/theme.scss, which Quarto leaves alone at every depth.
   page-footer:
     left: "<a class='foot-org' href='https://www.jhelvy.com/lab'><span>©&nbsp;<span class='foot-year'>2026</span> Helveston Lab</span></a>"
     center: "<a class='foot-brand' href='/'>surveydown</a>"
     right: "<a class='foot-github' href='https://github.com/surveydown-dev/surveydown' aria-label='surveydown on GitHub'></a>"
 
   # After emaki.lol: the icon and the name, which are the way home, then the
-  # package's latest version, which js/site.js reads from its latest
+  # package's latest version, which styles/site.js reads from its latest
   # release and which opens the releases on GitHub, then the pages.
   navbar:
     title: "surveydown"
-    logo: images/icon-surveydown.png
+    logo: resources/images/icon-surveydown.png
     logo-alt: "surveydown"
     background: primary
     search: true
@@ -80,7 +80,7 @@ website:
         href: faq.qmd
 
     # GitHub, the feed, the appearance toggle and the search share one
-    # capsule (css/theme.scss, Navbar). js/site.js
+    # capsule (styles/theme.scss, Navbar). styles/site.js
     # turns the GitHub link into the repository's stars and forks, with a
     # menu; on the collapsed bar the feed moves into that menu.
     tools:
@@ -227,8 +227,8 @@ website:
 format:
   html:
     theme:
-      light: [flatly, css/theme.scss]
-      dark: [darkly, css/theme.scss]
+      light: [flatly, styles/theme.scss]
+      dark: [darkly, styles/theme.scss]
     # The appearance follows the system; the toggle in the navbar pins one.
     respect-user-color-scheme: true
     # After emaki.lol's page: the menu at the left, the words in the middle, and 28 between them; the table of contents a little wider (240), so short entries in Raleway stay on one line. Every menu (the docs' and the templates') is 300 wide, so no entry wraps.
@@ -242,9 +242,13 @@ format:
     link-external-newwindow: true
     link-external-icon: false
     link-external-filter: '^(?:http:|https:)\/\/(?:www\.)?surveydown\.org'
+    # The icon Safari and iOS show for the site (a bookmark, the home screen); without it they ask for /apple-touch-icon.png.
+    include-in-header:
+      text: |
+        <link rel="apple-touch-icon" href="/resources/images/apple-touch-icon.png">
     include-after-body:
       text: |
-        <script src="/js/site.js"></script>
+        <script src="/styles/site.js"></script>
 
 execute:
   echo: true

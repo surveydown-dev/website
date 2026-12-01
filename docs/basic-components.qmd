@@ -11,7 +11,7 @@ library(surveydown)
 
 ## Overview
 
-{{< include ../chunks/files.qmd >}}
+{{< include ../resources/chunks/files.qmd >}}
 
 ::: {.callout-note}
 
@@ -187,7 +187,7 @@ The `sd_nav()` function allows you to control mutliple aspects of the navigation
 
 The simplest way to end a survey is to create a page with no `sd_next()` button on it. This will effectively serve as a ending page, because the respondent will not be able to navigate anywhere else once reaching a page with no next button.  
 
-For example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see [Conditional Survey Flow](conditional-survey-flow.html)). You can do this by creating a page with no `sd_next()` button on it, like this:
+For example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see [Conditional Skipping](conditional-logic.html#conditional-skipping)). You can do this by creating a page with no `sd_next()` button on it, like this:
 
 ```{r}
 --- screenout
@@ -276,7 +276,7 @@ The `db` object is used to store survey data - see the [Storing Data](storing-da
 
 The `server()` function is a standard Shiny server function that takes `input`, `output`, and `session` as arguments. It is where you can set custom control logic and other configuration options, such as [conditional showing](conditional-logic.html#showing-questions) logic with the `sd_show_if()` function, [conditional page skipping](conditional-logic.html#conditional-skipping) logic with the `sd_skip_if()` function, or [conditional stopping](conditional-logic.html#conditional-stopping) logic with the `sd_stop_if()` function. It is also where you can control the logic for [reactive elements](reactivity.html) in your survey.
 
-{{< include ../chunks/server.qmd >}}
+{{< include ../resources/chunks/server.qmd >}}
 
 The `sd_server()` function at the bottom makes everything run. It also includes some optional arguments that you can use to customize the survey. 
 
@@ -298,8 +298,4 @@ This code defines the Shiny app and should always be at the bottom of the **app.
 
 ### Local run
 
-To preview your survey, you can run the Shiny app locally by clicking the "Run App" button in RStudio or in your R console run the code `shiny::runApp('app.R')`. Typically, RStudio will launch the app in a new window, but you can also choose to have the app launch in a dedicated viewer pane, or in your external web browser. Make your selection by clicking the icon next to Run App:
-
-<center>
-<img src='https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/images/launch-options.png' style="width: 80%; max-width: 200px;" alt="image showing the launch options of local run"/>
-</center>
+To preview your survey, you can run the Shiny app locally by clicking the "Run Shiny App" button at the top of the editor in Positron, or in your R console run the code `shiny::runApp('app.R')`. Positron opens the app in its Viewer pane, and the Viewer's toolbar has a button to open it in your web browser.

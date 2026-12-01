@@ -18,7 +18,7 @@ It is often useful to show a **question** based on some condition, such as the r
 For example, let's say we have a choice question about people's favorite penguin type, and the last option is "other". If the respondent chose it, you may want a second question to display that allows them to specify the "other" penguin type, like this:
 
 <center>
-<img src="/images/screenshots/show-if.gif" style="max-width: 600px; width: 100%;">
+<img src="/resources/images/screenshots/show-if.gif" style="max-width: 600px; width: 100%;">
 </center>
 <br>
 
@@ -50,7 +50,7 @@ sd_question(
 
 Then in the server function in the **app.R** file, you can use the `sd_show_if()` function to define that the `"penguins_other"` question would only be shown if the respondent chose the `"other"` option in the `"penguins"` question, like this:
 
-{{< include ../chunks/sdvalue.qmd >}}
+{{< include ../resources/chunks/sdvalue.qmd >}}
 
 ```{r}
 server <- function(input, output, session) {
@@ -90,7 +90,7 @@ Note that there are 2 condition checks and 2 target page branches in the example
 One use case for this is a design where you want to randomly show respondents one of a set of pages. For example, let's say you have versions A and B of page 2 in your survey, and you want to randomly show one to each respondent. Here's a visual explanation of this setup:
 
 <center>
-<img src="/images/show-if-page.png" style="max-width: 700px; width: 100%;">
+<img src="/resources/images/show-if-page.png" style="max-width: 700px; width: 100%;">
 </center>
 <br>
 
@@ -160,7 +160,7 @@ Note that we're also using `sd_store_value()` here to store the random value, A 
 
 ## Conditional Skipping
 
-{{< include /chunks/skip-if.qmd >}}
+{{< include /resources/chunks/skip-if.qmd >}}
 
 ## Conditional Stopping
 

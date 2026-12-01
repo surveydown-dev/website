@@ -881,6 +881,11 @@ body { padding-bottom: $footer-h; }
 // For the same reason, Quarto's last page row, at least 60px for an in-flow footer, takes only the height of what is in it: the page navigation on a docs or template page, nothing on the landing page.
 .page-rows-contents { grid-template-rows: [content-top] minmax(max-content, 1fr) [content-bottom] max-content [page-bottom]; }
 #quarto-back-to-top { bottom: calc(#{$footer-h} + 1rem) !important; }
+// Quarto centers back to top on the window; it sits in main, so it is held to main's middle instead (anchor positioning), over the page navigation's gap and clear of its links.
+@supports (anchor-name: --main) {
+  main.content { anchor-name: --main; }
+  #quarto-back-to-top { position-anchor: --main; left: anchor(center); }
+}
 
 .nav-footer {
   position: fixed;

@@ -33,7 +33,7 @@ You need both:
 
 We also recommend working with an IDE that has good support for R, Quarto, and Shiny.
 
-[RStudio](https://posit.co/products/open-source/rstudio/) is great, and we also like [VSCode](https://code.visualstudio.com/) and [Positron](https://github.com/posit-dev/positron).
+[Positron](https://github.com/posit-dev/positron) is our choice, and [RStudio](https://posit.co/products/open-source/rstudio/) and [VSCode](https://code.visualstudio.com/) work well too. The instructions on this site assume you are using Positron.
 
 ### Install the surveydown R package
 
@@ -150,7 +150,7 @@ Setup your database connection using the [`sd_db_config()`](https://pkg.surveydo
 
 ## 6. Locally preview
 
-Preview your survey by clicking the “Run App” button in RStudio or in your R console running the `runApp()` command.
+Preview your survey by opening **app.R** in Positron and clicking the “Run Shiny App” button at the top of the editor, or in your R console running the `runApp()` command.
 
 ## 7. Deploy
 

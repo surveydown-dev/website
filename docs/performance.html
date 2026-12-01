@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <link href="../docs/security.html" rel="next">
 <link href="../docs/deployment.html" rel="prev">
-<link href="../images/logo-surveydown.ico" rel="icon">
+<link href="../resources/images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -51,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8173b5c41dde05344401fffee5cbe7e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -91,18 +91,19 @@ gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" href="../resources/images/apple-touch-icon.png">
 
 
 <meta property="og:title" content="Performance – surveydown.org">
 <meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:image" content="https://surveydown.org/resources/images/banner.png">
 <meta property="og:site_name" content="surveydown">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Performance – surveydown.org">
 <meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
+<meta name="twitter:image" content="https://surveydown.org/resources/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -296,8 +297,8 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content">
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content">
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">surveydown</span>
@@ -621,12 +622,12 @@ Warning
 <p>We recommend using <a href="https://shinyapps.io/" class="tool"><span class="glyph glyph-posit" aria-hidden="true"></span>shinyapps.io</a> to host your survey as it is designed to work with Shiny Apps. The platform offers a free tier that should work well for most simple surveys. However, more complex surveys may require paid plans to achieve better performance.</p>
 <p>One thing you can do to improve the performance is to <strong>max out the memory</strong> settings for your app in the “settings” tab in your app dashboard. It should look something like this:</p>
 <center>
-<img src="../images/shinyapps-ram.png" width="100%">
+<img src="../resources/images/shinyapps-ram.png" width="100%">
 </center>
 <p><br></p>
 <p>The free tier allows for 1 GB of memory, and paid plans can go up much higher (this screenhot is from an earlier period when the free tier memory limits were larger).</p>
 <p>The other thing to consider is the <strong>number of active hours</strong> (the free tier allows for 25 active hours per month).</p>
-<p>Depending on your needs, a paid plan may be worth the investment during your actual survey fielding to ensure a smooth user experience. And of course, you can consider <a href="deployment.html#deploying-to-other-hosting-services">other hosting services</a> that might have better options.</p>
+<p>Depending on your needs, a paid plan may be worth the investment during your actual survey fielding to ensure a smooth user experience. And of course, you can consider <a href="deployment.html#deploy-by-hand">other hosting services</a> that might have better options.</p>
 </section>
 <section id="database" class="level2">
 <h2 class="anchored" data-anchor-id="database">Database</h2>
@@ -637,12 +638,12 @@ Warning
 <h2 class="anchored" data-anchor-id="fielding-options">Fielding Options</h2>
 <p>Many researchers use panel providers like <a href="https://www.prolific.co/">Prolific</a> to recruit respondents for their surveys. Given the large number of potential concurrent respondents, you may want to place a limit on the number of people who can complete your survey at once to avoid overloading your app. On prolific, for example, you can set a quota in your study settings, which looks something like this:</p>
 <center>
-<img src="../images/prolific-limit.png" width="700">
+<img src="../resources/images/prolific-limit.png" width="700">
 </center>
 <p><br></p>
 <p>Another option to consider is what types of devices your respondents will be completing your survey on. You may want to test how your survey renders on phones versus computers to see if there are siginificant differences. Some panel providers have options to limit which devices respondents can use to take the survey. On prolific this looks like this:</p>
 <center>
-<img src="../images/prolific-types.png" width="400">
+<img src="../resources/images/prolific-types.png" width="400">
 </center>
 <p><br></p>
 <p>Many panel providers offer these kinds of fielding options, and we recommend checking with your panel provider to help prevent overloading your app.</p>
@@ -1225,7 +1226,7 @@ Warning
 </div>
   </div>
 </footer>
-<script src="../js/site.js"></script>
+<script src="../styles/site.js"></script>
 
 
 

@@ -10,13 +10,13 @@ Intro to surveydown by JP Helveston
 
 ## What is surveydown?
 
-![image showing the three technologies used in the surveydown platform along with their logos: quarto (for designing surveys), shiny (for rendering the survey), and supabase (for storing data)](images/technologies.svg)
+![image showing the three technologies used in the surveydown platform along with their logos: quarto (for designing surveys), shiny (for rendering the survey), and supabase (for storing data)](resources/images/technologies.svg)
 
 \
 
 **surveydown** is a flexible, open-source platform for making programmable, markdown-based surveys with [R](https://CRAN.R-project.org/), [Quarto](https://quarto.org/), [Shiny](https://shiny.posit.co/), and [PostgreSQL](https://www.postgresql.org/).
 
-Package sites [![](./images/mark-surveydown.png)surveydown](https://pkg.surveydown.org/)[![](./images/mark-sdstudio.png)sdstudio](https://sdstudio.surveydown.org/)
+Package sites [![](./resources/images/mark-surveydown.png)surveydown](https://pkg.surveydown.org/)[![](./resources/images/mark-sdstudio.png)sdstudio](https://sdstudio.surveydown.org/)
 
 ------------------------------------------------------------------------
 
@@ -51,19 +51,19 @@ As an open-source package, surveydown now has many more contributors who have ad
 
 \
 
-![](./images/authors/john-helveston-square.png)
+![](./resources/images/authors/john-helveston-square.png)
 
 **John Paul Helveston, Ph.D.**
 
 [John Paul Helveston](https://www.jhelvy.com) is an Associate Professor in the Department of [Engineering Management and Systems Engineering](https://emse.engineering.gwu.edu/) at George Washington University. Professor Helveston is the core designer and developer, and maintainer of both the surveydown project and this documentation website.
 
-![](./images/authors/pingfan-hu.jpg)
+![](./resources/images/authors/pingfan-hu.jpg)
 
 **Pingfan Hu**
 
 [Pingfan Hu](https://pingfanhu.com) is a Ph.D. student in Systems Engineering at George Washington University, supervised by professor Helveston. Pingfan is mainly responsible for UI design, user interactions, and website maintenance.
 
-![](./images/authors/bogdan-bunea.jpg)
+![](./resources/images/authors/bogdan-bunea.jpg)
 
 **Bogdan Bunea**
 

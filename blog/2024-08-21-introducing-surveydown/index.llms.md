@@ -102,7 +102,7 @@ Reproducibility is something we had in mind from the start with this project, an
 
 ## Getting started
 
-After getting everything [installed](https://surveydown.org//docs/getting-started.html#install), we recommend starting with a template survey project. To do so, run the following in the R console:
+After getting everything [installed](https://surveydown.org/docs/getting-started.html#install), we recommend starting with a template survey project. To do so, run the following in the R console:
 
 ``` downlit
 surveydown::sd_create_survey("path/to/folder")
@@ -229,7 +229,7 @@ The middle part (the `sd_config()` function) is where you can define custom cont
 
 ## Going live!
 
-Once you are happy with your survey, you can deploy it live to any server of your choice. Since it’s a shiny app, you can [deploy it to shinyapps.io](https://surveydown.org/docs/deployment.html#deploying-to-shinyapps.io) for free!
+Once you are happy with your survey, you can deploy it live to any server of your choice. Since it’s a shiny app, you can [deploy it to shinyapps.io](https://surveydown.org/docs/deployment.html#deploy-by-hand) for free!
 
 # Features
 
@@ -397,13 +397,13 @@ write_csv(design, "design.csv")
 
 This would make a design file that looks like this:
 
-    #>   respondent_id     brand
-    #> 1             1     Honda
-    #> 2             1    Toyota
-    #> 3             1 Chevrolet
-    #> 4             2 Chevrolet
-    #> 5             2      Ford
-    #> 6             2     Honda
+    #>   respondent_id  brand
+    #> 1             1  Honda
+    #> 2             1   Ford
+    #> 3             1 Toyota
+    #> 4             2 Toyota
+    #> 5             2  Tesla
+    #> 6             2 Nissan
 
 Note that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).
 

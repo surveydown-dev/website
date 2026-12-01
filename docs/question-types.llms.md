@@ -390,7 +390,7 @@ Use `type = 'mc_image'` for a single-choice question where each option is a clic
 
 ## Output
 
-![](../images/screenshots/mc-image.png)
+![](../resources/images/screenshots/mc-image.png)
 
 ## Code
 
@@ -410,7 +410,7 @@ sd_question(
 
 ## Output
 
-![](../images/screenshots/mc-image-no-caption.png)
+![](../resources/images/screenshots/mc-image-no-caption.png)
 
 ## Code
 
@@ -436,7 +436,7 @@ Use `type = 'mc_multiple_image'` for the multiple-selection version of `mc_image
 
 ## Output
 
-![](../images/screenshots/mc-multiple-image.png)
+![](../resources/images/screenshots/mc-multiple-image.png)
 
 ## Code
 
@@ -493,7 +493,7 @@ sd_question(
 
 ## Output
 
-![](../images/screenshots/slider.png)
+![](../resources/images/screenshots/slider.png)
 
 ## Code chunk
 
@@ -527,7 +527,7 @@ If your slider uses numeric inputs, use the `slider_numeric` question type. This
 
 ## Output
 
-![](../images/screenshots/slider-numeric-single.png)
+![](../resources/images/screenshots/slider-numeric-single.png)
 
 ## Code chunk
 
@@ -546,7 +546,7 @@ sd_question(
 
 ## Output
 
-![](../images/screenshots/slider-numeric-range.png)
+![](../resources/images/screenshots/slider-numeric-range.png)
 
 ## Code chunk
 
@@ -572,7 +572,7 @@ Use `type = 'date'` to specify a date input type. The date value will be todayâ€
 
 ## Output
 
-![](../images/screenshots/date.png)
+![](../resources/images/screenshots/date.png)
 
 ## Code
 
@@ -596,7 +596,7 @@ Use `type = 'daterange'` to specify a date range input type.
 
 ## Output
 
-![](../images/screenshots/daterange.png)
+![](../resources/images/screenshots/daterange.png)
 
 ## Code
 

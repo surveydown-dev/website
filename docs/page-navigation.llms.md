@@ -55,7 +55,7 @@ Here is what the **Survey Page Gadget** looks like in RStudio:
 
 \
 
-![](../images/screenshots/gadget-of-page.gif)
+![](../resources/images/screenshots/gadget-of-page.gif)
 
 \
 

@@ -80,7 +80,7 @@ The agent scaffolds a new survey, a folder holding a `survey.qmd` (pages, questi
 - **Themed showcase** — a richer survey built from one of the 17 official templates that demonstrate a real feature (varied question types, conditional logic, randomization, reactivity, conjoint, custom Plotly/Leaflet questions, and more).
 - **Custom survey** — you describe the topic, questions, and flow, and the agent composes one from the template patterns.
 
-The agent asks *what* survey you want and *where* to create it, scaffolds the files, and leaves it in `mode: preview` (responses saved to a local `preview_data.csv`) so you can preview it immediately with *Run App* in RStudio.
+The agent asks *what* survey you want and *where* to create it, scaffolds the files, and leaves it in `mode: preview` (responses saved to a local `preview_data.csv`) so you can preview it immediately with *Run Shiny App* in Positron.
 
 > **TIP:**
 >

@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../docs/architecture.html" rel="next">
 <link href="../docs/agentic-skill.html" rel="prev">
-<link href="../images/logo-surveydown.ico" rel="icon">
+<link href="../resources/images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8173b5c41dde05344401fffee5cbe7e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,16 +116,17 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" href="../resources/images/apple-touch-icon.png">
 <meta property="og:title" content="sdstudio package – surveydown.org">
 <meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:image" content="https://surveydown.org/resources/images/banner.png">
 <meta property="og:site_name" content="surveydown">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="sdstudio package – surveydown.org">
 <meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
+<meta name="twitter:image" content="https://surveydown.org/resources/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -316,7 +317,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">surveydown</span>
     </a>
@@ -640,7 +641,7 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">sdstudio</span><span class="fu">::</span><span class="fu">launch</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <center>
-<img src="../images/sdstudio.gif" style="width: 100%; max-width: 1000px;" alt="surveydown Studio">
+<img src="../resources/images/sdstudio.gif" style="width: 100%; max-width: 1000px;" alt="surveydown Studio">
 </center>
 </section><section id="monitoring-survey-responses" class="level2"><h2 class="anchored" data-anchor-id="monitoring-survey-responses">Monitoring Survey Responses</h2>
 <p>After launching the studio, navigate to the <strong>Responses</strong> tab to access the local dashboard.</p>
@@ -648,13 +649,13 @@ Tip
 <p>On the top right corner, you can toggle between <strong>Local</strong> and <strong>DB</strong> mode. The <strong>Local</strong> mode grabs the data from your <code>preview_data.csv</code> file, which is an auto-generated file when you don’t connect to a database. The <strong>DB</strong> mode grabs the data from your connected database.</p>
 <section id="local-mode" class="level3"><h3 class="anchored" data-anchor-id="local-mode">Local Mode</h3>
 <p>This is the <strong>Local</strong> mode dashboard:</p>
-<p><img src="../images/screenshots/dashboard-local.png" class="image-with-border img-fluid"></p>
+<p><img src="../resources/images/screenshots/dashboard-local.png" class="image-with-border img-fluid"></p>
 <p>In this mode, the <code>preview_data.csv</code> file is auto-selected. The attributes of this data file are displayed in different cards, followed by the actual data sheet preview in the “Survey Responses” card.</p>
 </section><section id="db-mode" class="level3"><h3 class="anchored" data-anchor-id="db-mode">DB Mode</h3>
 <p>In this mode, a “Database Connection” card is provided on the top. You can toggle it on and off by clicking the “Settings” button next to the card name. Input your database credentials here and click “Connect”. You’ll see the connection status on the top right corner.</p>
 <p>For more info on database connection, refer to the <a href="../docs/storing-data.html">Storing Data</a> page.</p>
 <p>This is how the “Database Connection” card looks like when it’s expanded:</p>
-<p><img src="../images/screenshots/dashboard-db-1.png" class="image-with-border img-fluid"></p>
+<p><img src="../resources/images/screenshots/dashboard-db-1.png" class="image-with-border img-fluid"></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -670,7 +671,7 @@ Tip
 </div>
 <p>When your connection is setup and ready, you can toggle the “Database Connection” card off and view your survey data. The layout is the same as the <strong>Local</strong> mode described above.</p>
 <p>This is how the dashboard looks like in <strong>DB</strong> mode:</p>
-<p><img src="../images/screenshots/dashboard-db-2.png" class="image-with-border img-fluid"></p>
+<p><img src="../resources/images/screenshots/dashboard-db-2.png" class="image-with-border img-fluid"></p>
 
 
 </section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
@@ -1242,7 +1243,7 @@ Tip
 <p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
 </div>
   </div>
-</footer><script src="../js/site.js"></script>
+</footer><script src="../styles/site.js"></script>
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>

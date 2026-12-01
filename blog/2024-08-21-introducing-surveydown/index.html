@@ -69,7 +69,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../images/logo-surveydown.ico" rel="icon">
+<link href="../../resources/images/logo-surveydown.ico" rel="icon">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8173b5c41dde05344401fffee5cbe7e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -117,6 +117,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" href="../../resources/images/apple-touch-icon.png">
 <meta property="og:title" content="Introducing surveydown: A markdown-based framework for generating surveys with Quarto and shiny – surveydown.org">
 <meta property="og:description" content="A quick overview of the {surveydown} R package for making markdown-based surveys with open-source technologies: Quarto, shiny, and supabase.">
 <meta property="og:image" content="https://surveydown.org/blog/2024-08-21-introducing-surveydown/banner.png">
@@ -317,7 +318,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
+    <img src="../../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">surveydown</span>
     </a>
@@ -528,7 +529,7 @@ Note
 <p>Reproducibility is something we had in mind from the start with this project, and we’ve tried to make it as easy as possible for your surveydown surveys to be fully reproducible.</p>
 </section></section><section id="introduction-to-surveydown" class="level1"><h1>Introduction to surveydown</h1>
 <section id="getting-started" class="level2"><h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>After getting everything <a href="https://surveydown.org//docs/getting-started.html#install">installed</a>, we recommend starting with a template survey project. To do so, run the following in the R console:</p>
+<p>After getting everything <a href="https://surveydown.org/docs/getting-started.html#install">installed</a>, we recommend starting with a template survey project. To do so, run the following in the R console:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">surveydown</span><span class="fu">::</span><span class="fu"><a href="https://pkg.surveydown.org/reference/sd_create_survey.html">sd_create_survey</a></span><span class="op">(</span><span class="st">"path/to/folder"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -661,7 +662,7 @@ Note
 <p>The <code>sd_database()</code> function is where you set up your database. The <code>sd_server()</code> function makes everything run, which you can safely ignore - just don’t change it and all will be good!</p>
 <p>The middle part (the <code>sd_config()</code> function) is where you can define custom control logic for the survey, such as <a href="#conditional-display"><em>conditional display</em></a> (conditionally displaying a question based on responses to questions), or <a href="#conditional-skip"><em>conditional skip</em></a> (conditionally sending the respondent to a page based on responses to questions).</p>
 </section><section id="going-live" class="level2"><h2 class="anchored" data-anchor-id="going-live">Going live!</h2>
-<p>Once you are happy with your survey, you can deploy it live to any server of your choice. Since it’s a shiny app, you can <a href="https://surveydown.org/docs/deployment.html#deploying-to-shinyapps.io">deploy it to shinyapps.io</a> for free!</p>
+<p>Once you are happy with your survey, you can deploy it live to any server of your choice. Since it’s a shiny app, you can <a href="https://surveydown.org/docs/deployment.html#deploy-by-hand">deploy it to shinyapps.io</a> for free!</p>
 </section></section><section id="features" class="level1"><h1>Features</h1>
 <p>Since surveydown is built on top of Shiny, it provides tremendous flexibility in terms of what you can do with your survey. Below are a few examples of some commons things you may want to do with your survey.</p>
 <section id="conditional-display" class="level2"><h2 class="anchored" data-anchor-id="conditional-display">Conditional display</h2>
@@ -795,13 +796,13 @@ Note
 <p>This would make a design file that looks like this:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;   respondent_id     brand
-#&gt; 1             1     Honda
-#&gt; 2             1    Toyota
-#&gt; 3             1 Chevrolet
-#&gt; 4             2 Chevrolet
-#&gt; 5             2      Ford
-#&gt; 6             2     Honda</code></pre>
+<pre><code>#&gt;   respondent_id  brand
+#&gt; 1             1  Honda
+#&gt; 2             1   Ford
+#&gt; 3             1 Toyota
+#&gt; 4             2 Toyota
+#&gt; 5             2  Tesla
+#&gt; 6             2 Nissan</code></pre>
 </div>
 </div>
 <p>Note that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).</p>
@@ -1406,7 +1407,7 @@ Note
 <p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
 </div>
   </div>
-</footer><script src="../../js/site.js"></script>
+</footer><script src="../../styles/site.js"></script>
 
 
 <script src="../../site_libs/quarto-html/zenscroll-min.js"></script>

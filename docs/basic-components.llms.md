@@ -166,7 +166,7 @@ The [`sd_nav()`](https://pkg.surveydown.org/reference/sd_nav.html) function allo
 
 The simplest way to end a survey is to create a page with no [`sd_next()`](https://pkg.surveydown.org/reference/sd_next.html) button on it. This will effectively serve as a ending page, because the respondent will not be able to navigate anywhere else once reaching a page with no next button.
 
-For example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see [Conditional Survey Flow](conditional-survey-flow.llms.md)). You can do this by creating a page with no [`sd_next()`](https://pkg.surveydown.org/reference/sd_next.html) button on it, like this:
+For example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see [Conditional Skipping](conditional-logic.llms.md#conditional-skipping)). You can do this by creating a page with no [`sd_next()`](https://pkg.surveydown.org/reference/sd_next.html) button on it, like this:
 
 ``` r
 --- screenout
@@ -277,8 +277,6 @@ This code defines the Shiny app and should always be at the bottom of the **app.
 
 ### Local run
 
-To preview your survey, you can run the Shiny app locally by clicking the “Run App” button in RStudio or in your R console run the code `shiny::runApp('app.R')`. Typically, RStudio will launch the app in a new window, but you can also choose to have the app launch in a dedicated viewer pane, or in your external web browser. Make your selection by clicking the icon next to Run App:
-
-![image showing the launch options of local run](https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/images/launch-options.png)
+To preview your survey, you can run the Shiny app locally by clicking the “Run Shiny App” button at the top of the editor in Positron, or in your R console run the code `shiny::runApp('app.R')`. Positron opens the app in its Viewer pane, and the Viewer’s toolbar has a button to open it in your web browser.
 
 Back to top

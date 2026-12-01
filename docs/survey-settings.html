@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../docs/defining-questions.html" rel="next">
 <link href="../docs/page-navigation.html" rel="prev">
-<link href="../images/logo-surveydown.ico" rel="icon">
+<link href="../resources/images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -86,9 +86,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8173b5c41dde05344401fffee5cbe7e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -126,18 +126,19 @@ gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script>
 <style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" href="../resources/images/apple-touch-icon.png">
 
 
 <meta property="og:title" content="Survey Settings – surveydown.org">
 <meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:image" content="https://surveydown.org/resources/images/banner.png">
 <meta property="og:site_name" content="surveydown">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Survey Settings – surveydown.org">
 <meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
+<meta name="twitter:image" content="https://surveydown.org/resources/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -331,8 +332,8 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content">
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content">
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">surveydown</span>
@@ -823,14 +824,14 @@ Warning
 <p><strong>Preview mode</strong> shows a yellow banner at the bottom of every page, making it immediately obvious that responses are not being saved to the database:</p>
 <br>
 <center>
-<img src="../images/screenshots/mode-preview.png" style="max-width: 700px; width: 100%;">
+<img src="../resources/images/screenshots/mode-preview.png" style="max-width: 700px; width: 100%;">
 </center>
 <p><br></p>
 <p><strong>Local mode</strong> is for intentional offline data collection — no internet connection required, no banner shown, and responses are saved to a <code>local_data.csv</code> file in your project folder.</p>
 <p>If <code>mode</code> is set to <code>database</code> but the connection fails (e.g.&nbsp;no <code>.env</code> file or incorrect credentials), a red banner appears instead:</p>
 <br>
 <center>
-<img src="../images/screenshots/mode-db-fail.png" style="max-width: 700px; width: 100%;">
+<img src="../resources/images/screenshots/mode-db-fail.png" style="max-width: 700px; width: 100%;">
 </center>
 <p><br></p>
 <p>See the <a href="../docs/storing-data.html">Storing Data</a> page for full details on database setup and connection configuration.</p>
@@ -862,13 +863,13 @@ Warning
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p>If <code>rate-survey</code> is <code>true</code>, a survey rating question will pop up:</p>
 <center>
-<img src="../images/screenshots/rate-survey.gif" style="max-width: 550px; width: 100%;">
+<img src="../resources/images/screenshots/rate-survey.gif" style="max-width: 550px; width: 100%;">
 </center>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>If <code>rate-survey</code> is <code>false</code>, a confirm exit dialog box will pop up:</p>
 <center>
-<img src="../images/screenshots/confirm-exit.gif" style="max-width: 550px; width: 100%;">
+<img src="../resources/images/screenshots/confirm-exit.gif" style="max-width: 550px; width: 100%;">
 </center>
 </div>
 </div>
@@ -890,7 +891,7 @@ Warning
 </ol>
 <p>Below is an example of the system language set to <strong>Spanish</strong> (<code>es</code>):</p>
 <center>
-<img src="../images/system-language-es.gif" style="max-width: 550px; width: 100%;">
+<img src="../resources/images/system-language-es.gif" style="max-width: 550px; width: 100%;">
 </center>
 <p><br></p>
 <p>You can also customize any system message beyond these default values (see the <a href="#system-messages">System Messages</a> section below).</p>
@@ -904,11 +905,11 @@ Warning
 <p>By default, the highlight color is set to <code>gray</code> (equivalent to <code>grey</code>). We also provide 4 other colors: <code>blue</code>, <code>orange</code>, <code>green</code>, and <code>purple</code>.</p>
 <p>Below is an example of unanswered questions being highlighted in gray:</p>
 <center>
-<img src="../images/highlight-gray.png" style="max-width: 550px; width: 100%;">
+<img src="../resources/images/highlight-gray.png" style="max-width: 550px; width: 100%;">
 </center>
 <p>Changed to blue:</p>
 <center>
-<img src="../images/highlight-blue.png" style="max-width: 550px; width: 100%;">
+<img src="../resources/images/highlight-blue.png" style="max-width: 550px; width: 100%;">
 </center>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1637,7 +1638,7 @@ Note
 </div>
   </div>
 </footer>
-<script src="../js/site.js"></script>
+<script src="../styles/site.js"></script>
 
 
 

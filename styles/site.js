@@ -20,7 +20,7 @@
 })();
 
 // ---- Categories on the breadcrumb's line ----
-// A page's category chips stand at the right end of its breadcrumb's line (css/theme.scss): the chips themselves on the wide screen's line over the title, a copy in the phone's bar under the navbar. Quarto turns each chip into a link to its listing once it has found the listing, after the page has loaded, so the copy follows the chips. A page with no breadcrumb (a blog post) keeps them over its title.
+// A page's category chips stand at the right end of its breadcrumb's line (styles/theme.scss): the chips themselves on the wide screen's line over the title, a copy in the phone's bar under the navbar. Quarto turns each chip into a link to its listing once it has found the listing, after the page has loaded, so the copy follows the chips. A page with no breadcrumb (a blog post) keeps them over its title.
 (function () {
   function place() {
     var cats = document.querySelector('#title-block-header .quarto-categories');
@@ -222,7 +222,7 @@
 
 // ---- Phone Menu ----
 // The hamburger's menu slides out from under the bar by `transform` (see
-// css/theme.scss, the collapsed navbar), and the header keeps its height
+// styles/theme.scss, the collapsed navbar), and the header keeps its height
 // while it moves. The page moves with it here: the content, and the
 // sidebar's bar under the navbar on a page that has one (it is in the
 // header, so the header's height does not move it), slide down by the

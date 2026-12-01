@@ -148,7 +148,7 @@ Since `database` is the default, you only need to set `mode` when using `preview
 
 \
 
-![](../images/screenshots/mode-preview.png)
+![](../resources/images/screenshots/mode-preview.png)
 
 \
 
@@ -158,7 +158,7 @@ If `mode` is set to `database` but the connection fails (e.g. no `.env` file or
 
 \
 
-![](../images/screenshots/mode-db-fail.png)
+![](../resources/images/screenshots/mode-db-fail.png)
 
 \
 
@@ -206,13 +206,13 @@ Below are the `true` and `false` cases for `rate-survey`:
 
 If `rate-survey` is `true`, a survey rating question will pop up:
 
-![](../images/screenshots/rate-survey.gif)
+![](../resources/images/screenshots/rate-survey.gif)
 
 ## `FALSE`
 
 If `rate-survey` is `false`, a confirm exit dialog box will pop up:
 
-![](../images/screenshots/confirm-exit.gif)
+![](../resources/images/screenshots/confirm-exit.gif)
 
 ### System language
 
@@ -235,7 +235,7 @@ Six languages are internally supported by **surveydown**:
 
 Below is an example of the system language set to **Spanish** (`es`):
 
-![](../images/system-language-es.gif)
+![](../resources/images/system-language-es.gif)
 
 \
 
@@ -256,11 +256,11 @@ By default, the highlight color is set to `gray` (equivalent to `grey`). We also
 
 Below is an example of unanswered questions being highlighted in gray:
 
-![](../images/highlight-gray.png)
+![](../resources/images/highlight-gray.png)
 
 Changed to blue:
 
-![](../images/highlight-blue.png)
+![](../resources/images/highlight-blue.png)
 
 > **NOTE:**
 >

@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../docs/question-types.html" rel="next">
 <link href="../docs/survey-settings.html" rel="prev">
-<link href="../images/logo-surveydown.ico" rel="icon">
+<link href="../resources/images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8173b5c41dde05344401fffee5cbe7e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,16 +116,17 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" href="../resources/images/apple-touch-icon.png">
 <meta property="og:title" content="Defining Questions – surveydown.org">
 <meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:image" content="https://surveydown.org/resources/images/banner.png">
 <meta property="og:site_name" content="surveydown">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Defining Questions – surveydown.org">
 <meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
+<meta name="twitter:image" content="https://surveydown.org/resources/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -316,7 +317,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">surveydown</span>
     </a>
@@ -765,6 +766,7 @@ Tip
 <p>In the above example, you can see the <code>"age"</code> question is grabbed from the <code>demographics.yml</code> file in the <code>questions/</code> directory.</p>
 <p>This flexibility allows you to organize questions into multiple files or directories for more complex surveys.</p>
 </section></section><section id="using-a-gui-in-rstudio" class="level2"><h2 class="anchored" data-anchor-id="using-a-gui-in-rstudio">Using a GUI in RStudio</h2>
+<p>This part focuses on RStudio: the gadgets are RStudio addins, while the rest of these docs assume Positron.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -798,7 +800,7 @@ Note
 </ol>
 <p>The gadget will insert the properly formatted question code at your cursor position, which you can then customize further as needed.</p>
 <br><center>
-<img src="../images/screenshots/gadget-of-question.gif" style="width: 80%; max-width: 1000px;">
+<img src="../resources/images/screenshots/gadget-of-question.gif" style="width: 80%; max-width: 1000px;">
 </center>
 <p><br></p>
 </section><section id="setting-up-keyboard-shortcuts" class="level3"><h3 class="anchored" data-anchor-id="setting-up-keyboard-shortcuts">Setting Up Keyboard Shortcuts</h3>
@@ -807,21 +809,21 @@ Note
 <li>Go to Tools → Addins → Browse Addins…</li>
 </ol>
 <br><center>
-<img src="../images/screenshots/shortcut-1.png" style="width: 100%; max-width: 400px;">
+<img src="../resources/images/screenshots/shortcut-1.png" style="width: 100%; max-width: 400px;">
 </center>
 <p><br></p>
 <ol start="2" type="1">
 <li>In the Addins popup window, click on the “Keyboard shortcuts…” button on the bottom left corner.</li>
 </ol>
 <br><center>
-<img src="../images/screenshots/shortcut-2.png" style="width: 100%; max-width: 600px;">
+<img src="../resources/images/screenshots/shortcut-2.png" style="width: 100%; max-width: 600px;">
 </center>
 <p><br></p>
 <ol start="3" type="1">
 <li>Input “survey” in the search box.</li>
 </ol>
 <br><center>
-<img src="../images/screenshots/shortcut-3.png" style="width: 100%; max-width: 600px;">
+<img src="../resources/images/screenshots/shortcut-3.png" style="width: 100%; max-width: 600px;">
 </center>
 <p><br></p>
 <ol start="4" type="1">
@@ -1405,7 +1407,7 @@ Note
 <p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
 </div>
   </div>
-</footer><script src="../js/site.js"></script>
+</footer><script src="../styles/site.js"></script>
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>

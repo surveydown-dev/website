@@ -20,7 +20,7 @@ Once you are logged in, the page will prompt you to create a project (it’s a g
 
 \
 
-![](../images/screenshots/supabase-project.png)
+![](../resources/images/screenshots/supabase-project.png)
 
 \
 
@@ -36,7 +36,7 @@ Once your Supabase project is ready, click on the “connect” button at the to
 
 \
 
-![](../images/screenshots/supabase-connect.png)
+![](../resources/images/screenshots/supabase-connect.png)
 
 \
 
@@ -44,7 +44,7 @@ On the connection page, click the “Direct” connection option, then select �
 
 \
 
-![](../images/screenshots/supabase-connection.png)
+![](../resources/images/screenshots/supabase-connection.png)
 
 \
 
@@ -66,7 +66,7 @@ This will prompt you to enter each database credential one by one — host, port
 
 \
 
-![](../images/screenshots/sd-db-config.png)
+![](../resources/images/screenshots/sd-db-config.png)
 
 \
 
@@ -113,7 +113,7 @@ sdstudio::launch()
 
 This will open a new browser window where you can navigate to the dashboard for your project. Click on the “Connection Settings” tab to see and edit your database credentials. Once you have made changes, click on the “Test Connection” button to save your updated credentials.
 
-See the [Local Dashboard](local-dashboard.llms.md) page for more information.
+See the [sdstudio package](sdstudio.llms.md#db-mode) page for more information.
 
 ## Connecting to the database
 

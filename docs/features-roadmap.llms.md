@@ -8,12 +8,12 @@
 | Conditionally show questions | [Conditional Logic](https://surveydown.org/docs/conditional-logic) | v0.0.1 |  |
 | Markdown formatting for options and buttons | [Markdown Formatting](https://surveydown.org/docs/question-formatting#markdown-formatting) | v0.0.1 |  |
 | Require specific questions or all questions be answered | [Survey Settings](https://surveydown.org/docs/survey-settings.html) | v0.0.2 |  |
-| Support for bootstrap themes | [Themes](https://surveydown.org/docs/basic-components#appearance-settings) | v0.0.4 |  |
-| Customizable scss theme file | [Themes](https://surveydown.org/docs/basic-components#appearance-settings) | v0.0.4 |  |
-| Ability to Ignore the database connection (deprecated in v1.2.0 in favor of `mode` YAML key) | [Supabase Ignore](https://surveydown.org/docs/storing-data#connecting-to-your-database-in-surveydown) | v0.0.8 |  |
+| Support for bootstrap themes | [Themes](https://surveydown.org/docs/survey-settings#theme-settings) | v0.0.4 |  |
+| Customizable scss theme file | [Themes](https://surveydown.org/docs/survey-settings#theme-settings) | v0.0.4 |  |
+| Ability to Ignore the database connection (deprecated in v1.2.0 in favor of `mode` YAML key) | [Supabase Ignore](https://surveydown.org/docs/storing-data#survey-modes) | v0.0.8 |  |
 | Time stamps recorded for each question and page interaction |  | v0.0.9 |  |
-| Progress bar that updates on each question interaction | [Progress Bar](https://surveydown.org/docs/basic-components#progress-bar) | v0.0.9 |  |
-| Customizable progress bar color and position on page | [Progress Bar](https://surveydown.org/docs/basic-components#progress-bar) | v0.0.9 |  |
+| Progress bar that updates on each question interaction | [Progress Bar](https://surveydown.org/docs/survey-settings#progress-bar) | v0.0.9 |  |
+| Customizable progress bar color and position on page | [Progress Bar](https://surveydown.org/docs/survey-settings#progress-bar) | v0.0.9 |  |
 | Ability to use latest survey results in the survey itself | [Live-polling Data](https://surveydown.org/docs/fetching-data.html#live-polling-data) | v0.1.1 |  |
 | Pass parameters through the url e.g. to track user IDs | [Reactive Redirect](https://surveydown.org/docs/external-redirect#reactive-redirect) | v0.2.2 | [92](https://github.com/orgs/surveydown-dev/discussions/92) |
 | Redirect users to an external url | [External Redirect](https://surveydown.org/docs/external-redirect) | v0.2.2 |  |

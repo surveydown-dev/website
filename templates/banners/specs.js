@@ -1,6 +1,6 @@
 // The template banners' specs, one to a template, keyed by the banner's file
 // name (templates/banners/{id}.png and {id}-dark.png). They are drawn by
-// js/hairline.js, a verbatim copy of the ph-image skill's hairline engine:
+// styles/hairline.js, a verbatim copy of the ph-image skill's hairline engine:
 // shot to PNGs by make-banners.R, and live on the Templates page, where they
 // move under the pointer and follow the appearance.
 //

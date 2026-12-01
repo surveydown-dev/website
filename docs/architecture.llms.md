@@ -4,7 +4,7 @@ If you are interested in what is happening under the hood, here is a flow diagra
 
 \
 
-![image showing the flow diagram of the surveydown architecture](../images/architecture.svg)
+![image showing the flow diagram of the surveydown architecture](../resources/images/architecture.svg)
 
 \
 

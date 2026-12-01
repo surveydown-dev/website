@@ -12,7 +12,7 @@ We recommend using [shinyapps.io](https://shinyapps.io/) to host your survey as 
 
 One thing you can do to improve the performance is to **max out the memory** settings for your app in the “settings” tab in your app dashboard. It should look something like this:
 
-![](../images/shinyapps-ram.png)
+![](../resources/images/shinyapps-ram.png)
 
 \
 
@@ -20,7 +20,7 @@ The free tier allows for 1 GB of memory, and paid plans can go up much higher (t
 
 The other thing to consider is the **number of active hours** (the free tier allows for 25 active hours per month).
 
-Depending on your needs, a paid plan may be worth the investment during your actual survey fielding to ensure a smooth user experience. And of course, you can consider [other hosting services](deployment.llms.md#deploying-to-other-hosting-services) that might have better options.
+Depending on your needs, a paid plan may be worth the investment during your actual survey fielding to ensure a smooth user experience. And of course, you can consider [other hosting services](deployment.llms.md#deploy-by-hand) that might have better options.
 
 ## Database
 
@@ -32,13 +32,13 @@ The free tier allows for 20 concurrent database connections, but since surveydow
 
 Many researchers use panel providers like [Prolific](https://www.prolific.co/) to recruit respondents for their surveys. Given the large number of potential concurrent respondents, you may want to place a limit on the number of people who can complete your survey at once to avoid overloading your app. On prolific, for example, you can set a quota in your study settings, which looks something like this:
 
-![](../images/prolific-limit.png)
+![](../resources/images/prolific-limit.png)
 
 \
 
 Another option to consider is what types of devices your respondents will be completing your survey on. You may want to test how your survey renders on phones versus computers to see if there are siginificant differences. Some panel providers have options to limit which devices respondents can use to take the survey. On prolific this looks like this:
 
-![](../images/prolific-types.png)
+![](../resources/images/prolific-types.png)
 
 \
 

@@ -42,7 +42,7 @@ Make sure you have all of the required software for surveydown - see the [instal
 >
 > To download the zip file, go the the [surveydown repo](https://github.com/surveydown-dev/surveydown), click on the green “Code” button and click on “Download Zip”, or simplify click on [this link](https://github.com/surveydown-dev/surveydown/archive/refs/heads/main.zip).
 >
-> Unzip this repo, then open the **surveydown.Rproj** file. In your R Console panel, run this code to install:
+> Unzip this repo, then open the unzipped folder in Positron (File → Open Folder). In your R Console, run this code to install:
 >
 > ``` downlit
 > # install.packages("pak")

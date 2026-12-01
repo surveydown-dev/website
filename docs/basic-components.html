@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../docs/page-navigation.html" rel="next">
 <link href="../docs/getting-started.html" rel="prev">
-<link href="../images/logo-surveydown.ico" rel="icon">
+<link href="../resources/images/logo-surveydown.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -81,9 +81,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8173b5c41dde05344401fffee5cbe7e1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-7be707816d00df3035176762515a6e4c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -116,16 +116,17 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" href="../resources/images/apple-touch-icon.png">
 <meta property="og:title" content="Basic Components – surveydown.org">
 <meta property="og:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta property="og:image" content="https://surveydown.org/images/banner.png">
+<meta property="og:image" content="https://surveydown.org/resources/images/banner.png">
 <meta property="og:site_name" content="surveydown">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="768">
 <meta property="og:image:width" content="1376">
 <meta name="twitter:title" content="Basic Components – surveydown.org">
 <meta name="twitter:description" content="surveydown is a flexible, open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.">
-<meta name="twitter:image" content="https://surveydown.org/images/banner.png">
+<meta name="twitter:image" content="https://surveydown.org/resources/images/banner.png">
 <meta name="twitter:creator" content="@johnhelveston">
 <meta name="twitter:site" content="@johnhelveston">
 <meta name="twitter:card" content="summary_large_image">
@@ -316,7 +317,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
   <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
+    <img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo light-content"><img src="../resources/images/icon-surveydown.png" alt="surveydown" class="navbar-logo dark-content"></a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">surveydown</span>
     </a>
@@ -799,7 +800,7 @@ Note
 <p>The <code><a href="https://pkg.surveydown.org/reference/sd_nav.html">sd_nav()</a></code> function allows you to control mutliple aspects of the navigation buttons on a given page, including control over the labels used in the navigation buttons, control over whether to show either button at all, and control over which page to navigate to next. See the <a href="page-navigation.html#navigation-buttons">Navigation Buttons</a> page for more details.</p>
 </section><section id="ending-the-survey" class="level3"><h3 class="anchored" data-anchor-id="ending-the-survey">Ending the survey</h3>
 <p>The simplest way to end a survey is to create a page with no <code><a href="https://pkg.surveydown.org/reference/sd_next.html">sd_next()</a></code> button on it. This will effectively serve as a ending page, because the respondent will not be able to navigate anywhere else once reaching a page with no next button.</p>
-<p>For example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see <a href="conditional-survey-flow.html">Conditional Survey Flow</a>). You can do this by creating a page with no <code><a href="https://pkg.surveydown.org/reference/sd_next.html">sd_next()</a></code> button on it, like this:</p>
+<p>For example, you may want to have a screen-out page that respondents are sent to if they answer a certain way on a question (e.g., see <a href="conditional-logic.html#conditional-skipping">Conditional Skipping</a>). You can do this by creating a page with no <code><a href="https://pkg.surveydown.org/reference/sd_next.html">sd_next()</a></code> button on it, like this:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="sc">---</span> screenout</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -910,10 +911,7 @@ Note
 </div>
 <p>This code defines the Shiny app and should always be at the bottom of the <strong>app.R</strong> file.</p>
 </section><section id="local-run" class="level3"><h3 class="anchored" data-anchor-id="local-run">Local run</h3>
-<p>To preview your survey, you can run the Shiny app locally by clicking the “Run App” button in RStudio or in your R console run the code <code>shiny::runApp('app.R')</code>. Typically, RStudio will launch the app in a new window, but you can also choose to have the app launch in a dedicated viewer pane, or in your external web browser. Make your selection by clicking the icon next to Run App:</p>
-<center>
-<img src="https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/images/launch-options.png" style="width: 80%; max-width: 200px;" alt="image showing the launch options of local run">
-</center>
+<p>To preview your survey, you can run the Shiny app locally by clicking the “Run Shiny App” button at the top of the editor in Positron, or in your R console run the code <code>shiny::runApp('app.R')</code>. Positron opens the app in its Viewer pane, and the Viewer’s toolbar has a button to open it in your web browser.</p>
 
 
 </section></section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
@@ -1485,7 +1483,7 @@ Note
 <p><a class="foot-github" href="https://github.com/surveydown-dev/surveydown" aria-label="surveydown on GitHub"></a></p>
 </div>
   </div>
-</footer><script src="../js/site.js"></script>
+</footer><script src="../styles/site.js"></script>
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>

@@ -120,6 +120,8 @@ This flexibility allows you to organize questions into multiple files or directo
 
 ## Using a GUI in RStudio
 
+This part focuses on RStudio: the gadgets are RStudio addins, while the rest of these docs assume Positron.
+
 > **NOTE:**
 >
 > We made a blog post explaining the GUI features in full detail [here](../blog/2025-04-08-surveydown-gadgets/).
@@ -142,7 +144,7 @@ The gadget will insert the properly formatted question code at your cursor posit
 
 \
 
-![](../images/screenshots/gadget-of-question.gif)
+![](../resources/images/screenshots/gadget-of-question.gif)
 
 \
 
@@ -154,7 +156,7 @@ You can make it easier to trigger the gadget by binding it to a keyboard shortcu
 
 \
 
-![](../images/screenshots/shortcut-1.png)
+![](../resources/images/screenshots/shortcut-1.png)
 
 \
 
@@ -162,7 +164,7 @@ You can make it easier to trigger the gadget by binding it to a keyboard shortcu
 
 \
 
-![](../images/screenshots/shortcut-2.png)
+![](../resources/images/screenshots/shortcut-2.png)
 
 \
 
@@ -170,7 +172,7 @@ You can make it easier to trigger the gadget by binding it to a keyboard shortcu
 
 \
 
-![](../images/screenshots/shortcut-3.png)
+![](../resources/images/screenshots/shortcut-3.png)
 
 \
 

@@ -38,7 +38,7 @@ We added a whole bunch of new functions and features since v0.3.0, which was a m
 - We modified how data handling is done so that each respondent’s state in the survey can be restored via cookies if they refresh the browser window or close and re-open the window. Before, respondents would be sent back to the start of the survey and a new entry in the database would be created, so this features allows respondents to pause and come back to the survey without that happening.
 - We added two new helper functions, `sd_add_question()` and `sd_add_page()`, that make it easier to quickly create template questions and pages. They work like this:
 
-![](sd_add.gif)
+![](sd-add.gif)
 
 ## Performance improvements
 

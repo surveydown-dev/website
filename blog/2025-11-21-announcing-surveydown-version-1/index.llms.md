@@ -146,13 +146,13 @@ sd_nav(show_previous = FALSE)
 
 Here are examples of previous button being enabled and disabled:
 
-![](images/previous_off.png)
+![](images/previous-off.png)
 
 *Previous button disabled*
 
 \
 
-![](images/previous_on.png)
+![](images/previous-on.png)
 
 *Previous button enabled*
 

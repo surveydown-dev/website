@@ -28,7 +28,7 @@ Because [surveydown](https://surveydown.org/) surveys run as a shiny app, you ca
 
 The key component of a choice-based conjoint survey is asking repsondents to make choices from randomized sets of choice questions. So the hard part is figuring out a way to show each respondent a different set of randomized questions. This post shows how you can achieve this in surveydown.
 
-Throughout this post, I will use a demo survey about people’s preferences for apples with three attributes: `type`, `price`, and `freshness`.[^1] I will focus on one structure for the conjoint survey that uses the [`mc_buttons`](https://surveydown.org/docs/question-types.html#mc_buttons) question type for the main choice questions. You can view a live demo of that survey and the template used to create it [here](https://surveydown.org/templates/conjoint_buttons.html). An alternative structure is to display choice options in a table - that template can be found [here](https://surveydown.org/templates/conjoint_tables).
+Throughout this post, I will use a demo survey about people’s preferences for apples with three attributes: `type`, `price`, and `freshness`.[^1] I will focus on one structure for the conjoint survey that uses the [`mc_buttons`](https://surveydown.org/docs/question-types.html#mc_buttons) question type for the main choice questions. You can view a live demo of that survey and the template used to create it [here](https://surveydown.org/templates/conjoint-buttons.html). An alternative structure is to display choice options in a table - that template can be found [here](https://surveydown.org/templates/conjoint-tables).
 
 ## Introduction
 
@@ -42,7 +42,7 @@ The basic concept is this:
 
 ## Getting started
 
-For this post, we recommend starting from the demo survey available [here](https://surveydown.org/templates/conjoint_buttons.html). It provides an already working survey that you can modify to the needs of your conjoint survey.
+For this post, we recommend starting from the demo survey available [here](https://surveydown.org/templates/conjoint-buttons.html). It provides an already working survey that you can modify to the needs of your conjoint survey.
 
 The demo repo has a lot of files in it, but the main files defining the survey itself are:
 
@@ -229,7 +229,7 @@ In the example above, the conjoint choice questions are displayed as “buttons�
 
 An alternative is to use a table layout where each column represents an alternative and the row names explain the attribute. This takes a little manipulation to get it right, but the key concept is to use [`kable()`](https://rdrr.io/pkg/knitr/man/kable.html) to display the transpose of the `df` data frame (the subset of rows for a particular respondent). We also use the wonderful [kableExtra](https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html) package to modify some of the table stying. We don’t explain this code in detail in this blog post, but the gist of what we’re doing here is creating a dataframe with our alternatives and displaying it as a table with [`kable()`](https://rdrr.io/pkg/knitr/man/kable.html).
 
-The main function doing this work in the [conjoint table](https://surveydown.org/templates/conjoint_tables) template is the `make_cbc_table()` function, which looks like this:
+The main function doing this work in the [conjoint table](https://surveydown.org/templates/conjoint-tables) template is the `make_cbc_table()` function, which looks like this:
 
 ``` downlit
 library(dplyr)
@@ -292,7 +292,7 @@ Option 3
 
 The final result is a set of choice questions that each look something like this:
 
-![](images/cbc_table.png)
+![](images/cbc-table.png)
 
 ## Preview and check
 
@@ -318,7 +318,7 @@ df <- sd_get_data(db)
 
 For this to work, you will first have to make sure you’ve set up your database connection using `sd_db_config` (see [here](https://surveydown.org/docs/storing-data) for more).
 
-And that’s it! We hope this post was helpful, and do go check out the [conjoint buttons](https://surveydown.org/templates/conjoint_buttons) and [conjoint table](https://surveydown.org/templates/conjoint_tables) templates to try out the demos yourself!
+And that’s it! We hope this post was helpful, and do go check out the [conjoint buttons](https://surveydown.org/templates/conjoint-buttons) and [conjoint table](https://surveydown.org/templates/conjoint-tables) templates to try out the demos yourself!
 
 Back to top
 

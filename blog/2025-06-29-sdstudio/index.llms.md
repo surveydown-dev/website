@@ -81,7 +81,7 @@ The “Build” tab is your workspace of survey construction. You can either sta
 
 \
 
-![](images/build_tab_1.png)
+![](images/build-tab-1.png)
 
 *Start from a Template in the Build Tab*
 
@@ -93,7 +93,7 @@ After you’ve selected your template, or if you already have an existing survey
 
 \
 
-![](images/build_tab_2.png)
+![](images/build-tab-2.png)
 
 *Dual Panel of the Build Tab*
 
@@ -109,7 +109,7 @@ The *question* content shows question ID, question type, and question label. You
 
 \
 
-![](images/build_tab_3.png)
+![](images/build-tab-3.png)
 
 *Click on the +T/+Q button to add a text/question*
 
@@ -119,7 +119,7 @@ All elements support drag-n-drop operations. After each operation, the structure
 
 \
 
-![](images/build_tab_4.gif)
+![](images/build-tab-4.gif)
 
 *Dragging two texts together will merge them*
 
@@ -143,7 +143,7 @@ Every time you make changes in the Build tab, the survey is live-rendered and re
 
 \
 
-![](images/preview_tab_1.gif)
+![](images/preview-tab-1.gif)
 
 *The survey preview is live and interactive*
 
@@ -155,7 +155,7 @@ You can toggle between “Desktop View” and “Mobile View” using the pair o
 
 \
 
-![](images/preview_tab_2.gif)
+![](images/preview-tab-2.gif)
 
 *Toggling between desktop and mobile views*
 
@@ -167,7 +167,7 @@ You might have noticed there is a green refresh button on the top right as well.
 
 \
 
-![](images/preview_tab_3.gif)
+![](images/preview-tab-3.gif)
 
 *Restart a new session using the refresh button*
 
@@ -192,7 +192,7 @@ Below is a brief walkthrough of the process:
 
 \
 
-![](images/responses_tab_1.gif)
+![](images/responses-tab-1.gif)
 
 *Build, Preview, and Responses in Sequence*
 
@@ -210,7 +210,7 @@ In order to have a clean start, we recommend you to name a new table in the “T
 
 \
 
-![](images/responses_tab_2.png)
+![](images/responses-tab-2.png)
 
 *Input your credentials and create a new table*
 
@@ -226,7 +226,7 @@ It is important to note that you can use the “Responses” tab to view all tab
 
 \
 
-![](images/responses_tab_3.png)
+![](images/responses-tab-3.png)
 
 *Input your database credentials*
 
@@ -236,7 +236,7 @@ If the connection is successful, you will see a “Connected” status message i
 
 \
 
-![](images/responses_tab_4.gif)
+![](images/responses-tab-4.gif)
 
 *Fill in your database credentials and click on the “Test Connection” button*
 

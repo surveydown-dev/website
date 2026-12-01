@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-424bbb7325885a4947d11f780ccf457a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-8be9a17fc290bf8c4066853d3b41726e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../../site_libs/bootstrap/bootstrap-edf59a17179c150392f083e001cc000f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-490c21e03b72b41c1d2fbdf8c63f0f5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-edf59a17179c150392f083e001cc000f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -461,7 +461,7 @@ Note
 </div>
 </div>
 <p>The key component of a choice-based conjoint survey is asking repsondents to make choices from randomized sets of choice questions. So the hard part is figuring out a way to show each respondent a different set of randomized questions. This post shows how you can achieve this in surveydown.</p>
-<p>Throughout this post, I will use a demo survey about people’s preferences for apples with three attributes: <code>type</code>, <code>price</code>, and <code>freshness</code>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> I will focus on one structure for the conjoint survey that uses the <a href="https://surveydown.org/docs/question-types.html#mc_buttons"><code>mc_buttons</code></a> question type for the main choice questions. You can view a live demo of that survey and the template used to create it <a href="https://surveydown.org/templates/conjoint_buttons.html">here</a>. An alternative structure is to display choice options in a table - that template can be found <a href="https://surveydown.org/templates/conjoint_tables">here</a>.</p>
+<p>Throughout this post, I will use a demo survey about people’s preferences for apples with three attributes: <code>type</code>, <code>price</code>, and <code>freshness</code>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> I will focus on one structure for the conjoint survey that uses the <a href="https://surveydown.org/docs/question-types.html#mc_buttons"><code>mc_buttons</code></a> question type for the main choice questions. You can view a live demo of that survey and the template used to create it <a href="https://surveydown.org/templates/conjoint-buttons.html">here</a>. An alternative structure is to display choice options in a table - that template can be found <a href="https://surveydown.org/templates/conjoint-tables">here</a>.</p>
 <section id="introduction" class="level2"><h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>If you’ve never used surveydown before, take a look at the <a href="https://surveydown.org/docs/getting-started.html">Getting Started</a> page to get a quick introduction to the package and how to use it to make a survey.</p>
 <p>The basic concept is this:</p>
@@ -470,7 +470,7 @@ Note
 <li>Convert your survey into a <a href="https://shiny.posit.co/" class="tool"><span class="glyph glyph-shiny" aria-hidden="true"></span>Shiny</a> app that can be hosted online and sent to respondents.</li>
 <li>Store your survey responses in a <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a> database.</li>
 </ol></section><section id="getting-started" class="level2"><h2 class="anchored" data-anchor-id="getting-started">Getting started</h2>
-<p>For this post, we recommend starting from the demo survey available <a href="https://surveydown.org/templates/conjoint_buttons.html">here</a>. It provides an already working survey that you can modify to the needs of your conjoint survey.</p>
+<p>For this post, we recommend starting from the demo survey available <a href="https://surveydown.org/templates/conjoint-buttons.html">here</a>. It provides an already working survey that you can modify to the needs of your conjoint survey.</p>
 <p>The demo repo has a lot of files in it, but the main files defining the survey itself are:</p>
 <ul>
 <li>
@@ -633,7 +633,7 @@ Note
 </section></section><section id="buttons-versus-tables" class="level2"><h2 class="anchored" data-anchor-id="buttons-versus-tables">Buttons versus tables</h2>
 <p>In the example above, the conjoint choice questions are displayed as “buttons” where all the information for each alternative is shown as a button. This works particularly well for mobile phone applications where the user may need to scroll vertically to see each option.</p>
 <p>An alternative is to use a table layout where each column represents an alternative and the row names explain the attribute. This takes a little manipulation to get it right, but the key concept is to use <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable()</a></code> to display the transpose of the <code>df</code> data frame (the subset of rows for a particular respondent). We also use the wonderful <a href="https://cran.r-project.org/web/packages/kableExtra/vignettes/awesome_table_in_html.html">kableExtra</a> package to modify some of the table stying. We don’t explain this code in detail in this blog post, but the gist of what we’re doing here is creating a dataframe with our alternatives and displaying it as a table with <code><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable()</a></code>.</p>
-<p>The main function doing this work in the <a href="https://surveydown.org/templates/conjoint_tables">conjoint table</a> template is the <code>make_cbc_table()</code> function, which looks like this:</p>
+<p>The main function doing this work in the <a href="https://surveydown.org/templates/conjoint-tables">conjoint table</a> template is the <code>make_cbc_table()</code> function, which looks like this:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://haozhu233.github.io/kableExtra/">kableExtra</a></span><span class="op">)</span></span>
@@ -711,7 +711,7 @@ Note
 </div>
 <p>The final result is a set of choice questions that each look something like this:</p>
 <center>
-<img src="images/cbc_table.png" width="500">
+<img src="images/cbc-table.png" width="500">
 </center>
 </section><section id="preview-and-check" class="level2"><h2 class="anchored" data-anchor-id="preview-and-check">Preview and check</h2>
 <p>The rest of the <code>server()</code> function in the <code>app.R</code> file has the remaining components we need, like any conditional display or skip logic. This is all standard features of any surveydown survey, so we won’t cover them in detail here and instead direct you to the <a href="https://surveydown.org/docs.html">documentation</a> for details.</p>
@@ -729,7 +729,7 @@ Note
 <span><span class="va">df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://pkg.surveydown.org/reference/sd_get_data.html">sd_get_data</a></span><span class="op">(</span><span class="va">db</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>For this to work, you will first have to make sure you’ve set up your database connection using <code>sd_db_config</code> (see <a href="https://surveydown.org/docs/storing-data">here</a> for more).</p>
-<p>And that’s it! We hope this post was helpful, and do go check out the <a href="https://surveydown.org/templates/conjoint_buttons">conjoint buttons</a> and <a href="https://surveydown.org/templates/conjoint_tables">conjoint table</a> templates to try out the demos yourself!</p>
+<p>And that’s it! We hope this post was helpful, and do go check out the <a href="https://surveydown.org/templates/conjoint-buttons">conjoint buttons</a> and <a href="https://surveydown.org/templates/conjoint-tables">conjoint table</a> templates to try out the demos yourself!</p>
 
 
 </section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>

@@ -65,7 +65,7 @@ Below is a screenshot of the Addins menu with surveydown gadgets:
 
 \
 
-![](images/addins_menu.png)
+![](images/addins-menu.png)
 
 \
 
@@ -109,7 +109,7 @@ For more efficient workflow, set up keyboard shortcuts:
 
 \
 
-![](images/gadget_of_page.png)
+![](images/gadget-of-page.png)
 
 \
 
@@ -125,7 +125,7 @@ This will insert a properly formatted page block at your cursor position, includ
 
 \
 
-![](images/gadget_of_question.png)
+![](images/gadget-of-question.png)
 
 \
 

@@ -34,7 +34,7 @@ window.HAIRLINE_SPECS = {
     ],
     links: [["p1", "p2", "flow"], ["p2", "p3", "flow"]]
   },
-  "question_types": {
+  "question-types": {
     key: "slate", layout: "top",
     title: ["Question Types"],
     items: [
@@ -49,7 +49,7 @@ window.HAIRLINE_SPECS = {
     ]
   },
   // The file and the question it defines, in the template's own words.
-  "questions_yml": {
+  "questions-yml": {
     key: "slate", layout: "top",
     lead: "Questions Defined with", title: ["YAML"],
     items: [
@@ -61,7 +61,7 @@ window.HAIRLINE_SPECS = {
   },
 
   // Conditions: an answer shows a question, skips a page, or stops one.
-  "conditional_showing": {
+  "conditional-showing": {
     key: "ochre",
     title: ["Conditional"], sub: "Showing",
     items: [
@@ -69,7 +69,7 @@ window.HAIRLINE_SPECS = {
         q: true, options: ["Adélie", "Gentoo", "Other"], then: true, value: "Emperor" }
     ]
   },
-  "conditional_skipping": {
+  "conditional-skipping": {
     key: "ochre", layout: "top",
     title: ["Conditional"], sub: "Skipping",
     items: [
@@ -79,7 +79,7 @@ window.HAIRLINE_SPECS = {
     ],
     links: [["p1", "p2"], ["p2", "p3"], ["p1", "p3", "over", 96]]
   },
-  "conditional_stopping": {
+  "conditional-stopping": {
     key: "ochre", layout: "right",
     title: ["Conditional"], sub: "Stopping",
     items: [
@@ -89,7 +89,7 @@ window.HAIRLINE_SPECS = {
   },
 
   // Randomization: the options a respondent sees are drawn at random.
-  "random_options": {
+  "random-options": {
     key: "mauve", layout: "top",
     title: ["Random"], sub: "Options",
     items: [
@@ -98,7 +98,7 @@ window.HAIRLINE_SPECS = {
       { id: "r3", k: "win", at: [4.05, 0], span: [1.8, 2.4], body: "form", options: ["58", "3", "76"], pick: 2 }
     ]
   },
-  "random_options_predefined": {
+  "random-options-predefined": {
     key: "mauve",
     title: ["Predefined", "Random"], sub: "Options",
     items: [
@@ -108,7 +108,7 @@ window.HAIRLINE_SPECS = {
     ],
     links: [["csv", "q", "flow"]]
   },
-  "option_shuffling": {
+  "option-shuffling": {
     key: "mauve", layout: "right",
     lead: "Option", title: ["Shuffling"],
     items: [
@@ -117,7 +117,7 @@ window.HAIRLINE_SPECS = {
   },
 
   // Reactivity: what is asked, offered or shown follows the answers.
-  "reactive_questions": {
+  "reactive-questions": {
     key: "sage",
     title: ["Reactive"], sub: "Questions",
     items: [
@@ -126,7 +126,7 @@ window.HAIRLINE_SPECS = {
         then: ["Own a dog?", "Own a cat?"], swap: ["dog", "cat"], answers: [null, null] }
     ]
   },
-  "reactive_drilldown": {
+  "reactive-drilldown": {
     key: "sage", layout: "top",
     lead: "Reactive", title: ["Drilldown"],
     items: [
@@ -136,7 +136,7 @@ window.HAIRLINE_SPECS = {
     ],
     links: [["year", "make", "flow"], ["make", "model", "flow"]]
   },
-  "external_redirect": {
+  "external-redirect": {
     key: "sage", layout: "top",
     lead: "External", title: ["Redirect"],
     items: [
@@ -146,7 +146,7 @@ window.HAIRLINE_SPECS = {
     ],
     links: [["end", "url", "flow"], ["url", "site", "flow"]]
   },
-  "live_polling": {
+  "live-polling": {
     key: "sage", layout: "top",
     lead: "Live", title: ["Polling"],
     items: [
@@ -159,7 +159,7 @@ window.HAIRLINE_SPECS = {
 
   // Conjoint: offers that differ in every attribute, so a choice weighs
   // one against another, shown as buttons or as a table.
-  "conjoint_buttons": {
+  "conjoint-buttons": {
     key: "rose", layout: "top",
     lead: "Choice-based", title: ["Conjoint"], sub: "Survey with Buttons",
     items: [
@@ -168,7 +168,7 @@ window.HAIRLINE_SPECS = {
         cells: [["$4", 3], ["$2.50", 2], ["$1.50", 1]] }
     ]
   },
-  "conjoint_tables": {
+  "conjoint-tables": {
     key: "rose", layout: "top",
     lead: "Choice-based", title: ["Conjoint"], sub: "Survey with Tables",
     items: [
@@ -179,7 +179,7 @@ window.HAIRLINE_SPECS = {
   },
 
   // Custom: a question made of a map or a chart, answered by a click.
-  "custom_leaflet_map": {
+  "custom-leaflet-map": {
     key: "accent", layout: "right",
     lead: "Custom", title: ["Leaflet Map"],
     items: [
@@ -187,7 +187,7 @@ window.HAIRLINE_SPECS = {
         box: US.box, land: US.land, borders: US.borders, picks: US.states }
     ]
   },
-  "custom_plotly_chart": {
+  "custom-plotly-chart": {
     key: "accent",
     lead: "Custom", title: ["Plotly Chart"],
     items: [

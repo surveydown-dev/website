@@ -34,6 +34,7 @@ This is the source code for the [surveydown.org](https://surveydown.org/) websit
 - **styles/** - Custom styling (templates.css, theme.scss), the landing page's hero template (`_hero.ejs.html`) and the site's scripts (`site.js`, `hairline.js`)
 - **resources/** - What the pages draw on: `chunks/` (reusable content snippets included across pages), `files/` (data read by the docs' live examples), `images/` (logos, screenshots and diagrams) and `R/` (the scripts that redraw the template banners and the question screenshots, run from the repo root)
 - **_site/** - Generated website output (git-ignored)
+- File and folder names are kebab-case. The names that start with an underscore are Quarto's (`_quarto.yml`, `_variables.yml`, `_metadata.yml`, `_hero.ejs.html`: config, or files never rendered as pages). A template page lists its earlier snake_case address under `aliases:`, so links to it from papers and courses still arrive; a template's `sd_create_survey()` name and its GitHub repository (`template_<name>`) stay as the package and GitHub have them
 
 ### Key Architecture Concepts
 - **Documentation structure**: Organized into logical sections (Survey Basics, Question Development, Survey Design Concepts, etc.) as defined in the sidebar navigation

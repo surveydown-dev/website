@@ -1,0 +1,30 @@
+---
+title: "surveydown v1.4.0: A New Look"
+author:
+  - name: Pingfan Hu
+  - name: John Paul Helveston
+description: "A redesigned look with question cards and phone-friendly matrices, faster pages, and database setup from a single URL."
+date: '2026-12-06'
+image: "/blog/banners/2026-12-06-surveydown-version-1-4.png"
+categories:
+  - package
+  - feature
+---
+
+```{r}
+#| eval: true
+#| echo: false
+#| output: asis
+# The post is written once, on pingfan.org, and read from its public repository
+# each time this site is rendered, so the two never differ. Its front matter
+# and its buttons to this site are left out, its images are read from the same
+# folder, the R mark takes this site's variable, and its code is shown, not run.
+src <- "https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/"
+x <- paste(readLines(paste0(src, "index.qmd"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+x <- sub("(?s)^---\n.*?\n---\n", "", x, perl = TRUE)
+x <- gsub("(?s)```\\{=html\\}\n<div class=\"intro-links\">.*?</div>\n```\n+", "", x, perl = TRUE)
+x <- gsub('src="images/', paste0('src="', src, "images/"), x, fixed = TRUE)
+x <- gsub("{{< var rnolink >}}", "{{< var r >}}", x, fixed = TRUE)
+x <- gsub("```{r}", "```r", x, fixed = TRUE)
+cat(x)
+```

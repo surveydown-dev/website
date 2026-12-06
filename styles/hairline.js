@@ -120,7 +120,7 @@
     ".hl .lo{stroke:var(--border)}.hl .mid{stroke:var(--border-2)}.hl .hi{stroke:var(--k)}.hl .ic{stroke:var(--muted)}",
     ".hl .ln{stroke:var(--muted);stroke-width:2.5}",
     ".hl .fill-k{fill:var(--k);stroke:none}.hl .fill-mid{fill:var(--border-2);stroke:none}.hl .fill-mu{fill:var(--muted);stroke:none}.hl .fill-claude{fill:var(--claude);stroke:none}",
-    ".hl .glass{stroke:var(--muted);fill:color-mix(in oklab,var(--muted) 15%,var(--panel))}.hl .paper{fill:var(--panel)}.hl .net{fill:color-mix(in oklab,var(--muted) 26%,var(--panel));stroke:none}",
+    ".hl .glass{stroke:var(--muted);fill:color-mix(in oklab,var(--muted) 15%,var(--panel))}.hl .paper{fill:var(--panel)}.hl .dim{opacity:.55}.hl .tint{fill:color-mix(in oklab,var(--muted) 13%,var(--panel));stroke:none}.hl .net{fill:color-mix(in oklab,var(--muted) 26%,var(--panel));stroke:none}",
     ".hl .t-logo{" + WORDS + "font-weight:700;font-size:60px;fill:var(--soft)}.hl .t-logo.t-k{fill:var(--kt)}",
     ".hl .wash{fill:color-mix(in oklab,var(--k) 16%,var(--panel))}.hl .area{fill:color-mix(in oklab,var(--k) 22%,var(--panel));stroke:none}",
     ".hl .tag{stroke:var(--k);stroke-width:2.5}",
@@ -156,6 +156,7 @@
     ".hl.on .caret{animation:hl-blink 1s steps(1) infinite}.hl.on .wv{animation:hl-wave .7s ease-in-out infinite alternate}",
     ".hl.on .ring{animation:hl-ring 1.5s ease-out infinite}.hl.on .turn{animation:hl-turn 1.8s linear infinite}",
     ".hl.on .st{animation:hl-step 3.6s ease-in-out infinite backwards}.hl.on .gr{animation:hl-grow .7s cubic-bezier(.2,.8,.2,1) backwards}",
+    "@keyframes hl-nudge{to{transform:translateX(10px)}}.hl.on .nd{animation:hl-nudge .7s ease-in-out infinite alternate}" +
     ".hl.on .pop{animation:hl-pop .5s cubic-bezier(.2,.8,.2,1) backwards}.hl.on .tw{animation:hl-twinkle .9s ease-in-out infinite alternate}"
   ].join("");
 
@@ -212,6 +213,8 @@
   // `pick` shown at rest.
   function cycle(i, pick, n) { return ' style="animation-delay:' + (((i - pick + n) % n) * 1.2).toFixed(1) + "s;animation-duration:" + (n * 1.2).toFixed(1) + 's"'; }
   function tick(x, y, cls) { return '<path class="' + cls + '" d="M' + n1(x) + " " + n1(y) + 'l6 6 11 -13"/>'; }
+  // A four-pointed star of radius r, for what is new or shines.
+  function star4(x, y, r) { var a = r * 0.28, e = r - a; return "M" + n1(x) + " " + n1(y - r) + "l" + n1(a) + " " + n1(e) + " " + n1(e) + " " + n1(a) + " " + n1(-e) + " " + n1(a) + " " + n1(-a) + " " + n1(e) + " " + n1(-a) + " " + n1(-e) + " " + n1(-e) + " " + n1(-a) + " " + n1(e) + " " + n1(-a) + "Z"; }
   function spark(x, y) { return '<path class="fill-claude" d="M' + n1(x) + " " + n1(y - 11) + 'l3.5 7.5 7.5 3.5 -7.5 3.5 -3.5 7.5 -3.5 -7.5 -7.5 -3.5 7.5 -3.5z"/>'; }
   function axes(b) { return '<path class="ic" d="M' + b.x + " " + b.y + "V" + (b.y + b.h) + "H" + (b.x + b.w) + '"/>'; }
   // The key part alone is in color: in any other, an accent is the muted ink.
@@ -574,6 +577,48 @@
     // its Next button. What a text file cannot be: set type, pictures,
     // cards, a button. Under the pointer the answer moves between the
     // choices and the progress advances.
+    // A whole survey page, for a before and after: the same two questions
+    // (choices and buttons) and Next, in surveydown's old style (`old:
+    // true`) or its v1.4.0 style. The old page is tinted, each question a
+    // box, its choices bare dots, the chosen button and Next solid. The new
+    // page is a sheet, each question a card, each choice a row the card's
+    // width with the chosen one in the key, the chosen button outlined in
+    // the key. On the new page the answer moves from choice to choice under
+    // the pointer and the progress advances.
+    sdpage: function (b, p, c) {
+      var old = !!p.old, s = "", x = b.x, w = b.w, g = 18, nb = 46, pd = 20, pick = 1;
+      if (old) s += rect(b.x - 24.5, b.y - 22.5, b.w + 49, b.h + 45, 16, "tint") + rect(b.x - 24.5, b.y - 22.5, b.w + 49, 24, 0, "tint");
+      s += line(x, b.y + 3, x + w, b.y + 3, "lo", old ? 8 : 5);
+      s += old ? line(x, b.y + 3, x + w * 0.45, b.y + 3, "ic", 8) : '<g class="adv">' + line(x, b.y + 3, x + w * 0.45, b.y + 3, c.hi, 5) + "</g>";
+      var y = b.y + 26, room = b.h - 26 - nb - 2 * g, h1 = room * 0.6, h2 = room - h1;
+      var box = old ? "mid paper" : "mid", q = function (yy, k) { return line(x + pd, yy, x + pd + (w - 2 * pd) * k, yy, old ? "mid" : "ic", 6); };
+      // Choices: three, the second chosen.
+      s += rect(x, y, w, h1, old ? 6 : 14, box) + q(y + pd + 4, 0.52);
+      var oy = y + pd + 24, oh = (h1 - pd - 24 - 12) / 3;
+      for (var i = 0; i < 3; i++) {
+        var cy = oy + oh * (i + 0.5), ks = [0.42, 0.3, 0.36][i];
+        if (old) s += dot(x + pd + 9, cy, 7, i === pick ? "ic" : "mid") + (i === pick ? dot(x + pd + 9, cy, 3.5, "fill-mu") : "") + line(x + pd + 26, cy, x + pd + 26 + (w - 2 * pd) * ks * 0.8, cy, "mid", 4);
+        else {
+          var delay = ' style="animation-delay:' + (((i - pick + 3) % 3) * 1.2).toFixed(1) + 's;animation-duration:3.6s"', rh = oh - 7, rx = x + pd - 8, rw = w - 2 * pd + 16;
+          var bar = function (k) { return line(x + pd + 34, cy, x + pd + 34 + (w - 2 * pd - 50) * ks, cy, k ? c.hi : "mid", 4); };
+          s += dot(x + pd + 10, cy, 9, "mid") + bar(false);
+          s += '<g class="pk' + (i === pick ? " now" : "") + '"' + delay + ">" + rect(rx, cy - rh / 2, rw, rh, 9, c.hi + c.wash) + dot(x + pd + 10, cy, 9, c.hi) + dot(x + pd + 10, cy, 4, c.fill) + bar(true) + "</g>";
+        }
+      }
+      // Buttons: one block of four, the third chosen.
+      y += h1 + g;
+      s += rect(x, y, w, h2, old ? 6 : 14, box) + q(y + pd + 4, 0.4);
+      var bw = (w - 2 * pd) * 0.8, bx = x + (w - bw) / 2, by = y + pd + 24, bhh = h2 - pd - 24 - pd * 0.8, sw = bw / 4;
+      s += rect(bx, by, bw, bhh, old ? 4 : 8, old ? "ic" : "mid");
+      for (var j = 1; j < 4; j++) s += line(bx + j * sw, by, bx + j * sw, by + bhh, old ? "ic" : "mid");
+      s += old ? rect(bx + 2 * sw, by, sw, bhh, 0, "fill-mu") : rect(bx + 2 * sw, by, sw, bhh, 6, c.hi + c.wash);
+      for (var j = 0; j < 4; j++) s += line(bx + sw * (j + 0.3), by + bhh / 2, bx + sw * (j + 0.7), by + bhh / 2, old ? (j === 2 ? "lo" : "ic") : j === 2 ? c.hi : "mid", 4);
+      // Next.
+      var ny = b.y + b.h - nb, nw = 124, nx = x + (w - nw) / 2;
+      if (old) s += rect(nx, ny, nw, nb, 6, "fill-mu") + '<path class="lo" d="M' + (nx + nw / 2 - 4) + " " + (ny + nb / 2 - 9) + 'l9 9 -9 9"/>';
+      else s += rect(nx, ny, nw, nb, 12, c.hi + c.wash) + '<path class="' + c.hi + '" d="M' + (nx + nw / 2 - 4) + " " + (ny + nb / 2 - 9) + 'l9 9 -9 9"/>';
+      return s;
+    },
     survey: function (b, p, c) {
       var s = "", y = b.y, g = 16, mw = (b.w - g) / 2, bh = FS + 32, nt = p.next || "Next", nw = Math.round(nt.length * FS * MONO + 52);
       if (p.progress) { s += line(b.x, y + 4, b.x + b.w, y + 4, "lo", 6) + '<g class="adv">' + line(b.x, y + 4, b.x + b.w * p.progress, y + 4, c.hi, 6) + "</g>"; y += 30; }
@@ -641,6 +686,48 @@
       }
       s += line(end, ty - 16, end, ty + 16, "ic caret", 4);
       return s + rect(b.x + b.w - nw, by, nw, bh, 14, c.hi + c.wash) + '<path class="' + c.hi + '" d="M' + n1(b.x + b.w - nw / 2 - 4) + " " + n1(by + bh / 2 - 8) + 'l8 8 -8 8"/>';
+    },
+    // RStudio's window, its four panes: the editor (code) over the console
+    // (a prompt) at the left, the environment (rows) over the files (rows,
+    // each led by a small sheet) at the right; each pane's tab a short bar,
+    // the editor's the open file's name where `doc` gives it.
+    ide: function (b, p, c) {
+      var s = "", g = 18, lw = Math.round((b.w - g) * 0.58), rx = b.x + lw + g, rw = b.w - lw - g, eh = Math.round((b.h - g) * 0.6), lh = Math.round((b.h - g) * 0.45);
+      var pane = function (x, y, w, h, t) { var hh = t ? FS + 26 : 40; return rect(x, y, w, h, 10, "mid") + (t ? txt(x + 18, y + hh / 2 + FS * 0.35, t, "t-code") : line(x + 16, y + 20, x + 16 + Math.min(90, w * 0.3), y + 20, "ic", 5)) + line(x, y + hh, x + w, y + hh, "lo", 2); };
+      s += pane(b.x, b.y, lw, eh, p.doc);
+      var ey = p.doc ? FS + 52 : 66;
+      [0.5, 0.72, 0.38, 0.62, 0.46].forEach(function (k, i) { var y = b.y + ey + i * 30; if (y < b.y + eh - 14) s += line(b.x + 20 + (i % 3 === 1 ? 28 : 0), y, b.x + 20 + (lw - 60) * k, y, "mid", 5); });
+      var cy = b.y + eh + g;
+      s += pane(b.x, cy, lw, b.h - eh - g) + '<path class="ic" d="M' + (b.x + 20) + " " + (cy + 62) + 'l9 8 -9 8" stroke-width="3"/>' + line(b.x + 44, cy + 70, b.x + 44 + (lw - 80) * 0.4, cy + 70, "mid", 5);
+      s += pane(rx, b.y, rw, lh);
+      [0.7, 0.5, 0.62].forEach(function (k, i) { var y = b.y + 66 + i * 30; if (y < b.y + lh - 14) s += line(rx + 20, y, rx + 20 + (rw - 40) * k, y, "mid", 5); });
+      var fy = b.y + lh + g;
+      s += pane(rx, fy, rw, b.h - lh - g);
+      [0.56, 0.42, 0.64, 0.5].forEach(function (k, i) { var y = fy + 66 + i * 30; if (y < b.y + b.h - 14) s += rect(rx + 18, y - 9, 14, 18, 3, "ic") + line(rx + 44, y, rx + 44 + (rw - 64) * k, y, "mid", 5); });
+      return s;
+    },
+    // A Shiny gadget as RStudio opens it (miniUI): a toolbar with Cancel at
+    // the left, the gadget's title in the middle and Done at the right; under
+    // it a field's label, the field with the caret in it, a line of help and
+    // the button that does the work. Each of `cancel`, `title`, `done`,
+    // `value` (what is typed in the field) and `button` is a word where it is
+    // given and a bar where it is not, so a banner names only a few. Under
+    // the pointer the caret blinks.
+    gadget: function (b, p, c) {
+      var s = "", x = b.x, w = b.w, big = FLOOR === MIN, bh = big ? FS + 22 : 48, th = bh + 18, y = b.y;
+      var bw = function (t, min) { return t ? Math.round(t.length * FS * MONO + 44) : min; };
+      var btn = function (bx, by, wd, on, t) { return rect(bx, by, wd, bh, 10, on ? c.hi + c.wash : "ic") + (t ? txt(bx + wd / 2, by + bh / 2 + FS * 0.35, t, "t-btn" + (on ? c.tk : ""), "middle") : line(bx + wd * 0.28, by + bh / 2, bx + wd * 0.72, by + bh / 2, on ? c.hi : "ic", 5)); };
+      var cw = bw(p.cancel, Math.round(w * 0.2)), dw = bw(p.done, Math.round(w * 0.2)), mid = x + cw + (w - cw - dw) / 2;
+      s += btn(x, y + (th - bh) / 2, cw, false, p.cancel) + btn(x + w - dw, y + (th - bh) / 2, dw, true, p.done);
+      s += p.title ? txt(mid, y + th / 2 + FS * 0.35, p.title, "t-btn", "middle") : line(mid - w * 0.17, y + th / 2, mid + w * 0.17, y + th / 2, "ic", 8);
+      s += line(b.x - 26, y + th + 14, b.x + w + 26, y + th + 14, "mid", 2);
+      var fh = big ? FS + 26 : 64, room = b.y + b.h - (y + th + 14), gap = (room - 12 - fh - 8 - bh) / 4, ly = y + th + 14 + gap + 6;
+      s += line(x, ly, x + w * 0.24, ly, "ic", 7);
+      var fy = ly + 6 + gap, tx = x + 22, ty = fy + fh / 2, end = p.value ? tx + p.value.length * FS * MONO + 10 : tx + w * 0.5 + 16;
+      s += rect(x, fy, w, fh, 12, c.hi) + (p.value ? txt(tx, ty + FS * 0.35, p.value, "t-code") : line(tx, ty, tx + w * 0.5, ty, "mid", 5)) + line(end, ty - 18, end, ty + 18, "ic caret", 4);
+      var hy = fy + fh + gap + 4;
+      s += line(x, hy, x + w * 0.66, hy, "mid", 4);
+      return s + btn(x, b.y + b.h - bh, bw(p.button, Math.round(w * 0.34)), true, p.button);
     },
     // A YAML file as it is written: nothing but typed text, in one
     // fixed-width face. Its first line is real (`head`: a question's name
@@ -1075,6 +1162,13 @@
     var z = Math.round(b.w * 0.47);
     return rect(0, 0, b.w, b.w, Math.round(b.w * 0.2), p.key ? "pane" : "sil") + icon(p.icon, (b.w - z) / 2, (b.w - z) / 2, z, p.key ? "hi" : "ic");
   }
+  // `sparkle`: three stars at a window's top right corner, for the new one
+  // in a before and after; they twinkle under the pointer.
+  function stars(b) {
+    var s = "";
+    [[b.w + 4, -34, 28, 0], [b.w + 46, 10, 17, 0.3], [b.w - 46, -58, 14, 0.6]].forEach(function (v) { s += '<path class="hi wash tw" style="animation-delay:-' + v[3] + 's" d="' + star4(v[0], v[1], v[2]) + '"/>'; });
+    return s;
+  }
   // A window: three dots, then its name, or its address in a pill.
   function drawWindow(p, b) {
     var s = rect(0, 0, b.w, b.h, 18, p.key ? "pane" : "sil"), f = BODY[p.body];
@@ -1084,10 +1178,10 @@
     if (p.file) {
       var k = 40;
       return '<path class="' + (p.key ? "pane" : "sil") + '" d="M14 0H' + (b.w - k) + "L" + b.w + " " + k + "V" + (b.h - 14) + "A14 14 0 0 1 " + (b.w - 14) + " " + b.h + "H14A14 14 0 0 1 0 " + (b.h - 14) + 'V14A14 14 0 0 1 14 0Z"/><path class="' + (p.key ? "hi" : "ic") + '" d="M' + (b.w - k) + " 0V" + (k - 8) + "A8 8 0 0 0 " + (b.w - k + 8) + " " + k + "H" + b.w + '"/>' +
-        f({ x: 28, y: 50, w: b.w - 56, h: b.h - 76 }, p, tone(p));
+        f({ x: 28, y: 50, w: b.w - 56, h: b.h - 76 }, p, tone(p)) + (p.sparkle ? stars(b) : "");
     }
     // A bare window is a plain sheet: no title bar.
-    if (p.bare) return s + f({ x: 28, y: 28, w: b.w - 56, h: b.h - 56 }, p, tone(p));
+    if (p.bare) return s + f({ x: 28, y: 28, w: b.w - 56, h: b.h - 56 }, p, tone(p)) + (p.sparkle ? stars(b) : "");
     s += line(0, BAR, b.w, BAR, p.key ? "hi" : "mid", 2);
     for (var i = 0; i < 3; i++) s += '<circle class="' + (p.key ? "hi" : "ic") + '" cx="' + (24 + i * 17) + '" cy="' + (BAR / 2) + '" r="4.5" stroke-width="2"/>';
     if (p.url) {
@@ -1095,6 +1189,7 @@
       s += rect(b.w / 2 - uw / 2, 8, uw, 28, 14, p.key ? "hi" : "mid").replace("/>", ' stroke-width="2"/>') + txt(b.w / 2, 29, p.url, "t-name" + (p.key ? " t-k" : ""), "middle");
     } else if (p.name) s += txt(84, 29, p.name, "t-name" + (p.key ? " t-k" : ""), null, fit(p.name, b.w - 100, 21));
     s += f({ x: 26, y: BAR + 24, w: b.w - 52, h: b.h - BAR - 48 }, p, tone(p));
+    if (p.sparkle) s += stars(b);
     // A badge: a tick at the window's corner, for what has been checked.
     if (p.badge) s += dot(b.w - 8, 8, 20, p.key ? "pane" : "sil") + tick(b.w - 16, 8, p.key ? "hi" : "ic");
     return s;
@@ -1166,6 +1261,25 @@
     return d;
   }
   var FIG = {
+    // From one thing to the next: a round badge in the key's wash with an
+    // arrow in it, between a before and an after. Under the pointer the
+    // arrow leans toward what it points at.
+    advance: function (b) {
+      var r = Math.min(b.w, b.h) / 2 - 3, x = b.w / 2, y = b.h / 2;
+      return dot(x, y, r, "hi wash") + '<g class="nd"><path class="hi" stroke-width="6" d="M' + n1(x - r * 0.4) + " " + n1(y) + "H" + n1(x + r * 0.36) + "M" + n1(x + r * 0.04) + " " + n1(y - r * 0.34) + "L" + n1(x + r * 0.38) + " " + n1(y) + "L" + n1(x + r * 0.04) + " " + n1(y + r * 0.34) + '"/></g>';
+    },
+    // The signs of a sum, between the parts it adds up: `of: "plus"` or
+    // "equals", in the muted ink, as large as the box.
+    op: function (b, p) {
+      var r = Math.min(b.w, b.h) / 2 - 6, x = b.w / 2, y = b.h / 2, e = r * 0.32;
+      return '<path class="ic" stroke-width="8" d="' + (p.of === "equals" ? "M" + n1(x - r) + " " + n1(y - e) + "H" + n1(x + r) + "M" + n1(x - r) + " " + n1(y + e) + "H" + n1(x + r) : "M" + n1(x - r) + " " + n1(y) + "H" + n1(x + r) + "M" + n1(x) + " " + n1(y - r) + "V" + n1(y + r)) + '"/>';
+    },
+    // RStudio's mark: the letter R in a round badge, always in the image's
+    // color, as the language marks are.
+    rstudio: function (b) {
+      var f = fitBox(b, 24, 24);
+      return scaled(f, '<circle class="hi wash" cx="12" cy="12" r="10.5"/><path class="hi" stroke-width="' + (12 / f.s).toFixed(3) + '" d="M9 17.2V6.8h4.4a2.9 2.9 0 0 1 0 5.8H9M13 12.6l3.6 4.6"/>');
+    },
     // An electric car from the side, its nose to the left, its charging port
     // at the rear.
     car: function (b, p, c, q) {
@@ -1747,7 +1861,7 @@
       var p = q.p, f = DRAW[p.k];
       if (!f) throw new Error("hairline: no part " + p.k);
       var body = f(p, q.b, q), cap = p.k === "tile" || p.k === "win" || p.k === "fig" ? caption(p, q.b) : "";
-      svg += '<g class="hl-part" data-id="' + (p.id || "") + '" transform="translate(' + q.b.x + " " + q.b.y + ')">' + (p.peg ? line(q.b.w / 2, -22, q.b.w / 2, (p.drop || 0) * q.b.h - 2, "ic") + dot(q.b.w / 2, -26, 6, "fill-mu") : "") + (p.key ? '<g class="forward">' + body + "</g>" : body) + cap + "</g>";
+      svg += '<g class="hl-part" data-id="' + (p.id || "") + '" transform="translate(' + q.b.x + " " + q.b.y + ')">' + (p.peg ? line(q.b.w / 2, -22, q.b.w / 2, (p.drop || 0) * q.b.h - 2, "ic") + dot(q.b.w / 2, -26, 6, "fill-mu") : "") + (p.key ? '<g class="forward">' + body + "</g>" : p.dim ? '<g class="dim">' + body + "</g>" : body) + cap + "</g>";
     });
     root.innerHTML = svg + "</svg>";
     host.appendChild(root);
@@ -1824,7 +1938,7 @@
   // "se"), `inset` in from it, and reads from the right in an east corner.
   var TOP_SIZES = [112, 96, 84], SCENE_SIZES = [136, 120, 108, 96];
   // A title with small words (a lead over it, a sub after it) is set at 0.9 of its sizes, and the lead at 0.66 of its size and the sub at 0.7, so the two sizes read as one name without a jump between them.
-  var PAIR = 0.9, LEAD = 0.66, SUB = 0.7;
+  var PAIR = 0.9, LEAD = 0.66, SUB = 0.7, LANG = 88, LANG_Y = 28;
   function words(spec, g, G) {
     var top = G.words === "top", scene = G.words === "scene", corner = scene ? spec.words || "nw" : "", east = corner.charAt(1) === "e", inset = spec.inset || [0, 0];
     var s = "", lines = top ? [spec.title.join(" ")] : spec.title, mark = spec.mark, end = east ? ' text-anchor="end"' : "";
@@ -1841,14 +1955,19 @@
     if (spec.lead) s += '<text class="t-lead"' + end + ">" + esc(spec.lead) + "</text>";
     lines.forEach(function (t) { s += '<text class="t-title"' + end + ">" + esc(t) + "</text>"; });
     if (spec.sub) s += '<text class="t-sub"' + end + ">" + esc(spec.sub) + "</text>";
-    var TH = TAG + 24, TP = TAG > 28 ? 28 : 20, LG = Math.round(TH * 1.2);
+    var TH = TAG + 24, TP = TAG > 28 ? 28 : 20;
     if (spec.tag) s += '<rect class="tag" height="' + TH + '" rx="' + Math.round(TH * 0.27) + '"/><text class="t-tag">' + esc(spec.tag) + "</text>";
     if (spec.what) s += '<text class="t-what">' + esc(spec.what) + "</text>";
     // The language a package is written in (`lang`: "r" or "python"): its
+    // mark in a tile of its own at the canvas's top right corner (the top
+    // left where the words stand in the north-east), apart from the words,
+    // so it reads as a sign of what the thing is and not as a word of its
+    // name: set after the title, "Conjoint Surveys R" read as one name.
     // mark, as high as the chip, before the chip.
     if (spec.lang) {
       if (!FIG[spec.lang]) throw new Error("hairline: no language mark " + spec.lang);
-      s += '<g class="t-lang">' + FIG[spec.lang]({ w: LG, h: LG }, { key: true }, tone({ key: true }), {}) + "</g>";
+      var LX = corner === "ne" ? LANG_Y : G.W - LANG_Y - LANG;
+      s += '<g class="t-lang" transform="translate(' + LX + " " + LANG_Y + ')">' + rect(0, 0, LANG, LANG, 22, "mid paper") + '<g transform="translate(10 10)">' + FIG[spec.lang]({ w: LANG - 20, h: LANG - 20 }, { key: true }, tone({ key: true }), {}) + "</g></g>";
     }
     g.innerHTML = s;
     var titles = g.querySelectorAll(".t-title"), sizes = top ? TOP_SIZES : scene ? SCENE_SIZES : SIZES;
@@ -1860,7 +1979,8 @@
     var tag0 = g.querySelector(".t-tag");
     if (top && tag0 && TAG > 28) room -= tag0.getComputedTextLength() + 2 * TP + 36;
     var lang = g.querySelector(".t-lang");
-    if (top && lang) room -= LG + (tag0 ? 20 : 36);
+    // and the chip ends 40 short of the language's tile.
+    if (top && lang) room = Math.min(room, LX - 40 - tx - (tag0 && TAG > 28 ? tag0.getComputedTextLength() + 2 * TP + 36 : 0));
     // `sub`: the words after the title, at 0.6 of its size: on top they
     // follow it in its line, and the title's size allows for them.
     var sub = g.querySelector(".t-sub");
@@ -1896,7 +2016,6 @@
         sub.setAttribute("x", tx + titles[0].getComputedTextLength() + Math.round(size * 0.22)); sub.setAttribute("y", base);
       }
       var cx = tx + titles[0].getComputedTextLength() + (TAG > 28 ? 36 : 30), cy = base - Math.round(size * 0.3);
-      if (lang) { lang.setAttribute("transform", "translate(" + cx + " " + (cy - LG / 2) + ")"); cx += LG + 20; }
       if (tt) {
         r.setAttribute("x", cx); r.setAttribute("y", cy - TH / 2); r.setAttribute("width", tw + 2 * TP);
         tt.setAttribute("x", cx + TP); tt.setAttribute("y", cy + Math.round(TAG * 0.36));
@@ -1912,7 +2031,7 @@
       sub.setAttribute("x", tx);
     }
     var subH = sub ? Math.round(ss * 1.4) : 0;
-    var meta = tt || w || lang, leadH = lead ? Math.round(ls * 1.35) : 0, step = Math.round(size * 1.0), metaH = meta ? TH : 0, gap = meta ? 34 : 0;
+    var meta = tt || w, leadH = lead ? Math.round(ls * 1.35) : 0, step = Math.round(size * 1.0), metaH = meta ? TH : 0, gap = meta ? 34 : 0;
     var total = leadH + titles.length * step + subH + gap + metaH - (meta ? 0 : Math.round(size * 0.2)) + (MH ? MH + 26 : 0);
     var y = !scene ? Math.round(G.H / 2 - total / 2) : corner.charAt(0) === "s" ? G.H - 72 - inset[1] - total : 72 + inset[1];
     if (MH) { g.querySelector(".t-mark").setAttribute("transform", "translate(" + (east ? tx - MW + 14 : tx - 14) + " " + y + ")"); y += MH + 26; }
@@ -1922,7 +2041,6 @@
     if (!meta) return;
     y += gap;
     var mid = y + metaH / 2, x = tx + (east ? 0 : 2);
-    if (lang) { lang.setAttribute("transform", "translate(" + (east ? x - LG : x) + " " + n1(mid - LG / 2) + ")"); x += (east ? -1 : 1) * (LG + 20); }
     if (tt) {
       r.setAttribute("x", east ? x - tw - 2 * TP : x); r.setAttribute("y", y); r.setAttribute("width", tw + 2 * TP);
       tt.setAttribute("x", (east ? x - tw - 2 * TP : x) + TP); tt.setAttribute("y", mid + Math.round(TAG * 0.36));
@@ -2014,13 +2132,28 @@
   }
 
   // Every image in the page whose file name is a spec's id is drawn live in
-  // its place.
+  // its place, and so is one that comes into the page later: a paged
+  // listing (Quarto's, with `page-size`) puts the next page's cards in only
+  // when it is turned to.
+  var watching = false;
   function liveAll(specs) {
     specs = specs || window.HAIRLINE_SPECS || {};
-    [].forEach.call(document.querySelectorAll("img[src]"), function (img) {
-      var m = img.getAttribute("src").match(/([^/?#]+)\.png(?:[?#].*)?$/);
+    var one = function (img) {
+      var m = (img.getAttribute("src") || "").match(/([^/?#]+)\.png(?:[?#].*)?$/);
       if (m && specs[m[1]]) live(img, specs[m[1]]);
-    });
+    };
+    var scan = function (root) { [].forEach.call(root.querySelectorAll("img[src]"), one); };
+    scan(document);
+    if (watching) return;
+    watching = true;
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "IMG") one(n); else scan(n);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   window.Hairline = { render: render, live: live, liveAll: liveAll };

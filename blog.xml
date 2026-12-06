@@ -17,7 +17,155 @@
 <width>144</width>
 </image>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 21 Nov 2025 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>surveydown v1.4.0: A New Look</title>
+  <dc:creator>Pingfan Hu</dc:creator>
+  <dc:creator>John Paul Helveston</dc:creator>
+  <link>https://surveydown.org/blog/2026-12-06-surveydown-version-1-4/</link>
+  <description><![CDATA[ <section class="sdr-news"><p class="sdr-news-title">Before we start, here's some good news: the Posit team chose surveydown as the engine for their recent Positron survey!</p>
+ <p class="sdr-news-text">It asks Positron users how the IDE is working for them. The survey is made with surveydown, Quarto, and Shiny, and it's hosted on Posit Connect Cloud. If you use Positron, feel free to take it and share your thoughts.</p>
+ <a class="sdr-news-link" href="https://survey.positron.posit.co" target="_blank" rel="noopener">survey.positron.posit.co</a>
+ 
+</section><p>We are thrilled to announce the v1.4.0 release of surveydown, now on CRAN! This release is mostly about how your survey looks. We redesigned the default style from the page background down to the buttons, and every color in it now comes from your Quarto theme. Surveys also load faster, and connecting a database takes one line.</p>
+<section id="installation" class="level2"><h2 class="anchored" data-anchor-id="installation">Installation</h2>
+<p>Upgrade from CRAN:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;"><a href="https://rdrr.io/r/utils/install.packages.html">install.packages</a></span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"surveydown"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">)</span></span></code></pre></div></div>
+<p>Your existing surveys don’t need any changes. Run them again and they pick up the new look.</p>
+<p>All of our survey templates already run on v1.4.0, so the quickest way to see the new look is to start a survey from one with <code>sd_create_survey()</code>:</p>
+<a class="sdr-link" href="https://surveydown.org/templates" target="_blank" rel="noopener">
+ <img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/survey-templates.png" loading="lazy" alt="The surveydown Templates page: a sidebar of template categories and cards for the Default Template, Question Types, Questions Defined with YAML, and Conditional Showing templates."><span class="sdr-link-foot">surveydown.org/templates</span>
+</a>
+<p>Now, let’s check out what’s new!</p>
+</section><section id="a-new-look" class="level2"><h2 class="anchored" data-anchor-id="a-new-look">A New Look</h2>
+<p>The old style put a lot of color on the page: a tinted background, a box around every question, and solid buttons everywhere. In v1.4.0 the page is a plain white sheet, and the theme color is saved for what the respondent does: the option they chose, the field they’re typing in, the progress bar, and the Next button.</p>
+<figure class="sdr-cmp figure"><div class="sdr-frame">
+  <span class="sdr-ver">v1.3.0</span>
+  <span class="sdr-ver sdr-new">v1.4.0</span>
+  <img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/desktop-v1-3-0.png" loading="lazy" alt="A survey page in surveydown v1.3.0: a pale blue page, question boxes, solid blue buttons, and a matrix with a box around each row." class="figure-img">
+  <img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/desktop-v1-4-0.png" loading="lazy" alt="The same page in surveydown v1.4.0: a white page, questions as cards with a hairline border, the chosen option tinted and outlined in blue, and a matrix that reaches the card's edges." class="figure-img">
+</div>
+</figure><p><strong>Questions are cards.</strong> Each question now sits in a card with a hairline border. A question that hasn’t been answered yet is lightly tinted, and the tint clears once it’s answered. Required and invalid questions are tinted red.</p>
+<p><strong>Options are rows.</strong> In <code>mc</code> and <code>mc_multiple</code> questions, each option fills the card’s width, and you can click anywhere on the row to select it. Radio buttons and check boxes now look the same in every browser. Button questions got the same care: <code>mc_buttons</code> options form one joined block, while <code>mc_multiple_buttons</code> options stay separate, so you can tell single choice from multiple choice at a glance. When the buttons take more than one line, they’re spread evenly across the lines.</p>
+<p><strong>Matrices work on phones.</strong> In v1.3.0, a matrix on a phone squeezed every column beside the row labels, and the circles got small. Now each row reads on its own: the label sits above its options, and every option shows its name under it. If a matrix has more columns than the screen can fit, it scrolls sideways while the row labels stay in place.</p>
+<figure class="sdr-cmp sdr-phones figure"><div class="sdr-frame">
+  <span class="sdr-ver">v1.3.0</span>
+  <span class="sdr-ver sdr-new">v1.4.0</span>
+  <img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/phone-v1-3-0.png" loading="lazy" alt="On a phone in v1.3.0: the buttons stack one per line, and the matrix squeezes four columns of small circles beside the row labels." class="figure-img">
+  <img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/phone-v1-4-0.png" loading="lazy" alt="On a phone in v1.4.0: the buttons share even lines, and each matrix row has its label above its options, each option named under its circle." class="figure-img">
+</div>
+</figure><p><strong>One color drives it all.</strong> Every color in the survey is now derived from three theme colors: the page color, the text color, and the primary color. That means all 25 Bootswatch themes restyle the whole survey, dark ones included. Links and code take two shades of the primary color, so when you change the theme color, all three change together.</p>
+<figure class="sdr-cmp sdr-three figure"><div class="sdr-frame">
+  <span class="sdr-ver">default</span>
+  <span class="sdr-ver">minty</span>
+  <span class="sdr-ver">darkly</span>
+  <img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/theme-default.png" loading="lazy" alt="The survey in the default theme, with its choices in blue." class="figure-img"><img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/theme-minty.png" loading="lazy" alt="The survey in the minty theme, with its choices in mint green." class="figure-img"><img src="https://raw.githubusercontent.com/pingfan-hu/website/main/blog/2026-12-06-surveydown-version-1-4/images/theme-darkly.png" loading="lazy" alt="The survey in the dark darkly theme, with dark cards and its choices outlined in blue." class="figure-img">
+</div>
+</figure><p>To try one, set the theme in the YAML header of <code>survey.qmd</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">---</span></span>
+<span id="cb2-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme-settings</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span></span>
+<span id="cb2-3"><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> minty</span></span>
+<span id="cb2-4"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">---</span></span></code></pre></div></div>
+<p><strong>Other changes.</strong> The Next button is solid and the Previous button is outlined, so the main action stands out. On a phone, if the button labels don’t fit on one line, Previous and Restart shrink to square icon buttons. The progress bar is thinner. The footer has its own shade and wraps long text instead of cutting it off. The exit and warning dialogs now match the rest of the survey. New pages fade in, and all motion is off for respondents who set their system to reduce motion.</p>
+<p><strong>Custom CSS.</strong> If you styled your survey with your own CSS, three things changed:</p>
+<ul>
+<li>The question card is now the <code>.question-container</code> element. It used to be the <code>.form-group</code> inside it.</li>
+<li>The content column is 720px wide, down from 800px, for a more readable line length. Set <code>--sd-content-width</code> to change it.</li>
+<li>The page background follows the theme’s <code>--bs-body-bg</code>. Set <code>--body-background-color</code> to override it.</li>
+</ul></section><section id="faster-pages" class="level2"><h2 class="anchored" data-anchor-id="faster-pages">Faster Pages</h2>
+<p>Surveys also load faster and do less work in the respondent’s browser. Fonts are no longer embedded in every page. They now live as files in <code>_survey/fonts</code> and are fetched only when used. We also removed Font Awesome’s extra script (the icons still show), and answering a question now restyles far less of the page. On your side, rendering a survey starts <span class="glyph glyph-r" aria-label="R">R</span> once instead of once per file.</p>
+</section><section id="database-from-url" class="level2"><h2 class="anchored" data-anchor-id="database-from-url">Database From URL</h2>
+<p>If you use Supabase, or most other PostgreSQL hosts, you get a connection URL. Now you can pass it to <code>sd_db_config()</code> as it is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sd_db_config</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span>url <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"postgresql://user:[YOUR-PASSWORD]@host:6543/postgres"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">)</span></span></code></pre></div></div>
+<p>surveydown reads the host, port, database name, and user from the URL. If the password is still the <code>[YOUR-PASSWORD]</code> placeholder, you’ll be asked for it, along with the table name (<code>responses</code> unless you give another one). Any argument you pass yourself still wins over the URL.</p>
+</section><section id="safer-restart" class="level2"><h2 class="anchored" data-anchor-id="safer-restart">Safer Restart</h2>
+<p>The Restart button from <code>sd_close(show_restart = TRUE)</code> now asks for confirmation before it restarts the survey, just like the Exit button. You can change its wording with two new keys under <code>system-messages</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">---</span></span>
+<span id="cb4-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">system-messages</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span></span>
+<span id="cb4-3"><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">confirm-restart</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> Confirm Restart</span></span>
+<span id="cb4-4"><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">  </span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sure-restart</span><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">:</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;"> Are you sure you want to restart the survey?</span></span>
+<span id="cb4-5"><span class="pp" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">---</span></span></code></pre></div></div>
+</section><section id="bug-fixes" class="level2"><h2 class="anchored" data-anchor-id="bug-fixes">Bug Fixes</h2>
+<ul>
+<li>A survey with a <code>date</code> question no longer stops with <code>missing value where TRUE/FALSE needed</code> when the respondent comes back to that page.</li>
+<li>The rating label in the exit dialog no longer shows two colons.</li>
+</ul>
+<p>For the full list, check out the <a href="https://github.com/surveydown-dev/surveydown/releases/tag/v1.4.0">release notes</a>. And in case you missed v1.3.0, it added image choices (<code>mc_image</code> and <code>mc_multiple_image</code>), where each option is a picture, and <code>matrix_multiple</code>, a matrix that takes several answers in a row.</p>
+</section><section id="feedback" class="level2"><h2 class="anchored" data-anchor-id="feedback">Feedback</h2>
+<p>As always, if you run into a problem or have an idea, feel free to <a href="https://github.com/surveydown-dev/surveydown/issues">open an issue</a>, <a href="https://github.com/orgs/surveydown-dev/discussions">start a discussion</a>, or send a pull request.</p>
+<p>Happy surveying!</p>
+
+
+</section><a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <category>package</category>
+  <category>feature</category>
+  <guid>https://surveydown.org/blog/2026-12-06-surveydown-version-1-4/</guid>
+  <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://surveydown.org/blog/banners/2026-12-06-surveydown-version-1-4.png" medium="image" type="image/png" height="80" width="144"/>
+</item>
 <item>
   <title>Announcing surveydown v1.0.0!</title>
   <dc:creator>John Paul Helveston</dc:creator>
@@ -842,7 +990,7 @@ Caution
   <category>feature</category>
   <guid>https://surveydown.org/blog/2025-11-21-announcing-surveydown-version-1/</guid>
   <pubDate>Fri, 21 Nov 2025 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2025-11-21-announcing-surveydown-version-1/banner.jpg" medium="image" type="image/jpeg" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2025-11-21-announcing-surveydown-version-1.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>Introducing Shorthand Page Syntax in v0.14.0</title>
@@ -1602,12 +1750,12 @@ font-style: inherit;">)</span></span></code></pre></div></div>
   <category>feature</category>
   <guid>https://surveydown.org/blog/2025-11-15-shorthand-page-syntax/</guid>
   <pubDate>Sat, 15 Nov 2025 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2025-11-15-shorthand-page-syntax/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2025-11-15-shorthand-page-syntax.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>Introducing sdstudio: A companion GUI for surveydown</title>
-  <dc:creator>John Paul Helveston</dc:creator>
   <dc:creator>Pingfan Hu</dc:creator>
+  <dc:creator>John Paul Helveston</dc:creator>
   <link>https://surveydown.org/blog/2025-06-29-sdstudio/</link>
   <description><![CDATA[ 
 
@@ -1972,12 +2120,12 @@ font-style: inherit;">"disable"</span>)</span></code></pre></div></div>
   <category>GUI</category>
   <guid>https://surveydown.org/blog/2025-06-29-sdstudio/</guid>
   <pubDate>Sun, 29 Jun 2025 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2025-06-29-sdstudio/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2025-06-29-sdstudio.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>surveydown Gadgets for Page and Question Creation</title>
+  <dc:creator>Pingfan Hu</dc:creator>
   <dc:creator>John Paul Helveston</dc:creator>
-  <dc:creator>[Pingfan Hu](https://pingfanhu.com)</dc:creator>
   <link>https://surveydown.org/blog/2025-04-08-surveydown-gadgets/</link>
   <description><![CDATA[ 
 
@@ -2146,7 +2294,7 @@ Or if you have other preferences, feel free to customize them.</li>
   <category>tutorial</category>
   <guid>https://surveydown.org/blog/2025-04-08-surveydown-gadgets/</guid>
   <pubDate>Tue, 08 Apr 2025 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2025-04-08-surveydown-gadgets/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2025-04-08-surveydown-gadgets.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>surveydown is on CRAN 🎉!</title>
@@ -2202,7 +2350,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
   <category>CRAN</category>
   <guid>https://surveydown.org/blog/2024-12-20-surveydown-on-cran/</guid>
   <pubDate>Fri, 20 Dec 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2024-12-20-surveydown-on-cran/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2024-12-20-surveydown-on-cran.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>New architecture in v0.3.0 (and loads of breaking changes)!</title>
@@ -2584,7 +2732,7 @@ font-style: inherit;">}</span></span></code></pre></div></div>
   <category>R</category>
   <guid>https://surveydown.org/blog/2024-09-18-new-app-design/</guid>
   <pubDate>Wed, 18 Sep 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2024-09-18-new-app-design/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2024-09-18-new-app-design.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>Choice-based conjoint surveys in R with surveydown</title>
@@ -3627,7 +3775,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
   <category>conjoint</category>
   <guid>https://surveydown.org/blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/</guid>
   <pubDate>Wed, 28 Aug 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2024-08-28-choice-based-conjoint-surveys-with-surveydown/images/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2024-08-28-choice-based-conjoint-surveys-with-surveydown.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 <item>
   <title>Introducing surveydown: A markdown-based framework for generating surveys with Quarto and shiny</title>
@@ -4456,12 +4604,12 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>#&gt;   respondent_id     brand
-#&gt; 1             1      Ford
-#&gt; 2             1     Tesla
-#&gt; 3             1     Honda
+#&gt; 1             1 Chevrolet
+#&gt; 2             1    Nissan
+#&gt; 3             1      Ford
 #&gt; 4             2    Nissan
-#&gt; 5             2     Honda
-#&gt; 6             2 Chevrolet</code></pre>
+#&gt; 5             2      Ford
+#&gt; 6             2    Toyota</code></pre>
 </div>
 </div>
 <p>Note that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).</p>
@@ -4637,7 +4785,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
   <category>quarto</category>
   <guid>https://surveydown.org/blog/2024-08-21-introducing-surveydown/</guid>
   <pubDate>Wed, 21 Aug 2024 00:00:00 GMT</pubDate>
-  <media:content url="https://surveydown.org/blog/2024-08-21-introducing-surveydown/banner.png" medium="image" type="image/png" height="96" width="144"/>
+  <media:content url="https://surveydown.org/blog/banners/2024-08-21-introducing-surveydown.png" medium="image" type="image/png" height="80" width="144"/>
 </item>
 </channel>
 </rss>

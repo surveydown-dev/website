@@ -8,9 +8,9 @@ A brief walkthrough of surveydown gadgets for creating pages and questions using
 
 Authors
 
-John Paul Helveston
+[Pingfan Hu](https://pingfan.org)
 
-[Pingfan Hu](https://pingfanhu.com)
+John Paul Helveston
 
 Published
 

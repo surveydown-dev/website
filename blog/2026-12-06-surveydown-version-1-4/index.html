@@ -475,9 +475,19 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 </ul></section><section id="faster-pages" class="level2"><h2 class="anchored" data-anchor-id="faster-pages">Faster Pages</h2>
 <p>Surveys also load faster and do less work in the respondent’s browser. Fonts are no longer embedded in every page. They now live as files in <code>_survey/fonts</code> and are fetched only when used. We also removed Font Awesome’s extra script (the icons still show), and answering a question now restyles far less of the page. On your side, rendering a survey starts <span class="glyph glyph-r" role="img" aria-label="R">R</span> once instead of once per file.</p>
 </section><section id="database-from-url" class="level2"><h2 class="anchored" data-anchor-id="database-from-url">Database From URL</h2>
-<p>If you use Supabase, or most other PostgreSQL hosts, you get a connection URL. Now you can pass it to <code>sd_db_config()</code> as it is:</p>
+<p>If you use Supabase, or most other PostgreSQL hosts, you get a connection URL. Now you can pass it to <code>sd_db_config()</code> as it is, in the R console:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">sd_db_config</span><span class="op">(</span>url <span class="op">=</span> <span class="st">"postgresql://user:[YOUR-PASSWORD]@host:6543/postgres"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>surveydown reads the host, port, database name, and user from the URL. If the password is still the <code>[YOUR-PASSWORD]</code> placeholder, you’ll be asked for it, along with the table name (<code>responses</code> unless you give another one). Any argument you pass yourself still wins over the URL.</p>
+<p>surveydown reads the host, port, database name, and user from the URL, then asks for the password and the table name (<code>responses</code> unless you give another one). It saves them in a <code>.env</code> file and adds that file to <code>.gitignore</code>. Any argument you pass yourself still wins over the URL.</p>
+<div class="callout callout-style-simple callout-warning">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Keep <code>[YOUR-PASSWORD]</code> in the URL and type the password when asked. Never write your password in <code>app.R</code>, where it can end up on GitHub.</p>
+</div>
+</div>
+</div>
 </section><section id="safer-restart" class="level2"><h2 class="anchored" data-anchor-id="safer-restart">Safer Restart</h2>
 <p>The Restart button from <code>sd_close(show_restart = TRUE)</code> now asks for confirmation before it restarts the survey, just like the Exit button. You can change its wording with two new keys under <code>system-messages</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>

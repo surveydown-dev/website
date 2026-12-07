@@ -9,6 +9,7 @@ project:
     - "!docs/resources/"
     - "**/*.qmd"
   resources:
+    - favicon.ico
     - styles/*.js
     - resources/images/
     - resources/banners/
@@ -25,9 +26,6 @@ website:
   # template has its banner), for Open Graph and the Twitter card alike;
   # Quarto reads its size from the file.
   image: resources/banners/page-home.png
-  # A plain ICO (16, 32, 48) at the root, where link previews (Slack) look
-  # for it: they could not read the old one's 256px PNG frame.
-  favicon: favicon.ico
   # The host the site is served from: www redirects to it, and a preview's
   # image URL must not be a redirect.
   site-url: https://surveydown.org
@@ -246,10 +244,11 @@ format:
     link-external-newwindow: true
     link-external-icon: false
     link-external-filter: '^(?:http:|https:)\/\/(?:www\.)?surveydown\.org'
-    # The icon Safari and iOS show for the site (a bookmark, the home screen); without it they ask for /apple-touch-icon.png.
+    # The site's icons, at absolute addresses and a small PNG first: link previews (Slack) take the first icon a page names, and showed a broken image for an ICO. The touch icon is the one Safari and iOS show (a bookmark, the home screen); favicon.ico stays at the root for browsers that ask.
     include-in-header:
       text: |
-        <link rel="apple-touch-icon" href="/resources/images/apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="https://surveydown.org/resources/images/favicon-32.png">
+        <link rel="apple-touch-icon" href="https://surveydown.org/resources/images/apple-touch-icon.png">
     include-after-body:
       text: |
         <script src="/styles/site.js"></script>

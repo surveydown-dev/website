@@ -398,12 +398,12 @@ write_csv(design, "design.csv")
 This would make a design file that looks like this:
 
     #>   respondent_id     brand
-    #> 1             1      Ford
-    #> 2             1 Chevrolet
-    #> 3             1     Tesla
-    #> 4             2    Toyota
-    #> 5             2 Chevrolet
-    #> 6             2     Tesla
+    #> 1             1     Honda
+    #> 2             1     Tesla
+    #> 3             1    Nissan
+    #> 4             2    Nissan
+    #> 5             2     Honda
+    #> 6             2 Chevrolet
 
 Note that this would not be done in your survey.qmd file - it’s just a one-time thing to create the design (probably stored in an R file).
 

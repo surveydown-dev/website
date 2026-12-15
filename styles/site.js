@@ -45,6 +45,71 @@
   }
 })();
 
+// ---- Back to top ----
+// Quarto puts Back to top in the page's words, and it is fixed to the window; nothing fixed belongs inside main, where a browser can lift the page into a layer with it. At the body's end it is still held to main's middle (styles/theme.scss, Footer). In WebKit the button itself is a few layers while it shows.
+(function () {
+  var button = document.getElementById('quarto-back-to-top');
+  if (button && button.parentNode !== document.body) document.body.appendChild(button);
+})();
+
+// ---- Template title ----
+// A template's title is followed by a short hairline and its pills on its line (styles/theme.scss): GitHub, its glyph alone, then "Live Demo" in the accent where the template has one, a glyph before its word. The page names them in `#template-links`.
+(function () {
+  var data = document.getElementById('template-links');
+  var h1 = document.querySelector('#title-block-header h1.title');
+  if (!data || !h1) return;
+  var repo = data.getAttribute('data-repo');
+  var demo = data.getAttribute('data-demo');
+  if (!repo && !demo) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'title-actions';
+  function add(href, cls, text, label) {
+    var a = document.createElement('a');
+    a.href = href;
+    a.className = 'pill pill-sm ' + cls;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    if (text) {
+      var word = document.createElement('span');
+      word.className = 'pill-word';
+      word.textContent = text;
+      a.appendChild(word);
+    }
+    if (label) { a.setAttribute('aria-label', label); a.title = label; }
+    wrap.appendChild(a);
+  }
+  if (repo) add(repo, 'pill-icon i-github-mark', '', 'GitHub');
+  if (demo) add(demo, 'pill-accent i-app-window', 'Live Demo');
+  var row = document.createElement('div');
+  row.className = 'title-row';
+  h1.before(row);
+  var bar = document.createElement('span');
+  bar.className = 'title-divider';
+  bar.setAttribute('aria-hidden', 'true');
+  row.append(h1, bar, wrap);
+})();
+
+// ---- Copy pills ----
+// A prompt's Copy pill (`.skp-copy`, the prompts table on Agentic Skill) copies the prompt beside it and says "Copied!" for a moment; both words stand in the pill at once, one hidden, so its width never changes.
+(function () {
+  document.querySelectorAll('.skp-outer .skp-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cell = btn.closest('.skp-prompt');
+      var el = cell ? cell.querySelector('.skp-text') : null;
+      var text = el ? el.innerText.trim() : '';
+      function done() {
+        btn.classList.add('copied');
+        setTimeout(function () { btn.classList.remove('copied'); }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(done);
+      } else {
+        done();
+      }
+    });
+  });
+})();
+
 // ---- Scroll Animations ----
 // A template card rises and fades in as it comes into view, once. When its
 // fade has ended, the classes are dropped so they stop owning the card's
@@ -376,7 +441,12 @@
       .catch(function () { show(cacheGet(key, true)); });
 
     var trigger = w.querySelector(".gh-widget-trigger");
-    function open(on) { trigger.setAttribute("aria-expanded", String(on)); w.classList.toggle("gh-widget-open", on); }
+    // A state already there is not written again: a press anywhere on the page would otherwise rewrite the closed menu.
+    function open(on) {
+      if (on === w.classList.contains("gh-widget-open")) return;
+      trigger.setAttribute("aria-expanded", String(on));
+      w.classList.toggle("gh-widget-open", on);
+    }
     trigger.addEventListener("click", function (e) { e.stopPropagation(); open(trigger.getAttribute("aria-expanded") !== "true"); });
     document.addEventListener("click", function (e) { if (!w.contains(e.target)) open(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });

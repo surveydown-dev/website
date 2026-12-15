@@ -2,55 +2,17 @@ toc: false
 eval: false
 page-layout: full
 css: ../styles/templates.css
+# A template page shows no date under its title (styles/theme.scss, The template grid); the date stays for the listing's order.
+body-classes: template-page
 include-in-header:
   text: |
     <!-- A directory-level include-in-header overrides (not merges with) the
-         project-level one in _quarto.yml, so the site's touch icon is repeated here. -->
-    <link rel="apple-touch-icon" href="/resources/images/apple-touch-icon.png">
-    <style>
-    #title-block-header.quarto-title-block.default .quarto-title-meta {
-      display: none;
-    }
-    </style>
+         project-level one in _quarto.yml, so the site's icons are repeated here. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://surveydown.org/resources/images/favicon-32.png">
+    <link rel="apple-touch-icon" href="https://surveydown.org/resources/images/apple-touch-icon.png">
 include-after-body:
   text: |
     <!-- A directory-level include-after-body overrides (not merges with) the
-         project-level one in _quarto.yml, so the site's script is repeated here. -->
+         project-level one in _quarto.yml, so the site's script is repeated here.
+         It also puts a template's pills on its title's line. -->
     <script src="/styles/site.js"></script>
-    <script>
-    // A template's title is followed by a short hairline and its pills on its line (styles/theme.scss): GitHub, its glyph alone, then "Live Demo" in the accent where the template has one, a glyph before its word.
-    document.addEventListener('DOMContentLoaded', function () {
-      var data = document.getElementById('template-links');
-      var h1 = document.querySelector('#title-block-header h1.title');
-      if (!data || !h1) return;
-      var repo = data.getAttribute('data-repo');
-      var demo = data.getAttribute('data-demo');
-      if (!repo && !demo) return;
-      var wrap = document.createElement('div');
-      wrap.className = 'title-actions';
-      function add(href, cls, text, label) {
-        var a = document.createElement('a');
-        a.href = href;
-        a.className = 'pill pill-sm ' + cls;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        if (text) {
-          var word = document.createElement('span');
-          word.className = 'pill-word';
-          word.textContent = text;
-          a.appendChild(word);
-        }
-        if (label) { a.setAttribute('aria-label', label); a.title = label; }
-        wrap.appendChild(a);
-      }
-      if (repo) add(repo, 'pill-icon i-github-mark', '', 'GitHub');
-      if (demo) add(demo, 'pill-accent i-app-window', 'Live Demo');
-      var row = document.createElement('div');
-      row.className = 'title-row';
-      h1.before(row);
-      var bar = document.createElement('span');
-      bar.className = 'title-divider';
-      bar.setAttribute('aria-hidden', 'true');
-      row.append(h1, bar, wrap);
-    });
-    </script>

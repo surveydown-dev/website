@@ -1,4 +1,5 @@
-@import "https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900";
+// Raleway in the faces the pages use (upright 400 to 900, italic 400, 600 and 700); Roboto for numerals alone.
+@import "https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700";
 @import "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,600;0,800;0,900&display=swap&text=0123456789";
 // Maple Mono: the face of the chips and the category list, and of the words
 // in the template banners.
@@ -24,6 +25,13 @@ $border-radius-lg: 12px;
 $border-radius-sm: 5px;
 
 /*-- scss:rules --*/
+
+// ---- The numbers motions run on ----
+// What fades, shifts, turns or gives under a press has its transition on one of these, and its opacity, transform or scale reads it; a state sets the number, never the property (the ph-website skill's modules/motion.md). A transition of opacity or transform itself has the browser make a layer as it begins and drop it at its end, and in Safari that can lift the whole page. Registered with `inherits: false`, so a change restyles that element alone.
+@property --fade { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --shift { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --press { syntax: "<number>"; inherits: false; initial-value: 1; }
 
 // ---- Tokens ----
 // A value for the light appearance (:root) and the dark (body.quarto-dark).
@@ -54,6 +62,7 @@ $border-radius-sm: 5px;
   --on-accent: #FFFFFF;
   --link: #0E7A65;             // the accent's deep shade, for words
   --link-hover: #0A6352;
+  --accent-deep: #2C8475;      // the accent as a deep plate under words in the paper, in both appearances (the prompts table's head)
   --wash: rgb(24 188 156 / 0.09);        // the accent as a plate
   --wash-edge: rgb(24 188 156 / 0.26);
 
@@ -200,6 +209,8 @@ main.content {
   h3 { margin: 2rem 0 0.5rem; }
   h4 { margin: 1.5rem 0 0.4rem; }
 }
+// The FAQ's questions are its h2s, a step smaller, so a long one keeps to a line or two (faq.qmd's `faq-page`).
+body.faq-page main.content h2 { font-size: 1.3em; }
 // Quarto takes the top margin off a page's first section heading; under the title block's short gap it keeps a little, so a heading right under the title stands apart from it.
 body main.content > section:first-of-type > h2:first-child { margin-top: 2rem; } // more specific than Quarto's, which comes later; it collapses into the title block's gap, so the larger counts
 
@@ -275,7 +286,7 @@ blockquote, .blockquote { // the class too: Quarto gives it to every blockquote,
   > :last-child { margin-bottom: 0; }
 }
 
-// Quarto's title block, one layout at every width: the title (a page's category chips stand on its breadcrumb's line, below), the line under it held to a reading measure, then a template's pills (templates/_metadata.yml) or a post's authors and date. The title and the line under it scale with the window. As specific as Quarto's `body.nav-sidebar #title-block-header`, which zeroes its margin on the sidebar's pages below 992 wide. Its last name matches Quarto's own, which takes the room off the line under the title.
+// Quarto's title block, one layout at every width: the title (a page's category chips stand on its breadcrumb's line, below), the line under it held to a reading measure, then a template's pills (styles/site.js) or a post's authors and date. The title and the line under it scale with the window. As specific as Quarto's `body.nav-sidebar #title-block-header`, which zeroes its margin on the sidebar's pages below 992 wide. Its last name matches Quarto's own, which takes the room off the line under the title.
 #title-block-header, body #title-block-header.quarto-title-block, #title-block-header.quarto-title-block.default {
   margin-block-end: 1.1rem;
 
@@ -309,7 +320,7 @@ blockquote, .blockquote { // the class too: Quarto gives it to every blockquote,
     p { margin: 0; }
   }
 
-  // A template's title, then a short hairline and its pills (templates/_metadata.yml) on the same line: the title wraps in its own room and the pills stand by its middle.
+  // A template's title, then a short hairline and its pills (styles/site.js, Template title) on the same line: the title wraps in its own room and the pills stand by its middle.
   .title-row {
     container: title-row / inline-size;
     display: flex;
@@ -475,9 +486,10 @@ $navbar-h: 56px;  // emaki.lol's (pingfan.org's), at every width
 // and the capsule are buttons and keep their fill.
 $frame-dim: 0.88;
 @mixin frame-link {
-  opacity: $frame-dim;
-  transition: opacity 160ms var(--ease);
-  &:hover, &:focus-visible { opacity: 1; }
+  --fade: #{$frame-dim};
+  opacity: var(--fade);
+  transition: --fade 160ms var(--ease);
+  &:hover, &:focus-visible { --fade: 1; }
 }
 
 // A control tile: the frame's soft fill, a hairline and 8 px corners.
@@ -547,7 +559,7 @@ $frame-dim: 0.88;
   @include frame-link;
 }
 // The icon and the name are two links home, so they light as one.
-.navbar .navbar-brand-container:hover .navbar-brand { opacity: 1; }
+.navbar .navbar-brand-container:hover .navbar-brand { --fade: 1; }
 .navbar .navbar-logo {
   width: auto;
   height: 34px;
@@ -571,7 +583,7 @@ $frame-dim: 0.88;
   @include frame-link;
 
   &:hover, &:focus-visible { text-decoration: none; }
-  &.active { opacity: 1; }
+  &.active { --fade: 1; }
 }
 
 // ---- The controls: one capsule ----
@@ -611,17 +623,18 @@ $seg: 32px;
     border: 0;
     border-radius: 6px;
     background: var(--w-bg-hover);
-    opacity: 0;
+    --fade: 0;
+    opacity: var(--fade);
     pointer-events: none;
-    transition: opacity 160ms var(--ease);
+    transition: --fade 160ms var(--ease);
   }
   &:hover::after, &:focus-visible::after, &:active::after,
-  &[aria-expanded="true"]::after { opacity: 1; }
+  &[aria-expanded="true"]::after { --fade: 1; }
   &:focus, &:focus-visible { outline: none; }  // the wash marks the focus
 
-  .bi, .aa-DetachedSearchButtonIcon { opacity: 0.78; transition: opacity 160ms var(--ease); }
+  .bi, .aa-DetachedSearchButtonIcon { --fade: 0.78; opacity: var(--fade); transition: --fade 160ms var(--ease); }
   &:hover, &:focus-visible, &[aria-expanded="true"] {
-    .bi, .aa-DetachedSearchButtonIcon { opacity: 1; }
+    .bi, .aa-DetachedSearchButtonIcon { --fade: 1; }
   }
 }
 @mixin capsule-first {
@@ -713,13 +726,15 @@ $seg: 32px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--panel);
-  box-shadow: 0 12px 32px -8px rgb(42 41 32 / 0.14), 0 1px 3px rgb(42 41 32 / 0.06);
+  box-shadow: var(--shadow-float);
   overflow: hidden;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 240ms var(--ease), transform 240ms var(--ease), display 240ms allow-discrete;
+  --fade: 0;
+  --shift: -6px;
+  opacity: var(--fade);
+  transform: translateY(var(--shift));
+  transition: --fade 240ms var(--ease), --shift 240ms var(--ease), display 240ms allow-discrete;
 
-  &.show { opacity: 1; transform: translateY(0); }
+  &.show { --fade: 1; --shift: 0px; }
 
   li + li { margin-top: 2px; }
 
@@ -739,7 +754,7 @@ $seg: 32px;
 }
 
 @starting-style {
-  .navbar ul.dropdown-menu.show { opacity: 0; transform: translateY(-6px); }
+  .navbar ul.dropdown-menu.show { --fade: 0; --shift: -6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -780,23 +795,26 @@ $seg: 32px;
     inset: 2px;
     border-radius: 6px;
     background: var(--w-bg-hover);
-    opacity: 0;
+    --fade: 0;
+    opacity: var(--fade);
     pointer-events: none;
-    transition: opacity 160ms var(--ease);
+    transition: --fade 160ms var(--ease);
   }
-  &:hover::after, &:focus-visible::after, &[aria-expanded="true"]::after { opacity: 1; }
+  &:hover::after, &:focus-visible::after, &[aria-expanded="true"]::after { --fade: 1; }
   &:focus, &:focus-visible { outline: none; }
 
-  > span { opacity: 0.78; transition: opacity 160ms var(--ease); }
-  &:hover > span, &:focus-visible > span, &[aria-expanded="true"] > span { opacity: 1; }
+  > span { --fade: 0.78; opacity: var(--fade); transition: --fade 160ms var(--ease); }
+  &:hover > span, &:focus-visible > span, &[aria-expanded="true"] > span { --fade: 1; }
 }
 .gh-icon, .gh-stats, .gh-stat, .gh-dropdown-arrow { display: inline-flex; align-items: center; }
 .gh-stats { gap: 9px; margin-left: 3px; }
 .gh-stat { gap: 3px; }
 #github-widget.gh-unknown .gh-stats { display: none; }
 .gh-dropdown-arrow {
-  transition: transform 240ms var(--ease);
-  .gh-widget-open & { transform: rotate(180deg); }
+  --turn: 0deg;
+  transform: rotate(var(--turn));
+  transition: --turn 240ms var(--ease);
+  .gh-widget-open & { --turn: 180deg; }
 }
 
 // The menu floats, as the navbar's others do, hung from the capsule's end.
@@ -810,16 +828,18 @@ $seg: 32px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--panel);
-  box-shadow: 0 12px 32px -8px rgb(42 41 32 / 0.14), 0 1px 3px rgb(42 41 32 / 0.06);
-  opacity: 0;
+  box-shadow: var(--shadow-float);
+  --fade: 0;
+  --shift: -6px;
+  opacity: var(--fade);
   visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms;
+  transform: translateY(var(--shift));
+  transition: --fade 240ms var(--ease), --shift 240ms var(--ease), visibility 0s linear 240ms;
 
   .gh-widget-open & {
-    opacity: 1;
+    --fade: 1;
+    --shift: 0px;
     visibility: visible;
-    transform: translateY(0);
     transition-delay: 0s;
   }
 }
@@ -1054,7 +1074,6 @@ body { padding-bottom: $footer-h; }
     height: auto !important;
     overflow: visible;
     transition: transform 240ms var(--ease);
-    will-change: transform;
   }
   .navbar-toggler[aria-expanded="false"] ~ .navbar-collapse.collapsing { transform: translateY(calc(-100% + 0.3rem)); }
 
@@ -1125,12 +1144,13 @@ main.content { padding-bottom: 3em; }
   white-space: nowrap;
   vertical-align: middle;
   text-decoration: none !important;
-  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), transform 120ms var(--ease);
+  scale: var(--press);
+  transition: background 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), --press 120ms var(--ease);
 
   &[class*="i-"]::before { @include glyph(1.1em); }
 
   &:hover, &:focus-visible { background: var(--wash); border-color: var(--accent); color: var(--link) !important; }
-  &:active { transform: scale(0.97); }
+  &:active { --press: 0.97; }
 
   &.pill-accent {
     background: var(--accent);
@@ -1268,10 +1288,11 @@ $home-keys: (1: slate, 2: mauve, 3: sage, 4: ochre);
   text-decoration: none !important;
   color: inherit;
   font-family: var(--font-chrome);
-  transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 120ms var(--ease);
+  scale: var(--press);
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), --press 120ms var(--ease);
 
   &:hover, &:active { border-color: var(--k); background: color-mix(in oklab, var(--k) 11%, var(--sheet)); color: inherit; }
-  &:active { transform: scale(0.98); }
+  &:active { --press: 0.98; }
 
   > i {
     grid-row: 1 / span 2;
@@ -1368,10 +1389,11 @@ body.quarto-dark .home-pill {
   border-radius: 12px;
   color: var(--ink) !important;
   text-decoration: none !important;
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  scale: var(--press);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
 
   &:hover { border-color: var(--accent); }
-  &:active { border-color: var(--accent); transform: scale(0.992); }
+  &:active { border-color: var(--accent); --press: 0.992; }
 }
 
 .docs-card-title {
@@ -1505,6 +1527,107 @@ main.content a.tool {
   }
   .video-title { font-weight: 700; color: var(--ink); }
   .video-by { color: var(--muted); }
+}
+
+// ---- The prompts table ----
+// Agentic Skill's example prompts (docs/resources/agentic-skill-prompts.qmd): what you'll do at the left, the prompt and its Copy pill at the right (styles/site.js, Copy pills), in a frame of the accent's lines under a head in its deep plate. One grid for both columns, so the line between them stays straight down every row: the left column takes its widest label up to 14rem, and the right may shrink below its words' width, so a prompt wraps and its pill is never cut. Under the pointer a row takes the accent's wash. Below 520 wide it is one column, each task a small label over its prompt, and the head goes.
+$skp-line: color-mix(in srgb, var(--accent) 18%, transparent);
+
+.skp-outer {
+  display: grid;
+  grid-template-columns: minmax(min-content, 14rem) minmax(0, 1fr);
+  margin: 1.1rem 0 1.6rem;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+.skp-head {
+  background: var(--accent-deep);
+  color: var(--paper);
+  font-weight: 800;
+  padding: 0.7rem 1.1rem;
+}
+.skp-task-head { border-right: 1px solid color-mix(in srgb, var(--paper) 30%, transparent); }
+
+// A row is `display: contents`, so its two cells are items of the one grid.
+.skp-row { display: contents; }
+.skp-cell {
+  padding: 0.8rem 1.1rem;
+  border-top: 1px solid $skp-line;
+  transition: background-color 160ms var(--ease);
+}
+.skp-row:hover .skp-cell { background-color: color-mix(in srgb, var(--accent) 7%, transparent); }
+
+.skp-task {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--link);
+  border-right: 1px solid $skp-line;
+}
+.skp-prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  justify-content: space-between;
+}
+.skp-text { line-height: 1.5; min-width: 0; }
+
+// The Copy pill: its icon and its word each hold both states in one grid cell, so the pill is as wide as "Copied!" and never changes width.
+.skp-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--link);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 999px;
+  padding: 0.35em 0.85em;
+  cursor: pointer;
+  scale: var(--press);
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease), --press 120ms var(--ease);
+
+  &:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+  &:active { --press: 0.96; }
+  &.copied { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+}
+.skp-copy-icon, .skp-copy-label { display: inline-grid; }
+.skp-copy-icon > span, .skp-copy-label > span {
+  grid-area: 1 / 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.skp-i-copied, .skp-l-copied { visibility: hidden; }
+.skp-copy.copied :is(.skp-i-copy, .skp-l-copy) { visibility: hidden; }
+.skp-copy.copied :is(.skp-i-copied, .skp-l-copied) { visibility: visible; }
+
+@media (max-width: 520px) {
+  .skp-outer { display: block; }
+  .skp-head { display: none; }
+  .skp-row { display: block; }
+  .skp-row + .skp-row { border-top: 1px solid $skp-line; }
+  .skp-cell { border-top: none; border-right: none; }
+  .skp-task {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.8rem 1rem 0.1rem;
+  }
+  .skp-prompt { padding: 0.1rem 1rem 0.85rem; }
+}
+
+// In the dark the accent's lines and wash are a step stronger.
+body.quarto-dark {
+  .skp-outer { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .skp-cell, .skp-row + .skp-row { border-top-color: color-mix(in srgb, var(--accent) 20%, transparent); }
+  .skp-task { border-right-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .skp-row:hover .skp-cell { background-color: color-mix(in srgb, var(--accent) 10%, transparent); }
 }
 
 // ---- Keys ----
@@ -1671,15 +1794,16 @@ div.callout.copyable { position: relative; }
   background: transparent;
   color: var(--muted);
   line-height: 1;
-  opacity: 0;
-  transition: opacity 160ms var(--ease), color 160ms var(--ease);
+  --fade: 0;
+  opacity: var(--fade);
+  transition: --fade 160ms var(--ease), color 160ms var(--ease);
 
   &:hover { color: var(--ink); }
-  &:focus-visible { opacity: 1; }
+  &:focus-visible { --fade: 1; }
 }
-div.callout.copyable:hover .callout-copy-button { opacity: 1; }
+div.callout.copyable:hover .callout-copy-button { --fade: 1; }
 @media (hover: none) {
-  .callout-copy-button { opacity: 1; }
+  .callout-copy-button { --fade: 1; }
 }
 
 body.quarto-dark div.callout { --callout-ground: color-mix(in oklab, var(--k) 3%, var(--page)); }
@@ -1769,10 +1893,11 @@ $post-keys: (accent: indigo, ochre: ochre, sage: sage, mauve: mauve, slate: slat
   border: 1px solid var(--border) !important;
   border-radius: 12px;
   background: var(--sheet);
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  scale: var(--press);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
 
   &:hover { border-color: var(--card-key, var(--accent)) !important; }
-  &:active { border-color: var(--card-key, var(--accent-active)) !important; transform: scale(0.992); }
+  &:active { border-color: var(--card-key, var(--accent-active)) !important; --press: 0.992; }
 
   .listing-title { font-size: 1.125rem; }
   .listing-title a { color: var(--ink); text-decoration: none; }
@@ -2068,6 +2193,24 @@ $blog-banners: (
 
 // ---- The menus ----
 // The docs' and the templates' menus, docked on Quarto's light panel: a group's label and the page showing in bold. The hairline at the menu's edge is the site's, from the token, so it changes with the body's class the moment the appearance does: Quarto's own, set `!important` in each appearance's stylesheet, stayed light until the dark stylesheet came in.
+// A group's chevron: Quarto turns its mark (`::before`) by a transition of `transform`, which makes a layer each time a group opens or closes. The mark is drawn again in `::after`, as Bootstrap Icons draws it, and turns by the number; Quarto's own is not drawn.
+#quarto-sidebar .sidebar-item-toggle .bi-chevron-right {
+  &::before { display: none; }
+  &::after {
+    content: "\f285";
+    display: inline-block;
+    font-family: bootstrap-icons !important;
+    font-style: normal;
+    font-weight: normal !important;
+    line-height: 1;
+    vertical-align: -0.125em;
+    --turn: 0deg;
+    transform: rotate(var(--turn));
+    transition: --turn 240ms var(--ease);
+  }
+}
+#quarto-sidebar .sidebar-item-toggle[aria-expanded="true"] .bi-chevron-right::after { --turn: 90deg; }
+
 #quarto-sidebar.docked {
   border-right: 1px solid var(--border) !important;
   .sidebar-item-section > .sidebar-item-container > .sidebar-item-text { font-weight: bold; }
@@ -2175,6 +2318,9 @@ body.quarto-dark {
 }
 
 // ---- The template grid ----
+// A template's own page (`template-page`, templates/_metadata.yml) shows no date under its title; the date is there for the listing's order.
+body.template-page #title-block-header.quarto-title-block .quarto-title-meta { display: none; } // outranks the title block's own rule for it
+
 // After the research grid of pingfan.org: a card is the panel's ground in
 // a hairline, radius 12, its banner on top edge to edge. The banner carries
 // the template's name, so the body holds only what it does, and its
@@ -2191,10 +2337,11 @@ body.quarto-dark {
   --bs-card-color: var(--ink);
   --card-key: var(--accent);
   overflow: hidden;
-  transition: border-color 160ms var(--ease), transform 120ms var(--ease);
+  scale: var(--press);
+  transition: border-color 160ms var(--ease), --press 120ms var(--ease);
 
   &:hover { border-color: var(--card-key) !important; }
-  &:active { border-color: var(--card-key) !important; transform: scale(0.992); }
+  &:active { border-color: var(--card-key) !important; --press: 0.992; }
 
   .card-body {
     display: flex;
@@ -2323,9 +2470,9 @@ $template-banners: (
 
 // A card rises 12px and fades as it comes into view, once, cards a beat
 // apart (styles/site.js sets --anim-delay). Not for someone who asked the
-// system for less motion.
+// system for less motion. It runs once and is large, so it moves opacity and transform themselves; it names the card's classes to outrank the card's own transition (its border and its press).
 @media (prefers-reduced-motion: no-preference) {
-  .animate-on-scroll {
+  .quarto-grid-item.card.animate-on-scroll {
     opacity: 0;
     transform: translateY(12px);
     transition: opacity 500ms var(--ease) var(--anim-delay, 0ms),

@@ -423,11 +423,12 @@ blockquote, .blockquote { // the class too: Quarto gives it to every blockquote,
 #title-block-header.quarto-title-block:empty { display: none; }
 
 // The content comes in over a moment.
+// The fill is `backwards` alone: a fade that fills forwards stays on the page once it ends, and Safari keeps the whole page a layer for it until the first hover drops it, which redraws the page and blinks its buttons.
 @keyframes page-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-#quarto-content { animation: page-in 400ms var(--ease) both; }
+#quarto-content { animation: page-in 400ms var(--ease) backwards; }
 
 /* Navbar */
 // After pingfan.org's navbar: the frame (surveydown's slate) one height at
@@ -528,6 +529,9 @@ $frame-dim: 0.88;
     font-weight: 400;
     letter-spacing: 0.01em;
     color: var(--accent-on-frame) !important;
+    // Its letters sit high in their line box: lowered, the middle of their ink (an ascender's top to the baseline) meets the hex's middle, the bar's.
+    position: relative;
+    top: 0.07em;
   }
 
   // The menu button is a control tile. No `display` here: Bootstrap hides
@@ -567,6 +571,8 @@ $frame-dim: 0.88;
   padding: 0;
   margin: -2px 0;
 }
+// Quarto's link round the hex is 30 high and clipped the hex's points.
+.navbar .navbar-brand-logo { overflow: visible; }
 .navbar .nav-version { font-family: var(--font-version); font-size: 0.82rem; }
 @media (min-width: 992px) {
   .navbar .navbar-nav > .nav-item:first-child .bi { display: none; }
@@ -804,6 +810,8 @@ $seg: 32px;
   &:focus, &:focus-visible { outline: none; }
 
   > span { --fade: 0.78; opacity: var(--fade); transition: --fade 160ms var(--ease); }
+  // The arrow is one of those spans, so it keeps its turn beside the fade, or the rule above takes its transition and it flips at once.
+  > span.gh-dropdown-arrow { transition: --fade 160ms var(--ease), --turn 240ms var(--ease); }
   &:hover > span, &:focus-visible > span, &[aria-expanded="true"] > span { --fade: 1; }
 }
 .gh-icon, .gh-stats, .gh-stat, .gh-dropdown-arrow { display: inline-flex; align-items: center; }
@@ -894,6 +902,9 @@ $seg: 32px;
 // emaki.lol's height (pingfan.org's), 38.25px at every width: given in
 // pixels, so it holds where the root steps from 17 to 16.
 $footer-h: 38.25px;
+// The three marks are one height of ink, 18 px, whatever room their images leave round it, and the two at the ends stand as far from the window's edge as from the footer's top and bottom, as on emaki.lol. A mark's box is its ink's height over the share of the box its ink takes (the GitHub mark 0.82, the lab's logo and the hex all of it).
+$foot-ink: 18px;
+$foot-edge: calc((#{$footer-h} - #{$foot-ink}) / 2);
 
 body { padding-bottom: $footer-h; }
 // Quarto holds the page at least a window tall to push an in-flow footer to the foot (quarto-nav.js writes the height inline); this footer is fixed, so a short page would only scroll by the footer's room and hide the navbar.
@@ -918,7 +929,7 @@ body { padding-bottom: $footer-h; }
   align-items: center;
   height: $footer-h;
   min-height: 0 !important;
-  padding: 0 0.8rem !important;
+  padding: 0 $foot-edge !important;
   border-top: none !important;  // Quarto's hairline would take a pixel from the row
   background-color: var(--frame) !important;
   color: var(--paper);
@@ -955,8 +966,8 @@ body { padding-bottom: $footer-h; }
   &::before {
     content: "";
     flex: none;
-    width: 1.3rem;
-    height: 1.3rem;
+    width: $foot-ink;
+    height: $foot-ink;
     border-radius: 4px;
     background: url("/resources/images/logo-lab.png") center / contain no-repeat;
   }
@@ -976,8 +987,8 @@ body { padding-bottom: $footer-h; }
   &::before {
     content: "";
     flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
+    width: $foot-ink;
+    height: $foot-ink;
     background: url("/resources/images/icon-surveydown.png") center / contain no-repeat;
   }
 }
@@ -987,26 +998,20 @@ body { padding-bottom: $footer-h; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 28px;
+  height: 28px;
+  // The box is wider than the mark, for a finger; it reaches past the footer's edge so the mark's own right side, 2.86 px inside its glyph's box, meets the edge's line.
+  margin-right: -5.86px;
   @include frame-link;
 
   // emaki.lol's mark at emaki.lol's size.
-  &::before { @include glyph(1.1rem); --icon: #{glyph-url(github-mark)}; }
+  &::before { @include glyph(22px); --icon: #{glyph-url(github-mark)}; }
 }
 
-// A phone, from where emaki.lol steps down (600): the three are marks, as emaki.lol's are there. The lab's logo stands alone at the left, in a box the GitHub mark's size, as the mark stands at the right (the copyright's words stay for a screen reader), and the name in the middle gives way to the icon.
-// Its sizes are given in pixels, emaki.lol's on its 16px root there, so they
-// hold whatever the root does.
+// A phone, from where emaki.lol steps down (600): the lab's short name beside its logo, Helveston (the rest of the copyright stays for a screen reader); the middle keeps the hex and the name, as emaki.lol's does.
 @media (max-width: 599.98px) {
-  .nav-footer { font-size: 12px; padding: 0 12px !important; }
-  .foot-org { width: 28px; justify-content: center; }
-  .foot-org::before { width: 20px; height: 20px; }
-  .foot-org > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .foot-brand { font-size: 0; gap: 0; }
-  .foot-brand::before { width: 20px; height: 20px; }
-  .foot-github { width: 28px; height: 28px; }
-  .foot-github::before { width: 17.6px; height: 17.6px; }
+  .nav-footer { font-size: 12px; }
+  .foot-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 // ---- Navbar collapse breakpoint (native 992px) ----

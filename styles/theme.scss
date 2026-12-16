@@ -995,14 +995,14 @@ body { padding-bottom: $footer-h; }
   &::before { @include glyph(1.1rem); --icon: #{glyph-url(github-mark)}; }
 }
 
-// A phone, from where emaki.lol steps down (600): the lab's logo and the
-// name in the middle give way to the icon alone, so the copyright keeps
-// its year and the icon its middle.
+// A phone, from where emaki.lol steps down (600): the three are marks, as emaki.lol's are there. The lab's logo stands alone at the left, in a box the GitHub mark's size, as the mark stands at the right (the copyright's words stay for a screen reader), and the name in the middle gives way to the icon.
 // Its sizes are given in pixels, emaki.lol's on its 16px root there, so they
 // hold whatever the root does.
 @media (max-width: 599.98px) {
   .nav-footer { font-size: 12px; padding: 0 12px !important; }
-  .foot-org::before { display: none; }
+  .foot-org { width: 28px; justify-content: center; }
+  .foot-org::before { width: 20px; height: 20px; }
+  .foot-org > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .foot-brand { font-size: 0; gap: 0; }
   .foot-brand::before { width: 20px; height: 20px; }
   .foot-github { width: 28px; height: 28px; }
@@ -2303,6 +2303,7 @@ body.quarto-dark {
 
 // Back to top sits on the page, so it takes the page's own ink.
 #quarto-back-to-top {
+  box-shadow: var(--shadow-float) !important;
   font-size: 0.8rem;
   color: var(--muted);
   background: var(--panel);

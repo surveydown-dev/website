@@ -902,7 +902,7 @@ $seg: 32px;
 // emaki.lol's height (pingfan.org's), 38.25px at every width: given in
 // pixels, so it holds where the root steps from 17 to 16.
 $footer-h: 38.25px;
-// The three marks are one height of ink, 18 px, whatever room their images leave round it, and the two at the ends stand as far from the window's edge as from the footer's top and bottom, as on emaki.lol. A mark's box is its ink's height over the share of the box its ink takes (the lab's logo and the hex all of it); the GitHub mark keeps its own size.
+// As on emaki.lol, the two ends mirror each other, a tile and a word: the lab's logo before Helveston at the left, GitHub before its tile at the right. The three marks are one height of ink, 18 px, and the tiles stand as far from the window's edge as from the footer's top and bottom. The GitHub tile (resources/images/github.png) is emaki.lol's, GitHub's mark in orchid on the studio's ground, drawn by that site's scripts/icon/; copy it again when it changes there.
 $foot-ink: 18px;
 $foot-edge: calc((#{$footer-h} - #{$foot-ink}) / 2);
 
@@ -993,25 +993,29 @@ body { padding-bottom: $footer-h; }
   }
 }
 
-// The source, as a mark alone.
+// The source, the left end's mirror: the word, then its tile at the edge.
 .foot-github {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  // The mark stays its first size, 1.1rem: at the tiles' height it looked the larger, the tiles' own edges and grounds taking room the bare mark fills. The box is wider than the mark, for a finger; it reaches past the footer's edge so the mark's own right side, 0.13 of its glyph's box inside it, meets the edge's line.
-  margin-right: calc(1.1rem * 0.37 - 14px);
+  gap: 0.5rem;
+  font-family: var(--font-credit);
   @include frame-link;
 
-  // emaki.lol's mark at emaki.lol's size.
-  &::before { @include glyph(1.1rem); --icon: #{glyph-url(github-mark)}; }
+  &::after {
+    content: "";
+    flex: none;
+    width: $foot-ink;
+    height: $foot-ink;
+    border-radius: 4px;
+    background: url("/resources/images/github.png") center / contain no-repeat;
+  }
 }
 
-// A phone, from where emaki.lol steps down (600): the lab's short name beside its logo, Helveston (the rest of the copyright stays for a screen reader); the middle keeps the hex and the name, as emaki.lol's does.
+// A phone, from where emaki.lol steps down (600): the lab's short name beside its logo, Helveston (the rest of the copyright stays for a screen reader); the middle drops the hex and keeps the name, as emaki.lol's does.
 @media (max-width: 599.98px) {
   .nav-footer { font-size: 12px; }
   .foot-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .foot-brand::before { display: none; }
 }
 
 // ---- Navbar collapse breakpoint (native 992px) ----

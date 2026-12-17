@@ -31,9 +31,27 @@ surveydown might not be a good fit for you today if…
 
 ## Why is my survey app so slow when starting?
 
-When a surveydown survey first runs, it checks for files in a **\_survey** folder that contain the rendered content from your **survey.qmd** file. If any of those files are missing or if changes have been detected in your **survey.qmd** or **app.R** files, it will re-render your survey, which can take a bit longer. But this only happens once, and afterwards so long as no further changes have been made to your survey files the app will use the saved content in the **\_survey** folder to launch, which should load almost instantly. So if your app launches slowly, just close it and launch it again and you should immediately load. If you still see a slow launch, consider [posting an issue](https://github.com/surveydown-dev/surveydown/issues) to let us know that something might be wrong.
+The first time you run a surveydown survey, it renders your **survey.qmd** file and saves the result in a **\_survey** folder, which can take a bit. But this only happens once, and afterwards the app launches from the saved content in the **\_survey** folder, which should load almost instantly. As of v1.6.0, it only re-renders your survey if a file in your project folder has changed, such as your **survey.qmd** file, a data file, or an image (the console will tell you which one). Changes to your **app.R** file don't trigger a re-render, since that code runs every time you launch the app anyway. So if your app launches slowly, just close it and launch it again and you should immediately load. If you still see a slow launch, consider [posting an issue](https://github.com/surveydown-dev/surveydown/issues) to let us know that something might be wrong.
 
-Also, it is important that you run your survey locally **at least once** before deploying it live. This will render all your survey content into the **\_survey** folder, which will also get uploaded when you deploy it.
+Also, it is important that you run your survey locally **at least once** before deploying it live. This will render all your survey content into the **\_survey** folder, which has to be uploaded when you deploy it (see [Deploying Your Survey](docs/deployment.html) for details).
+
+## Why does my survey re-render every time I launch it?
+
+Something in your project folder is probably changing each time, like a file that your app writes to while it runs. Check the console when you launch your survey, as it will list the files that changed since the last render.
+
+To ignore those files, create a file named **.surveyignore** in your project folder and list them, one per line. You can use `*` to match any characters, and a `/` at the end to ignore a whole folder:
+
+```
+# Files my app writes while it runs
+results.csv
+output/
+
+# Files that aren't part of the survey
+notes.docx
+*.xlsx
+```
+
+You don't need to list common things like **preview_data.csv**, SQLite databases, log files, or the **renv** and **rsconnect** folders, as those are already ignored.
 
 ## How do I customize the look and feel of my survey?
 

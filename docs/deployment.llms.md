@@ -6,8 +6,17 @@ Before deploying your survey, make sure everything is working locally. You shoul
 
 1.  You have locally previewed your **app.R** file by clicking the “Run Shiny App” button in Positron or in your R console running the code `shiny::runApp('app.R')`.
 2.  You have set up a database connection to store survey responses (e.g. using [Supabase](https://supabase.com/)) and have already stored the database credentials using the `sd_db_config()` function (see the [Storing Data](storing-data.llms.md) page for details).
+3.  You have run your survey locally since your last edit, so that the **\_survey** folder is up to date.
 
 With these steps completed, you are ready to deploy your survey online.
+
+## Include the `_survey` folder
+
+When you run your survey locally, it gets rendered into a **\_survey** folder, and your deployed survey runs from that folder. So make sure you deploy it along with the rest of your files. As of v1.6.0, your survey is never rendered on the server, so you only need [Quarto](https://quarto.org/) on your own computer. If you edit your **survey.qmd** file and deploy it without running it locally first, the deployed survey won’t start. Instead, its page (and the app’s log) will tell you to do that. If you deploy from a script, run `surveydown::sd_build()` in your survey folder first, which renders the survey without launching it.
+
+> **IMPORTANT:**
+>
+> If you deploy from a Git repository (e.g. you connected Posit Connect Cloud to a GitHub repo, or you push to a Hugging Face Space), check that `_survey` is **not** listed in your **.gitignore** file. If it is, the folder never gets to the server, and your survey won’t start. Its page will say why.
 
 ## Using a skill
 

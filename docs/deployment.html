@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-63e501f23e690d208e498772670b02d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-3e51c5e2236686128d09ff77bb046445.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-63e501f23e690d208e498772670b02d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e50d28073afaab2bfd005bd47313365d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-5316aaf6a71c78db51f471c27cd63cc9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e50d28073afaab2bfd005bd47313365d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -575,6 +575,7 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
    
   <ul>
   <li><a href="#preparing-to-deploy" id="toc-preparing-to-deploy" class="nav-link active" data-scroll-target="#preparing-to-deploy">Preparing to deploy</a></li>
+  <li><a href="#include-the-_survey-folder" id="toc-include-the-_survey-folder" class="nav-link" data-scroll-target="#include-the-_survey-folder">Include the <code>_survey</code> folder</a></li>
   <li><a href="#using-a-skill" id="toc-using-a-skill" class="nav-link" data-scroll-target="#using-a-skill">Using a skill</a></li>
   <li><a href="#deploy-by-hand" id="toc-deploy-by-hand" class="nav-link" data-scroll-target="#deploy-by-hand">Deploy by hand</a></li>
   </ul>
@@ -609,8 +610,26 @@ gtag('config', 'G-69VF2EDH9X', { 'anonymize_ip': true});
 <ol type="1">
 <li>You have locally previewed your <strong>app.R</strong> file by clicking the “Run Shiny App” button in Positron or in your R console running the code <code>shiny::runApp('app.R')</code>.</li>
 <li>You have set up a database connection to store survey responses (e.g.&nbsp;using <a href="https://supabase.com/" class="tool"><span class="glyph glyph-supabase" aria-hidden="true"></span>Supabase</a>) and have already stored the database credentials using the <code>sd_db_config()</code> function (see the <a href="storing-data.html">Storing Data</a> page for details).</li>
+<li>You have run your survey locally since your last edit, so that the <strong>_survey</strong> folder is up to date.</li>
 </ol>
 <p>With these steps completed, you are ready to deploy your survey online.</p>
+</section>
+<section id="include-the-_survey-folder" class="level2">
+<h2 class="anchored" data-anchor-id="include-the-_survey-folder">Include the <code>_survey</code> folder</h2>
+<p>When you run your survey locally, it gets rendered into a <strong>_survey</strong> folder, and your deployed survey runs from that folder. So make sure you deploy it along with the rest of your files. As of v1.6.0, your survey is never rendered on the server, so you only need <a href="https://quarto.org/" class="tool"><span class="glyph glyph-quarto" aria-hidden="true"></span>Quarto</a> on your own computer. If you edit your <strong>survey.qmd</strong> file and deploy it without running it locally first, the deployed survey won’t start. Instead, its page (and the app’s log) will tell you to do that. If you deploy from a script, run <code>surveydown::sd_build()</code> in your survey folder first, which renders the survey without launching it.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If you deploy from a Git repository (e.g.&nbsp;you connected Posit Connect Cloud to a GitHub repo, or you push to a Hugging Face Space), check that <code>_survey</code> is <strong>not</strong> listed in your <strong>.gitignore</strong> file. If it is, the folder never gets to the server, and your survey won’t start. Its page will say why.</p>
+</div>
+</div>
 </section>
 <section id="using-a-skill" class="level2">
 <h2 class="anchored" data-anchor-id="using-a-skill">Using a skill</h2>

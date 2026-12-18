@@ -14,11 +14,11 @@ With these steps completed, you are ready to deploy your survey online.
 
 ## Include the `_survey` folder
 
-When you run your survey locally, it gets rendered into a **\_survey** folder, and your deployed survey runs from that folder. So make sure you deploy it along with the rest of your files. As of v1.6.0, {{< var quarto >}} is only needed on the computer where you build your survey, so you don't need to install it on your server.
+When you run your survey locally, it gets rendered into a **\_survey** folder, and your deployed survey runs from that folder. So make sure you deploy it along with the rest of your files. As of v1.6.0, your survey is never rendered on the server, so you only need {{< var quarto >}} on your own computer. If you edit your **survey.qmd** file and deploy it without running it locally first, the deployed survey will stop with an error telling you to do that. If you deploy from a script, run `surveydown::sd_build()` in your survey folder first, which renders the survey without launching it.
 
 ::: {.callout-important}
 
-If you deploy from a Git repository (e.g. you connected Posit Connect Cloud to a GitHub repo, or you push to a Hugging Face Space), check that `_survey` is **not** listed in your **.gitignore** file. If it is, the folder never gets to the server. Your survey then has to be rendered there every time it starts (which is slow), or it stops with an error if the server doesn't have Quarto.
+If you deploy from a Git repository (e.g. you connected Posit Connect Cloud to a GitHub repo, or you push to a Hugging Face Space), check that `_survey` is **not** listed in your **.gitignore** file. If it is, the folder never gets to the server, and your survey stops with an error when it starts.
 
 :::
 
